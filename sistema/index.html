@@ -122,6 +122,101 @@ footer a{color:#fff}
 @media print{html.pp body>*:not(#printArea){display:none!important}html.pp #printArea{display:block}html.pp .prop{border:0;padding:0;margin:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tbody tr{border-bottom:1px solid var(--line)}}
 </style>
+<style>
+/* Layout 12/2026: limpo, cartões brancos arredondados, azul-marinho #122E43 e dourado #BF904A do Sangiogo Advogados.
+   Propostas e impressos (.prop) mantêm as cores da Atitude8. */
+:root{--bg:#fff;--paper:#F5F5F7;--ink:#14212B;--mute:#5A6772;--mute2:#75818B;--line:#E3E6EA;--soft:#F6F7F9;
+  --navy:#122E43;--navySoft:#E6ECF1;--orange:#BF904A;--orangeSoft:#FCEBE9;--orangeInk:#A9281F;--goldInk:#85601F;--gold2:#EDC98C;
+  --r:20px;--sh:0 1px 2px rgba(18,46,67,.04),0 8px 28px rgba(18,46,67,.06)}
+.prop,#printArea{--navy:#003A6B;--orange:#ff5922;--soft:#F5F3EF;--ink:#1A1A18;--line:#E2DFD8}
+body,h1,h2,h3,.big,.hero b,.kpis b,.risk .vp{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif}
+body{-webkit-font-smoothing:antialiased;line-height:1.5}
+h1,h2,h3,.big{font-weight:700;letter-spacing:-.022em}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.06;margin-bottom:22px}h3{font-size:21px;margin:36px 0 14px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--goldInk);margin-bottom:4px}
+a{color:#1D5078}a:hover{color:var(--goldInk)}
+.band{padding-block:clamp(24px,3.4vw,48px)}
+header.band{border:0;padding-block:16px 10px!important}
+.brand img{height:34px}.brand .eyebrow{margin:0}
+.who #me{font-weight:600}
+/* navegação: barra fosca com botões em pílula */
+nav{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(18,46,67,.08)}
+nav .wrap{gap:4px;padding-block:8px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 17px;border:0;border-radius:999px;font-weight:600;transition:background .15s,color .15s}
+nav a[hidden]{display:none!important}
+nav a:hover{background:var(--navySoft);color:var(--navy)}
+nav a[aria-current]{background:var(--navy);color:#fff}
+/* painel */
+.hero{border:0;border-radius:28px;box-shadow:var(--sh)}
+.hero .f{border:0;padding:clamp(24px,3.6vw,48px);background:radial-gradient(120% 90% at 100% 0,#24506F 0,rgba(36,80,111,0) 60%),var(--navy)}
+.hero .f .big{color:var(--gold2);font-size:clamp(42px,6.4vw,72px);line-height:1.04;margin-top:4px}
+.hero .w{padding:clamp(24px,3.2vw,44px)}
+.hero .w h3{font-size:26px}
+.lab{opacity:1}.hero .f .lab,.hero .f .sub{color:#C9D6E0}
+.hero .kpis{gap:22px 20px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+#urg a{color:var(--ink);text-decoration:none;font-weight:600}#urg a:hover{color:var(--goldInk)}#urg a .sub{display:block;font-weight:400}#urg .note a{color:#1D5078}
+.grid2{gap:20px;margin-top:20px}
+section[data-v=painel] .grid2>div{background:var(--bg);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+section[data-v=painel] .grid2 h3{margin-top:0}
+.bars{gap:12px}.bar i{height:10px;border-radius:999px;background:var(--navy)}.bar i.m{background:var(--orange)}
+/* cartões de números */
+#anK,#finK,#txK,#rkK,#nK{gap:14px}
+#anK div,#finK div,#txK div,#rkK div,#nK div{background:var(--bg);border:0;border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)}
+.kpis b{letter-spacing:-.02em}
+/* tabelas e listas */
+.scroll,#pzj,#tasks,#pz{border:0;border-radius:var(--r);box-shadow:var(--sh)}
+#pzj,#tasks,#pz{padding:4px 22px}
+th{background:transparent;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;padding-block:14px}
+th,td{padding-inline:9px;border-bottom-color:#EDEFF2}
+#tab .chip{font-size:12px;padding-inline:9px}
+tbody tr:last-child td,.task:last-child{border-bottom:0}
+tbody tr[data-id]{transition:background .12s}tbody tr[data-id]:hover{background:var(--soft)}
+.task{padding:16px 0;border-bottom-color:#EDEFF2;overflow-wrap:anywhere}
+.task .t{line-height:1.35;margin-bottom:3px}
+.empty{border:0;border-radius:var(--r);padding:40px 24px}
+/* etiquetas */
+.chip{border-radius:999px;font-weight:600;padding:4px 11px;border-color:transparent;background:#ECEFF2;letter-spacing:0}
+.chip.out{border-width:1px}
+/* botões e campos */
+button{border-radius:999px;background:var(--navy);border-color:var(--navy);font-weight:600;font-size:15px;letter-spacing:0;padding-inline:20px;transition:background .15s,transform .1s}
+button:hover{background:#1D4662;border-color:#1D4662}button:active{transform:scale(.98)}
+button.ghost{border:1px solid #CBD3DA;background:var(--bg);color:var(--navy)}button.ghost:hover{background:var(--navySoft);border-color:var(--navySoft)}
+button.ghost[data-pct].on{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.sm{font-size:14px;padding-inline:14px}
+input,select,textarea{border:1px solid #D5DBE1;border-radius:12px;padding-inline:14px}
+input[type=checkbox]{accent-color:var(--navy)}.task input[type=checkbox]{accent-color:var(--navy)}
+.tools{gap:10px;margin-bottom:18px}.tools input[type=search]{border-radius:999px;padding-inline:20px}.tools select{border-radius:999px;max-width:100%}
+:is(nav a,button,input,select,textarea,tr,summary,a):focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.drop{border:1.5px dashed #CDB88F!important;border-radius:var(--r);padding:20px;background:var(--bg)}
+/* intimações do DJEN */
+#dj{background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:4px 22px}#djN{margin:0 0 12px}
+.dj{padding:18px 0;border-bottom:1px solid #EDEFF2;overflow-wrap:anywhere}.dj:last-child{border-bottom:0}
+.dj .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}.dj .top b{font-size:17px}
+.dj p{margin:8px 0 12px;max-width:80ch}.dj .row{display:flex;flex-wrap:wrap;gap:8px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--navy);color:#fff;font-weight:600;font-size:15px;text-decoration:none}a.btn:hover{background:#1D4662;color:#fff}
+a.btn.alt{background:var(--bg);color:var(--navy);box-shadow:inset 0 0 0 1px #CBD3DA}a.btn.alt:hover{background:var(--navySoft);color:var(--navy)}
+.dj .row button{min-height:44px}
+/* fichas laterais */
+#panel,#nPanel{border:0;box-shadow:none}#panel.open,#nPanel.open{box-shadow:-24px 0 70px rgba(18,46,67,.22)}
+#shade{background:rgba(18,30,42,.36);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#panel .head,#nPanel .head{border:0;padding:22px 24px}#panel .body,#nPanel .body{padding-inline:24px}
+#panel .head .lab,#nPanel .head .lab{color:var(--gold2)}
+#panel .head button,#nPanel .head button{background:rgba(255,255,255,.14);border-color:transparent}
+.risk{border:0;border-radius:var(--r);background:var(--soft);padding:22px}
+.lock{border:0;border-radius:var(--r);padding:6px 22px 22px}
+.atuc{border-color:var(--line);border-radius:16px;background:var(--bg)}.atuc.on{border-color:var(--navy)}
+.debwarn{border:0;border-radius:14px;background:#FBF3E4;padding:12px 16px}
+.tl li{border-left:2px solid var(--gold2)}.prog,.prog i{border-radius:999px}
+#toast{border-radius:999px;padding:12px 20px;box-shadow:0 12px 40px rgba(18,46,67,.3)}#toast button{background:var(--gold2);color:var(--navy)}
+footer .wrap span span,footer .wrap i{color:var(--gold2)!important}
+@media(min-width:601px){#tab th:first-child,#tab td:first-child{padding-left:20px}}
+@media(max-width:600px){
+  h2{font-size:30px}.hero{border-radius:22px}.hero .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pzj,#tasks,#pz{padding-inline:16px}.stack tbody tr{padding-inline:6px}.stack td::before{font-weight:600;font-size:12.5px}
+  .tools select,.tools button{flex:1 1 150px}.tools input[type=search]{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -151,11 +246,11 @@ footer a{color:#fff}
 <section data-v="carteira" class="band"><div class="wrap">
   <div class="eyebrow">Precatórios adquiridos em 2025 e 2026</div><h2>Carteira</h2>
   <div class="tools">
-    <input type="search" id="q" placeholder="Buscar cedente, devedor ou nº do processo" aria-label="Buscar">
+    <input type="search" id="q" placeholder="Buscar por nome, CPF ou nº do processo" aria-label="Buscar">
     <select id="fSt" aria-label="Situação"><option value="">Todas as situações</option></select>
     <select id="fTr" aria-label="Tribunal"><option value="">Todos os tribunais</option></select>
     <select id="fAno" aria-label="Ano"><option value="">Todos os anos</option></select>
-    <select id="fVe" aria-label="Vencimento"><option value="">Vencidos e a vencer</option><option value="venc">Só vencidos</option><option value="avencer">Só a vencer</option><option value="sem">Sem orçamento</option><option value="esp">Regime especial</option><option value="pago">Pagos</option><option value="semorig">Sem processo de origem</option></select>
+    <select id="fVe" aria-label="Vencimento"><option value="">Vencidos e a vencer</option><option value="venc">Só vencidos</option><option value="avencer">Só a vencer</option><option value="sem">Sem orçamento</option><option value="esp">Regime especial</option><option value="pago">Pagos</option><option value="semorig">Sem processo de origem</option><option value="cnj">Número a conferir</option></select>
     <select id="fRg" aria-label="Regime do devedor"><option value="">Regime geral e especial</option><option value="Geral">Regime geral</option><option value="Especial">Regime especial</option></select>
     <select id="fSf" aria-label="Safra de aquisição"><option value="">Aquisições de 2025 e 2026</option><option value="2025">Adquiridos em 2025</option><option value="2026">Adquiridos em 2026</option></select>
     <button id="novo" hidden>Novo precatório</button>
@@ -189,7 +284,12 @@ footer a{color:#fff}
 
 <section data-v="prazos" class="band"><div class="wrap">
   <div class="eyebrow">Controladoria</div><h2>Prazos e tarefas</h2>
-  <h3 style="margin-top:0">Prazos judiciais</h3>
+  <h3 style="margin-top:0">Intimações do DJEN</h3>
+  <div class="tools"><input type="search" id="djQ" placeholder="Buscar por nome, CPF ou nº do processo" aria-label="Buscar intimação">
+    <select id="djSt" aria-label="Situação das intimações"><option value="ab">A conferir</option><option value="ok">Conferidas</option><option value="">Todas</option></select></div>
+  <p class="note" id="djN" aria-live="polite"></p>
+  <div id="dj"></div>
+  <h3>Prazos judiciais</h3>
   <div id="pzj"></div>
   <details id="pzjAdd" style="margin-top:12px"><summary class="sub">Lançar prazo judicial</summary>
     <form id="zf" class="fs" style="margin-top:12px">
@@ -205,7 +305,7 @@ footer a{color:#fff}
       <div style="grid-column:1/-1"><button>Lançar prazo</button></div>
     </form>
   </details>
-  <p class="note">As intimações não são puxadas automaticamente: o DJEN bloqueia consultas feitas de fora do Brasil. Lance aqui cada intimação dos precatórios. Na dúvida, marque <b>Duvidoso</b> e use a data mais cedo possível.</p>
+  <p class="note">A consulta diária ao DJEN traz as intimações novas para a lista acima, sem calcular a data fatal. Depois de ler o inteiro teor, lance aqui o prazo. Na dúvida, marque <b>Duvidoso</b> e use a data mais cedo possível.</p>
 
   <h3>Análise dos prazos de pagamento</h3>
   <div class="kpis" id="anK" style="margin:0 0 14px"></div>
@@ -384,10 +484,10 @@ function renderPainel(){
   $('#heroF').innerHTML=h;renderPnTax();
   const urg=tOpen.filter(t=>t.urgente||(t.prazo&&daysTo(t.prazo)<=7)).concat([]);
   const pzs=L.filter(p=>p.prazo&&daysTo(p.prazo)!=null&&daysTo(p.prazo)<=15);
-  const zs=Object.values(S.Z).filter(z=>zOpen(z)&&(z.situacao==='Duvidoso'||(z.fatal&&daysTo(z.fatal)<=15))).sort((a,b)=>(a.fatal||'0').localeCompare(b.fatal||'0'));
+  const zs=Object.values(S.Z).filter(z=>zOpen(z)&&(z.situacao==='Duvidoso'||(z.fatal&&daysTo(z.fatal)<=15))).sort((a,b)=>!a.fatal-!b.fatal||(a.fatal||b.inicio||'').localeCompare(b.fatal||a.inicio||''));
   const an=L.map(payAn).filter(Boolean),atr=an.filter(a=>a.sit==='Em atraso').length,vag=an.filter(a=>a.sit==='Vence agora').length;
   $('#urg').innerHTML=(urg.length||pzs.length||zs.length||atr||vag)?
-    zs.map(z=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#prazos">${esc(z.ato)}${z.precId?' · '+esc(precLabel(z.precId)):''}</a><span class="chip hot">${esc(z.fatal?prazoTxt(z.fatal):z.situacao)}</span></div>`).join('')+
+    zs.slice(0,5).map(z=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#prazos">${esc(String(z.ato||'').replace(/^Intimação DJEN: /,'').replace(/: conferir o ato e o prazo$/,''))}${z.precId?'<span class="sub">'+esc(precLabel(z.precId))+'</span>':''}</a><span class="chip hot">${esc(z.fatal?prazoTxt(z.fatal):z.situacao)}</span></div>`).join('')+(zs.length>5?`<p class="note"><a href="#prazos">Ver os ${zs.length} prazos a conferir</a></p>`:'')+
     ((atr||vag)?`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#prazos">Pagamento: ${atr?atr+' precatório(s) em atraso':''}${atr&&vag?' e ':''}${vag?vag+' com prazo constitucional vencendo':''}</a><span class="chip hot">Análise</span></div>`:'')+
     pzs.map(p=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#carteira" data-open="${esc(p.id)}">${esc(p.prazoDesc||'Prazo')} · ${esc(precLabel(p.id))}</a><span class="chip hot">${esc(prazoTxt(p.prazo))}</span></div>`).join('')+
     urg.slice(0,6).map(t=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(t.titulo)}<br><span class="sub">${esc(precLabel(t.precId))}</span></span><span class="chip ${t.urgente?'hot':''}">${esc(t.prazo?prazoTxt(t.prazo):t.resp)}</span></div>`).join('')+
@@ -423,8 +523,8 @@ function vencOf(x){if(x.status==='Pago')return{k:'pago',t:'Pago',c:'ok',long:'J�
 const vencChip=x=>{const v=vencOf(x);return`<span class="chip ${v.c}" title="${esc(v.long)}">${esc(v.t)}${v.y&&v.k!=='esp'?' · '+v.y:''}</span>`};
 function renderTab(){
   const q=$('#q').value.trim().toLowerCase(),st=$('#fSt').value,tr=$('#fTr').value,an=$('#fAno').value,sf=$('#fSf').value,ve=$('#fVe').value,rg=$('#fRg').value;
-  const L=list().filter(p=>(!ve||(ve==='semorig'?!(p.origem||'').trim():vencOf(p).k===ve))&&(!rg||regOf(p)===rg)&&(!st||(st==='__res'?resOf(p)?.k==='res':st==='__ver'?resOf(p)?.k==='ver':p.status===st))&&(!tr||p.tribunal===tr)&&(!an||(p.ano||'Sem ano')===an)&&(!sf||safra(p)===sf)&&(!q||[p.cedente,p.devedor,p.precatorio,p.origem,p.doc].join(' ').toLowerCase().includes(q)));
-  $('#tab tbody').innerHTML=L.length?L.map(p=>`<tr data-id="${esc(p.id)}" tabindex="0"><td>${esc(String(p.n).padStart(2,'0'))}</td><td>${esc(p.cedente)}</td><td>${esc(p.devedor)}<br><span class="sub">${esc(p.tribunal)}</span> ${regChip(p)}</td><td>${esc(p.precatorio)}<br>${(p.origem||'').trim()?`<span class="sub">origem ${esc(p.origem)}</span>`:'<span class="chip hot">Sem processo de origem</span>'}</td><td>${vencChip(p)}${posOf(p)?'<br>'+posTxt(p):''}</td><td class="r">${esc(brl(p.face))}</td><td>${chipSt(p.status)}${resOf(p)?'<br>'+resChip(p):''}</td><td>${riskChip(p)}</td><td>${(()=>{const z=Object.values(S.Z).filter(z=>z.precId===p.id&&zOpen(z)).sort((a,b)=>(a.fatal||'0').localeCompare(b.fatal||'0'))[0];const d=p.prazo||(z&&z.fatal);return d?`<span class="chip ${daysTo(d)<=7?'hot':''}">${esc(prazoTxt(d))}</span>`:z?'<span class="chip hot">Duvidoso</span>':''})()}</td></tr>`).join('')
+  const L=list().filter(p=>(!ve||(ve==='semorig'?!(p.origem||'').trim():ve==='cnj'?cnjRuim(p):vencOf(p).k===ve))&&(!rg||regOf(p)===rg)&&(!st||(st==='__res'?resOf(p)?.k==='res':st==='__ver'?resOf(p)?.k==='ver':p.status===st))&&(!tr||p.tribunal===tr)&&(!an||(p.ano||'Sem ano')===an)&&(!sf||safra(p)===sf)&&achou(q,[p.cedente,p.devedor,p.precatorio,p.origem,p.doc]));
+  $('#tab tbody').innerHTML=L.length?L.map(p=>`<tr data-id="${esc(p.id)}" tabindex="0"><td>${esc(String(p.n).padStart(2,'0'))}</td><td>${esc(p.cedente)}</td><td>${esc(p.devedor)}<br><span class="sub">${esc(p.tribunal)}</span> ${regChip(p)}</td><td>${esc(p.precatorio)}${cnjChip(p.precatorio)}<br>${(p.origem||'').trim()?`<span class="sub">origem ${esc(p.origem)}</span>${cnjChip(p.origem)}`:'<span class="chip hot">Sem processo de origem</span>'}</td><td>${vencChip(p)}${posOf(p)?'<br>'+posTxt(p):''}</td><td class="r">${esc(brl(p.face))}</td><td>${chipSt(p.status)}${resOf(p)?'<br>'+resChip(p):''}</td><td>${riskChip(p)}</td><td>${(()=>{const z=Object.values(S.Z).filter(z=>z.precId===p.id&&zOpen(z)).sort((a,b)=>(a.fatal||'0').localeCompare(b.fatal||'0'))[0];const d=p.prazo||(z&&z.fatal);return d?`<span class="chip ${daysTo(d)<=7?'hot':''}">${esc(prazoTxt(d))}</span>`:z?'<span class="chip hot">Duvidoso</span>':''})()}</td></tr>`).join('')
     :`<tr><td colspan="9"><div class="empty">${Object.keys(S.P).length?'Nenhum precatório com esses filtros.':'A carteira está vazia.'}</div></td></tr>`;
   const vv=L.filter(p=>vencOf(p).k==='venc'),va=L.filter(p=>vencOf(p).k==='avencer'),es=L.filter(p=>regOf(p)==='Especial'&&p.status!=='Pago'),sm=a=>brlK(a.reduce((s,p)=>s+(p.atualizado||p.face||0),0));
   $('#tabNote').textContent=`${L.length} de ${Object.keys(S.P).length} precatórios. Vencidos: ${vv.length} (${sm(vv)}). A vencer: ${va.length} (${sm(va)}). Em regime especial, a receber: ${es.length}.${(()=>{const rr=L.filter(p=>resOf(p)?.k==='res'),vr=L.filter(p=>resOf(p)?.k==='ver');return(rr.length?` Pagos com valor ainda a receber: ${rr.length}${rr.some(p=>p.residuoValor)?' ('+brlK(rr.reduce((s,p)=>s+(p.residuoValor||0),0))+' informados)':''}.`:'')+(vr.length?` Pagos sem conferência de resíduo: ${vr.length}.`:'')})()} Clique numa linha para abrir a ficha.`;
@@ -542,9 +642,17 @@ function openP(id){S.open=id;const p=S.P[id];if(!p)return;const ro=!S.canWrite;
   $('#pBody').innerHTML=h;renderPSub();
   $('#panel').classList.add('open');$('#shade').classList.add('open');$('#close').focus();}
 const cnjD=v=>String(v||'').replace(/\D/g,'');
-function origHtml(p){const o=(p.origem||'').trim(),d=cnjD(o);
+/* número CNJ: 20 dígitos e dígito verificador (módulo 97). Números internos dos tribunais não são avaliados */
+function cnjErr(v){const s=String(v||''),re=/\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}(?!\d)/g,n=digs(s).length;let T=s.match(re)||[];if(!T.length&&n===20)T=[s];
+  if(T.some(t=>{const d=digs(t);let r=0;for(const c of d.slice(0,7)+d.slice(9)+d.slice(7,9))r=(r*10+ +c)%97;return r!==1}))return'algum dígito está errado';
+  return!T.length&&(/\d-\d{1,2}\.\d{4}\./.test(s)||n>17&&n<23)?'falta ou sobra dígito':''}
+const cnjRuim=p=>!!(cnjErr(p.origem)||cnjErr(p.precatorio));
+const cnjChip=v=>{const e=cnjErr(v);return e?`<br><span class="chip hot">Nº a conferir: ${e}</span>`:''};
+const cnjAviso=p=>[['origem','processo de origem'],['precatorio','precatório']].map(([k,l])=>[cnjErr(p[k]),l,p[k]]).filter(([e])=>e).map(([e,l,v])=>`<p class="debwarn"><b>Confira o número do ${l}:</b> em ${esc(v)}, ${e}. Com o número errado, as intimações do DJEN não são encontradas.</p>`).join('');
+function origHtml(p){return cnjAviso(p)+origLin(p)}
+function origLin(p){const o=(p.origem||'').trim(),d=cnjD(o);
   if(!o)return`<p class="note"><span class="chip hot">Processo de origem</span> Ainda não preenchido. Lance o número (padrão CNJ, 20 dígitos) no campo "Processo de origem" logo abaixo, em Identificação: ele serve para acompanhar as intimações e para as análises futuras.</p>`;
-  return`<p class="note"><span class="chip">Processo de origem</span> <b>${esc(o)}</b>${d.length!==20?' <span class="chip hot">conferir o número: o padrão CNJ tem 20 dígitos</span>':''} · <a href="https://comunica.pje.jus.br/consulta?numeroProcesso=${encodeURIComponent(d)}" target="_blank" rel="noopener">Ver as intimações no DJEN</a> · <button type="button" class="ghost sm" data-copyo="${esc(o)}">Copiar o número</button></p>`}
+  return`<p class="note"><span class="chip">Processo de origem</span> <b>${esc(o)}</b> · <a href="https://comunica.pje.jus.br/consulta?numeroProcesso=${encodeURIComponent(d)}" target="_blank" rel="noopener">Ver as intimações no DJEN</a> · <button type="button" class="ghost sm" data-copyo="${esc(o)}">Copiar o número</button></p>`}
 function renderPSub(){const id=S.open;if(!id)return;
   if($('#pOrig'))$('#pOrig').innerHTML=origHtml(S.P[id]||{});
   if($('#pTopN')){const p=S.P[id],r=resOf(p),o=posOf(p);$('#pTopN').innerHTML=(r?`<p class="note">${resChip(p)} ${esc(r.long)}</p>`:'')+(o?`<p class="note">${posTxt(p)}${p.posLista?' <span class="sub">· '+esc(p.posLista)+'</span>':''}</p>`:p.status!=='Pago'?`<p class="note"><span class="chip">Fila</span> Posição na fila de pagamento ainda não consultada: preencha em "Posição na fila de pagamento".</p>`:'')}
@@ -598,11 +706,28 @@ $('#tf').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;co
 const ZSIT={Aberto:'',Duvidoso:'hot',Cumprido:'ok',Perdido:'out'};
 const zOpen=z=>z.situacao==='Aberto'||z.situacao==='Duvidoso';
 const zSort=(a,b)=>(zOpen(b[1])-zOpen(a[1]))||(a[1].fatal||'0').localeCompare(b[1].fatal||'0');
-function zRow(k,z,showPrec=true){const n=z.fatal?daysTo(z.fatal):null;
-  return`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><span><span class="t">${esc(z.ato)}</span><span class="sub">${showPrec&&z.precId?`<a href="#carteira" data-open="${esc(z.precId)}">${esc(precLabel(z.precId))}</a> · `:''}${z.dias?esc(z.dias+' dias '+(z.contagem||''))+' · ':''}${z.inicio?'intimação '+esc(fd(z.inicio))+' · ':''}${esc(z.obs||'')}${z.fonte?` <span class="sub">(fonte: ${esc(z.fonte)})</span>`:''}</span>
+/* busca por nome, CPF/CNPJ ou nº do processo, com ou sem acento e pontuação */
+function achou(q,campos){q=String(q||'').trim();if(!q)return true;const d=digs(q);
+  if(d.length>=3&&!/[a-z]/i.test(q))return campos.some(c=>digs(c).includes(d));
+  const t=nrmT(campos.join(' '));return nrmT(q).split(/\s+/).every(w=>t.includes(w))}
+function djParse(z){const m=/^(\S+) · (.*?) · (https?:\/\/\S+|sem link) · ([\s\S]*)$/.exec(z.obs||'');
+  return m?{proc:m[1],org:m[2],link:/^http/.test(m[3])&&!/\.intra\./.test(m[3])?m[3]:'',txt:m[4]}:{proc:'',org:'',link:(/https?:\/\/\S+/.exec(z.obs||'')||[''])[0],txt:z.obs||''}}
+function djRow(k,z,showPrec){const i=djParse(z),d=digs(i.proc),tit=String(z.ato||'').replace(/^Intimação DJEN: /,'').replace(/: conferir o ato e o prazo$/,'');
+  return`<div class="dj"><div class="top"><b>${esc(tit)}</b><span class="chip ${zOpen(z)?'hot':'ok'}">${zOpen(z)?'A conferir':'Conferida'}</span></div>
+  <span class="sub">${esc(fd(z.inicio))}${showPrec&&z.precId?` · <a href="#carteira" data-open="${esc(z.precId)}">${esc(precLabel(z.precId)||z.precId)}</a>`:''}${i.proc?' · processo '+esc(i.proc):''}${i.org?' · '+esc(i.org):''}</span>
+  <p>${esc(i.txt)}</p><div class="row">${i.link?`<a class="btn" href="${esc(i.link)}" target="_blank" rel="noopener">${/BuscaProcesso$/.test(i.link)?'Consultar no tribunal':'Ver inteiro teor'}</a>`:''}${d.length===20?`<a class="btn${i.link?' alt':''}" href="https://comunica.pje.jus.br/consulta?numeroProcesso=${d}" target="_blank" rel="noopener">Ver no DJEN</a>`:''}${S.canWrite?(zOpen(z)?`<button class="ghost" data-zok="${esc(k)}">Marcar conferida</button>`:`<button class="ghost" data-zre="${esc(k)}">Reabrir</button>`):''}</div></div>`}
+function renderDj(){const q=$('#djQ').value,st=$('#djSt').value,T=Object.entries(S.Z).filter(([,z])=>z.djenId);
+  const L=T.filter(([,z])=>{const p=S.P[z.precId]||{},i=djParse(z);return(!st||(st==='ab')===zOpen(z))&&achou(q,[p.cedente,p.devedor,p.doc,p.precatorio,p.origem,i.proc,i.org,z.ato,i.txt])}).sort((a,b)=>(b[1].inicio||'').localeCompare(a[1].inicio||''));
+  const V=S.djAll||q.trim()?L:L.slice(0,10);
+  $('#djN').textContent=`${L.length} de ${T.length} intimações, da mais nova para a mais antiga.`;
+  $('#dj').innerHTML=V.length?V.map(([k,z])=>djRow(k,z,true)).join('')+(V.length<L.length?`<div class="dj"><button class="ghost" id="djMais">Mostrar todas (${L.length})</button></div>`:''):`<div class="empty">${T.length?'Nenhuma intimação com essa busca.':'Nenhuma intimação recebida do DJEN.'}</div>`}
+['#djQ','#djSt'].forEach(s=>$(s).addEventListener('input',renderDj));
+$('#dj').addEventListener('click',e=>{if(e.target.id==='djMais'){S.djAll=1;renderDj()}});
+function zRow(k,z,showPrec=true){if(z.djenId)return djRow(k,z,showPrec);const n=z.fatal?daysTo(z.fatal):null;
+  return`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><span><span class="t">${esc(z.ato)}</span><span class="sub">${showPrec&&z.precId?`<a href="#carteira" data-open="${esc(z.precId)}">${esc(precLabel(z.precId))}</a> · `:''}${z.dias?esc(z.dias+' dias '+(z.contagem||''))+' · ':''}${z.inicio?'intimação '+esc(fd(z.inicio))+' · ':''}${esc(z.obs||'').replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">abrir inteiro teor</a>`)}${z.fonte?` <span class="sub">(fonte: ${esc(z.fonte)})</span>`:''}</span>
   ${S.canWrite?`<span class="row" style="margin-top:6px;gap:6px">${zOpen(z)?`<button class="ghost sm" data-zok="${esc(k)}">Marcar cumprido</button>`:`<button class="ghost sm" data-zre="${esc(k)}">Reabrir</button>`}${adm()?`<button class="ghost sm" data-zdel="${esc(k)}">Excluir</button>`:''}</span>`:''}</span>
   <span style="text-align:right"><span class="chip ${ZSIT[z.situacao]||''}">${esc(z.situacao)}</span><br><span class="sub">${z.fatal?esc(zOpen(z)?prazoTxt(z.fatal):fd(z.fatal)):'sem data fatal'}</span></span></div>`}
-function renderZ(){const E=Object.entries(S.Z).sort(zSort);
+function renderZ(){renderDj();const E=Object.entries(S.Z).filter(([,z])=>!z.djenId).sort(zSort);
   $('#pzj').innerHTML=E.length?E.map(([k,z])=>zRow(k,z)).join(''):'<div class="empty">Nenhum prazo judicial lançado.</div>';
   $('#pzjAdd').hidden=!S.canWrite;}
 /* soma dias úteis (seg a sex) pulando o recesso de 20/12 a 20/01; não conhece feriados locais */
