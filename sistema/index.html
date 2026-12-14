@@ -605,9 +605,10 @@ const FTX=[['irrfAtitude8','IRRF retido no CNPJ da Atitude8, compensável (R$)',
 const compraDe=f=>f&&(f.aquisicao!=null||f.recebedor||despOf(f))?{valor:f.aquisicao??null,data:f.dataAquisicao||'',pagoEm:f.dataPagAquisicao||'',desagio:f.desagio??null,despCartorio:f.despCartorio??null,despCertidoes:f.despCertidoes??null,outrasDesp:f.outrasDesp??null,outrasDespDesc:f.outrasDespDesc||'',recebedor:f.recebedor||''}:null;
 const compraOf=id=>adm()?compraDe(S.F[id]):(S.P[id]?.compra||null);
 /* o Jurídico vê valor pago pelo crédito, despesas e dados bancários do cedente (espelhados em precatorios/<id>.compra); intermediação e resultado ficam só em fin */
+const stab=o=>o==null?'null':JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]??null]));
 function syncCompra(){if(!adm()||!db||!S.live?.P||!S.live?.F||S.syncC)return;const ups=[];
   for(const [id,p] of Object.entries(S.P)){const t=compraDe(S.F[id]);
-    if(JSON.stringify(p.compra??null)!==JSON.stringify(t))ups.push([id,t])}
+    if(stab(p.compra)!==stab(t))ups.push([id,t])}
   if(!ups.length)return;S.syncC=true;Promise.all(ups.map(([id,t])=>db.doc('precatorios/'+id).update({compra:t}).catch(()=>{}))).finally(()=>{S.syncC=false})}
 const despOf=f=>num0(f?.despCartorio)+num0(f?.despCertidoes)+num0(f?.outrasDesp);
 const custoOf=f=>f&&f.aquisicao!=null?num0(f.aquisicao)+num0(f.intermediacao)+despOf(f):null;
