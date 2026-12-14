@@ -12,6 +12,7 @@ O sistema roda como artefato do Claude (claude.ai): os dados ficam no banco de d
 | `sistema/lib/` | Leitor de PDF (pdf.js) e índices oficiais de correção (`indices.js`) |
 | `sistema/img/` | Logotipo e ícone |
 | `scripts/backup_atitude8.py` | Gera a cópia de segurança mensal (JSON completo e planilha XLSX) a partir das coleções do banco |
+| `scripts/djen_atitude8.py` | Consulta o DJEN pelos processos de cada precatório e grava as comunicações novas (roda de um computador no Brasil) |
 | `scripts/resumo_semanal_atitude8.py` | Monta o resumo semanal enviado por e-mail (prazos, tarefas, novos casos, carteira, despesas) |
 
 ## Uso dos scripts
