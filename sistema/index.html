@@ -286,7 +286,7 @@ footer .wrap span span,footer .wrap i{color:var(--gold2)!important}
   <div class="eyebrow">Controladoria</div><h2>Prazos e tarefas</h2>
   <h3 style="margin-top:0">Intimações do DJEN</h3>
   <div class="tools"><input type="search" id="djQ" placeholder="Buscar por nome, CPF ou nº do processo" aria-label="Buscar intimação">
-    <select id="djSt" aria-label="Situação das intimações"><option value="ab">A conferir</option><option value="ok">Conferidas</option><option value="">Todas</option></select></div>
+    <select id="djSt" aria-label="Situação das intimações"><option value="ab">A conferir</option><option value="venc">Prazo vencido</option><option value="ok">Conferidas</option><option value="">Todas</option></select></div>
   <p class="note" id="djN" aria-live="polite"></p>
   <div id="dj"></div>
   <h3>Prazos judiciais</h3>
@@ -305,7 +305,7 @@ footer .wrap span span,footer .wrap i{color:var(--gold2)!important}
       <div style="grid-column:1/-1"><button>Lançar prazo</button></div>
     </form>
   </details>
-  <p class="note">A consulta diária ao DJEN traz as intimações novas para a lista acima, sem calcular a data fatal. Depois de ler o inteiro teor, lance aqui o prazo. Na dúvida, marque <b>Duvidoso</b> e use a data mais cedo possível.</p>
+  <p class="note">A consulta diária ao DJEN traz as intimações novas para a lista acima, com prazo fatal de 3 dias úteis contados da disponibilização. Se o ato fixar prazo menor, ou para controlar outro prazo, lance aqui. Na dúvida, marque <b>Duvidoso</b> e use a data mais cedo possível.</p>
 
   <h3>Análise dos prazos de pagamento</h3>
   <div class="kpis" id="anK" style="margin:0 0 14px"></div>
@@ -484,10 +484,10 @@ function renderPainel(){
   $('#heroF').innerHTML=h;renderPnTax();
   const urg=tOpen.filter(t=>t.urgente||(t.prazo&&daysTo(t.prazo)<=7)).concat([]);
   const pzs=L.filter(p=>p.prazo&&daysTo(p.prazo)!=null&&daysTo(p.prazo)<=15);
-  const zs=Object.values(S.Z).filter(z=>zOpen(z)&&(z.situacao==='Duvidoso'||(z.fatal&&daysTo(z.fatal)<=15))).sort((a,b)=>!a.fatal-!b.fatal||(a.fatal||b.inicio||'').localeCompare(b.fatal||a.inicio||''));
+  const zs=Object.values(S.Z).filter(z=>zOpen(z)&&(z.situacao==='Duvidoso'||(z.fatal&&daysTo(z.fatal)<=15))).sort(zUrg),zv=zs.filter(zVenc).length;
   const an=L.map(payAn).filter(Boolean),atr=an.filter(a=>a.sit==='Em atraso').length,vag=an.filter(a=>a.sit==='Vence agora').length;
   $('#urg').innerHTML=(urg.length||pzs.length||zs.length||atr||vag)?
-    zs.slice(0,5).map(z=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#prazos">${esc(String(z.ato||'').replace(/^Intimação DJEN: /,'').replace(/: conferir o ato e o prazo$/,''))}${z.precId?'<span class="sub">'+esc(precLabel(z.precId))+'</span>':''}</a><span class="chip hot">${esc(z.fatal?prazoTxt(z.fatal):z.situacao)}</span></div>`).join('')+(zs.length>5?`<p class="note"><a href="#prazos">Ver os ${zs.length} prazos a conferir</a></p>`:'')+
+    zs.slice(0,5).map(z=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#prazos">${esc(String(z.ato||'').replace(/^Intimação DJEN: /,'').replace(/: conferir o ato e o prazo$/,''))}${z.precId?'<span class="sub">'+esc(precLabel(z.precId))+'</span>':''}</a><span class="chip hot">${esc(z.fatal?prazoTxt(z.fatal):z.situacao)}</span></div>`).join('')+(zs.length>5?`<p class="note"><a href="#prazos">Ver os ${zs.length} prazos a conferir${zv?` (${zv} com prazo vencido)`:''}</a></p>`:'')+
     ((atr||vag)?`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#prazos">Pagamento: ${atr?atr+' precatório(s) em atraso':''}${atr&&vag?' e ':''}${vag?vag+' com prazo constitucional vencendo':''}</a><span class="chip hot">Análise</span></div>`:'')+
     pzs.map(p=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#carteira" data-open="${esc(p.id)}">${esc(p.prazoDesc||'Prazo')} · ${esc(precLabel(p.id))}</a><span class="chip hot">${esc(prazoTxt(p.prazo))}</span></div>`).join('')+
     urg.slice(0,6).map(t=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(t.titulo)}<br><span class="sub">${esc(precLabel(t.precId))}</span></span><span class="chip ${t.urgente?'hot':''}">${esc(t.prazo?prazoTxt(t.prazo):t.resp)}</span></div>`).join('')+
@@ -713,16 +713,25 @@ function achou(q,campos){q=String(q||'').trim();if(!q)return true;const d=digs(q
 function djParse(z){const m=/^(\S+) · (.*?) · (https?:\/\/\S+|sem link) · ([\s\S]*)$/.exec(z.obs||'');
   return m?{proc:m[1],org:m[2],link:/^http/.test(m[3])&&!/\.intra\./.test(m[3])?m[3]:'',txt:m[4]}:{proc:'',org:'',link:(/https?:\/\/\S+/.exec(z.obs||'')||[''])[0],txt:z.obs||''}}
 function djRow(k,z,showPrec){const i=djParse(z),d=digs(i.proc),tit=String(z.ato||'').replace(/^Intimação DJEN: /,'').replace(/: conferir o ato e o prazo$/,'');
-  return`<div class="dj"><div class="top"><b>${esc(tit)}</b><span class="chip ${zOpen(z)?'hot':'ok'}">${zOpen(z)?'A conferir':'Conferida'}</span></div>
+  return`<div class="dj"><div class="top"><b>${esc(tit)}</b><span class="row">${z.fatal?`<span class="chip ${zOpen(z)?'hot':''}">Prazo fatal: ${esc(zOpen(z)?prazoTxt(z.fatal):fd(z.fatal))}</span>`:''}<span class="chip ${zOpen(z)?'':'ok'}">${zOpen(z)?'A conferir':'Conferida'}</span></span></div>
   <span class="sub">${esc(fd(z.inicio))}${showPrec&&z.precId?` · <a href="#carteira" data-open="${esc(z.precId)}">${esc(precLabel(z.precId)||z.precId)}</a>`:''}${i.proc?' · processo '+esc(i.proc):''}${i.org?' · '+esc(i.org):''}</span>
   <p>${esc(i.txt)}</p><div class="row">${i.link?`<a class="btn" href="${esc(i.link)}" target="_blank" rel="noopener">${/BuscaProcesso$/.test(i.link)?'Consultar no tribunal':'Ver inteiro teor'}</a>`:''}${d.length===20?`<a class="btn${i.link?' alt':''}" href="https://comunica.pje.jus.br/consulta?numeroProcesso=${d}" target="_blank" rel="noopener">Ver no DJEN</a>`:''}${S.canWrite?(zOpen(z)?`<button class="ghost" data-zok="${esc(k)}">Marcar conferida</button>`:`<button class="ghost" data-zre="${esc(k)}">Reabrir</button>`):''}</div></div>`}
 function renderDj(){const q=$('#djQ').value,st=$('#djSt').value,T=Object.entries(S.Z).filter(([,z])=>z.djenId);
-  const L=T.filter(([,z])=>{const p=S.P[z.precId]||{},i=djParse(z);return(!st||(st==='ab')===zOpen(z))&&achou(q,[p.cedente,p.devedor,p.doc,p.precatorio,p.origem,i.proc,i.org,z.ato,i.txt])}).sort((a,b)=>(b[1].inicio||'').localeCompare(a[1].inicio||''));
+  const L=T.filter(([,z])=>{const p=S.P[z.precId]||{},i=djParse(z);return(!st||(st==='venc'?zVenc(z):(st==='ab')===zOpen(z)))&&achou(q,[p.cedente,p.devedor,p.doc,p.precatorio,p.origem,i.proc,i.org,z.ato,i.txt])}).sort((a,b)=>(b[1].inicio||'').localeCompare(a[1].inicio||''));
   const V=S.djAll||q.trim()?L:L.slice(0,10);
-  $('#djN').textContent=`${L.length} de ${T.length} intimações, da mais nova para a mais antiga.`;
+  $('#djN').textContent=`${L.length} de ${T.length} intimações, da mais nova para a mais antiga. ${T.filter(([,z])=>zVenc(z)).length} com prazo vencido sem conferir.`;
   $('#dj').innerHTML=V.length?V.map(([k,z])=>djRow(k,z,true)).join('')+(V.length<L.length?`<div class="dj"><button class="ghost" id="djMais">Mostrar todas (${L.length})</button></div>`:''):`<div class="empty">${T.length?'Nenhuma intimação com essa busca.':'Nenhuma intimação recebida do DJEN.'}</div>`}
 ['#djQ','#djSt'].forEach(s=>$(s).addEventListener('input',renderDj));
 $('#dj').addEventListener('click',e=>{if(e.target.id==='djMais'){S.djAll=1;renderDj()}});
+/* regra do escritório: toda intimação do DJEN tem prazo fatal de 3 dias úteis, contados do dia útil seguinte à disponibilização.
+   Pula fins de semana e feriados nacionais fixos; não desconta o recesso nem feriados locais, para a data nunca ficar tarde demais. */
+const FERN=['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25'];
+function fatal3(ini){const d=pd(ini);if(!d||isNaN(d))return'';const f=()=>[d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+  for(let n=0;n<3;){d.setDate(d.getDate()+1);if(d.getDay()%6&&!FERN.includes(f()))n++}return d.getFullYear()+'-'+f()}
+const zAuto=z=>z.djenId&&!z.fatal&&z.inicio?{...z,fatal:fatal3(z.inicio)}:z;
+const zVenc=z=>zOpen(z)&&!!z.fatal&&daysTo(z.fatal)<0;
+/* primeiro o que ainda dá tempo (mais perto primeiro), depois os vencidos (mais recentes primeiro), por fim os sem data */
+const zUrg=(a,b)=>{const g=z=>!z.fatal?2:daysTo(z.fatal)<0?1:0;return g(a)-g(b)||(g(a)===1?-1:1)*(a.fatal||'').localeCompare(b.fatal||'')};
 function zRow(k,z,showPrec=true){if(z.djenId)return djRow(k,z,showPrec);const n=z.fatal?daysTo(z.fatal):null;
   return`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><span><span class="t">${esc(z.ato)}</span><span class="sub">${showPrec&&z.precId?`<a href="#carteira" data-open="${esc(z.precId)}">${esc(precLabel(z.precId))}</a> · `:''}${z.dias?esc(z.dias+' dias '+(z.contagem||''))+' · ':''}${z.inicio?'intimação '+esc(fd(z.inicio))+' · ':''}${esc(z.obs||'').replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">abrir inteiro teor</a>`)}${z.fonte?` <span class="sub">(fonte: ${esc(z.fonte)})</span>`:''}</span>
   ${S.canWrite?`<span class="row" style="margin-top:6px;gap:6px">${zOpen(z)?`<button class="ghost sm" data-zok="${esc(k)}">Marcar cumprido</button>`:`<button class="ghost sm" data-zre="${esc(k)}">Reabrir</button>`}${adm()?`<button class="ghost sm" data-zdel="${esc(k)}">Excluir</button>`:''}</span>`:''}</span>
@@ -1370,7 +1379,7 @@ function renderAll(){syncCompra();fillFilters();renderPainel();renderTab();rende
     renderNSub()}}}
 
 function sub(path,key){let first=true;
-  db.collection(path).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());S[key]=o;if(!s.metadata.fromCache)(S.live=S.live||{})[key]=1;atuLive();if(!s.metadata.fromCache&&first){first=false;clearTimeout(timer);sync('')}renderAll()},
+  db.collection(path).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=key==='Z'?zAuto(d.data()):d.data());S[key]=o;if(!s.metadata.fromCache)(S.live=S.live||{})[key]=1;atuLive();if(!s.metadata.fromCache&&first){first=false;clearTimeout(timer);sync('')}renderAll()},
     e=>{clearTimeout(timer);sync(e?.code==='revoked'?'Acesso encerrado':'Falha ao carregar parte dos dados')});}
 
 async function start(){
