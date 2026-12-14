@@ -1,0 +1,9 @@
+# Dados de cedentes, cópias de segurança e comprovantes NUNCA entram no repositório
+seed*/
+*.json
+*.xlsx
+comprovantes/
+backups/
+2026-*/
+2027-*/
+__pycache__/

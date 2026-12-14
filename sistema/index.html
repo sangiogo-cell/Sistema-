@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Atitude8</title>
+<meta name="claude:search" content="Sistema de gestão da carteira de precatórios adquiridos por cessão de crédito. Painel com valores investidos, crédito, recebimentos e resultado; carteira com busca e filtros; ficha de cada precatório com situação jurídica, riscos, valor provável a receber, cópia integral com análise por IA, auditoria, andamentos e prazos; impostos da operação no lucro presumido; tarefas; área financeira restrita ao administrador. Também chamado de controle de precatórios, gestão de cessões ou CRM jurídico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="img/icone.png">
+<style>
+/* Identidade visual de atitude8.com.br: Inter, tinta #1A1A18, papel #F2F0EB, azul-marinho #003A6B e laranja #ff5922 do logo */
+:root{color-scheme:light;--bg:#fff;--paper:#F2F0EB;--ink:#1A1A18;--mute:#5B5955;--mute2:#7A7873;--line:#E2DFD8;--soft:#F5F3EF;
+  --navy:#003A6B;--navySoft:#E3EBF3;--orange:#ff5922;--orangeSoft:#FBE3D9;--orangeInk:#C8341F}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:clamp(24px,3.4vw,34px)}h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px}h3{font-size:19px;margin:26px 0 10px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.brand img{height:40px;width:auto;display:block}
+.brand .eyebrow{border-left:1.5px solid var(--line);padding-left:16px}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.chip{display:inline-block;padding:3px 10px;border-radius:2px;font-size:12.5px;font-weight:700;letter-spacing:.02em;background:var(--soft);color:var(--ink);white-space:nowrap;border:1px solid var(--line)}
+.chip.ok{background:var(--navySoft);color:var(--navy);border-color:transparent}.chip.hot{background:var(--orangeSoft);color:var(--orangeInk);border-color:transparent}.chip.out{background:transparent;border:1.5px solid currentColor}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:14px 14px 11px;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);border-color:var(--orange)}
+a{color:var(--navy)}a:hover{color:var(--orange)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+section[data-v]{display:none}section[data-v].on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--bg)}
+.hero .f{background:var(--navy);color:#fff;padding:clamp(20px,3vw,40px);border-top:4px solid var(--orange)}
+.hero .w{padding:clamp(20px,3vw,40px)}
+.hero .f a{color:#fff}
+.big{font-size:clamp(36px,6vw,60px)}
+.lab{font-size:14px;color:inherit;opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:22px}
+.kpis b{display:block;font:800 22px/1.15 Inter,sans-serif;letter-spacing:-.01em}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;background:var(--navy);border-radius:1px}
+.bar i.m{background:var(--orange)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-top:28px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:2px;padding:9px 10px;min-height:44px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--mute2)}
+textarea{min-height:110px;resize:vertical}
+.tools input[type=search]{flex:1 1 220px;width:auto}.tools select{width:auto}
+button{min-height:44px;padding:8px 18px;border-radius:2px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;font-weight:700;font-size:14px;letter-spacing:.03em;cursor:pointer}
+button:hover{background:#e84d1a;border-color:#e84d1a}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}button.ghost:hover{background:rgba(0,0,0,.05)}
+button.sm{min-height:36px;padding:4px 10px;font-size:13px}
+.scroll{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--soft)}
+td.r,th.r{text-align:right;white-space:nowrap}
+tbody tr[data-id]{cursor:pointer}tbody tr[data-id]:hover{background:var(--soft)}
+tfoot td{font-weight:800}
+.sub{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.atug{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}.atuc{border:1px solid #d7dee8;border-radius:10px;padding:12px 14px}.atuc.on{border:2px solid #003A6B}.atuc .vp{font-size:22px}
+.debwarn{flex-basis:100%;border-left:4px solid #ff5922;background:#fff3ee;padding:8px 12px;border-radius:6px;font-size:14px}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:2px;color:var(--mute);text-align:center;background:var(--bg)}
+#panel,#nPanel{position:fixed;inset:0 0 0 auto;width:min(760px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-20px 0 40px rgba(26,26,24,.18);z-index:20;overflow-y:auto;transform:translateX(105%);transition:transform .2s}
+#panel.open,#nPanel.open{transform:none}
+#shade{position:fixed;inset:0;background:rgba(26,26,24,.4);z-index:19;display:none}#shade.open{display:block}
+#panel .head,#nPanel .head{position:sticky;top:0;background:var(--navy);color:#fff;padding:16px 20px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;z-index:1;border-bottom:4px solid var(--orange)}
+#panel .head button,#nPanel .head button{color:#fff;border-color:#fff}
+#panel .body,#nPanel .body{padding:4px 20px 40px}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fs label,.full label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.full{margin-top:12px}
+.memo{width:100%}.memo td{padding:7px 10px;vertical-align:top}.memo td.r{white-space:nowrap;padding-inline-start:14px}.memo tr.tot td{border-top:2px solid var(--navy);font-weight:700}table.tx tr.tot td{border-top:2px solid var(--navy)}
+.lock{background:var(--paper);border-radius:2px;padding:2px 16px 16px;margin-top:22px;border-left:4px solid var(--navy)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-left:3px solid var(--orange);padding:4px 0 10px 12px;margin-left:4px}
+.tl .meta{font-size:13px;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.task input[type=checkbox]{width:22px;height:22px;min-height:0;margin-top:2px;accent-color:var(--orange)}
+.task.done .t{text-decoration:line-through;color:var(--mute)}
+.task .t{display:block;font-weight:600}
+#pzj,#tasks,#pz{background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:0 16px}
+#pzj .empty,#tasks .empty{border:0}
+details summary{cursor:pointer;font-weight:600}
+.kpis div{min-width:0}.kpis>div{container-type:inline-size}.kpis b{font-size:clamp(13px,10.5cqi,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kpis .big{font-size:clamp(20px,16cqi,40px)}
+#anK .sub,#finK .sub,#txK .sub{display:block;font-size:13px;line-height:1.35;margin-bottom:3px}#finK b+.sub{margin:4px 0 0;font-size:12px}
+#anK div,#finK div{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--navy);padding:12px 14px;border-radius:2px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:2px;display:none;gap:14px;align-items:center;z-index:30;font-size:14px}
+#toast.on{display:flex}#toast button{min-height:32px;padding:2px 10px;background:var(--orange);color:#fff;border:0}
+.check li{margin:6px 0}
+[hidden]{display:none!important}
+.risk{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:2px;padding:16px 18px;margin-top:22px}
+.risk .top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end}
+.risk .vp{font:800 clamp(26px,4vw,36px)/1.1 Inter,sans-serif;letter-spacing:-.01em;color:var(--navy)}
+.risk ul{margin:6px 0 0;padding-left:20px}.risk li{margin:4px 0}
+.drop{border:1.5px dashed var(--line);border-radius:2px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft)}
+.drop input[type=file]{width:auto;min-height:0;border:0;padding:0;background:transparent}
+.prog{height:6px;background:var(--line);border-radius:1px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--orange);width:0;transition:width .3s}
+.tx td,.tx th{white-space:nowrap}
+footer a{color:#fff}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.brand .eyebrow{border:0;padding:0}}
+@media(prefers-reduced-motion:reduce){#panel,#nPanel{transition:none}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.calc{display:grid;grid-template-columns:1fr auto;gap:4px 18px;max-width:520px;margin-top:10px;font-variant-numeric:tabular-nums}
+.calc .r{text-align:right}
+[data-pct].on{background:var(--navy);color:#fff;border-color:var(--navy)}.calc .tot{font-weight:800;border-top:1px solid var(--ink);padding-top:6px;margin-top:4px}
+.prop{background:#fff;border:1px solid var(--line);padding:32px 36px;margin-top:14px;font-size:15px;line-height:1.6;color:var(--ink)}
+.prop img{width:150px;height:auto}.prop h4{font:800 18px/1.3 Inter,sans-serif;letter-spacing:.02em;margin:22px 0 14px;color:var(--navy)}
+.prop .ref{background:var(--soft);padding:10px 14px;border-left:4px solid var(--orange);margin:14px 0}
+.prop .foot{margin-top:28px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--mute)}
+#printArea{display:none}
+@media print{html.pp body>*:not(#printArea){display:none!important}html.pp #printArea{display:block}html.pp .prop{border:0;padding:0;margin:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tbody tr{border-bottom:1px solid var(--line)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-block:18px">
+  <div class="wrap">
+    <div class="brand"><h1 style="margin:0"><img src="img/logo.png" alt="Atitude8 — Soluções em Créditos Judiciais" width="158" height="40"></h1><span class="eyebrow">Carteira de precatórios</span></div>
+    <div class="who"><span id="me">Carregando acesso…</span><span id="role" class="chip out"></span><span id="sync" class="sub"></span></div>
+  </div>
+</header>
+<nav><div class="wrap" id="tabs">
+  <a href="#painel">Painel</a><a href="#carteira">Carteira</a><a href="#novos">Novos casos</a><a href="#prazos">Prazos e tarefas</a><a href="#juridico">Jurídico</a><a href="#financeiro" data-adm hidden>Financeiro</a><a href="#acesso" data-adm hidden>Acesso</a>
+</div></nav>
+
+<main>
+<section data-v="painel" class="band"><div class="wrap">
+  <div class="hero">
+    <div class="f" id="heroF"><div class="lab">Carregando a carteira…</div></div>
+    <div class="w"><h3 style="margin-top:0">Urgente</h3><div id="urg"></div></div>
+  </div>
+  <div id="pnTax"></div>
+  <div class="grid2">
+    <div><h3>Precatórios por tribunal</h3><div class="bars" id="byTrib"></div></div>
+    <div><h3>Por ano do orçamento de pagamento</h3><div class="bars" id="byAno"></div><p class="note" id="barNote"></p></div>
+  </div>
+</div></section>
+
+<section data-v="carteira" class="band"><div class="wrap">
+  <div class="eyebrow">Precatórios adquiridos em 2025 e 2026</div><h2>Carteira</h2>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Buscar cedente, devedor ou nº do processo" aria-label="Buscar">
+    <select id="fSt" aria-label="Situação"><option value="">Todas as situações</option></select>
+    <select id="fTr" aria-label="Tribunal"><option value="">Todos os tribunais</option></select>
+    <select id="fAno" aria-label="Ano"><option value="">Todos os anos</option></select>
+    <select id="fVe" aria-label="Vencimento"><option value="">Vencidos e a vencer</option><option value="venc">Só vencidos</option><option value="avencer">Só a vencer</option><option value="sem">Sem orçamento</option><option value="esp">Regime especial</option><option value="pago">Pagos</option></select>
+    <select id="fRg" aria-label="Regime do devedor"><option value="">Regime geral e especial</option><option value="Geral">Regime geral</option><option value="Especial">Regime especial</option></select>
+    <select id="fSf" aria-label="Safra de aquisição"><option value="">Aquisições de 2025 e 2026</option><option value="2025">Adquiridos em 2025</option><option value="2026">Adquiridos em 2026</option></select>
+    <button id="novo" hidden>Novo precatório</button>
+  </div>
+  <div class="scroll"><table class="stack" id="tab"><thead><tr><th>Nº</th><th>Cedente</th><th>Devedor</th><th>Precatório</th><th>Vencimento</th><th class="r">Crédito</th><th>Situação</th><th>Risco</th><th>Prazo</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="tabNote"></p>
+</div></section>
+
+<section data-v="novos" class="band"><div class="wrap">
+  <div class="eyebrow">Prospecção, propostas e arquivo para revisão</div><h2>Novos casos</h2>
+  <div class="kpis" id="nK" style="margin:0 0 20px"></div>
+  <div class="tools">
+    <input type="search" id="nQ" placeholder="Buscar credor, devedor ou nº do processo" aria-label="Buscar análise">
+    <select id="nEt" aria-label="Etapa"><option value="ativos">Em análise e com proposta</option><option value="Em análise">Em análise</option><option value="Proposta">Com proposta</option><option value="Comprado">Comprados</option><option value="Arquivado">Arquivados</option><option value="rev">Arquivados com revisão vencida</option><option value="">Todos</option></select>
+    <select id="nRe" aria-label="Recomendação"><option value="">Todas as recomendações</option><option>Adquirir</option><option>Aguardar</option><option>Não adquirir</option><option value="-">A definir</option></select>
+    <button id="nNovo" class="ghost" hidden>Análise em branco</button>
+  </div>
+  <div id="nDrop" class="drop" hidden style="display:block;margin-bottom:16px;border-color:var(--orange);background:#fff">
+    <div class="row" style="gap:14px;align-items:center;flex-wrap:wrap">
+      <button type="button" id="nPdfBtn">Nova análise a partir do PDF</button>
+      <span class="sub" style="flex:1 1 280px">Escolha ou arraste aqui o PDF do processo (autos, ofício ou cópia integral). O sistema lê, preenche a ficha do cedente, calcula o valor e deixa a proposta pronta para revisar. PDF digitalizado também funciona: as páginas são lidas como imagem.</span>
+      <input type="file" id="nPdf" accept="application/pdf" hidden>
+    </div>
+    <label class="sub" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="nAutoProp" checked style="width:auto;min-height:0"> Já montar a proposta quando a recomendação não for "Não adquirir"</label>
+    <div id="nFlow" class="note" aria-live="polite"></div><div class="prog" id="nFlowProg" hidden><i></i></div>
+  </div>
+  <details id="nPar" data-adm hidden style="margin-bottom:16px"><summary class="sub" style="cursor:pointer;font-weight:700">Parâmetros padrão das propostas (só o administrador altera)</summary><form id="nParF" class="fs" style="margin-top:12px"></form></details>
+  <div class="scroll"><table class="stack" id="nTab"><thead><tr><th>Nº</th><th>Credor</th><th>Devedor</th><th class="r">Valor do crédito</th><th>Recomendação</th><th class="r">Valor sugerido</th><th>Débitos</th><th>Etapa</th><th>Revisar em</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Cada análise segue a ficha padrão (processo, partes e valores, pagamento, riscos e retenções, aquisição, problemas e diligências). Nada é apagado: casos descartados vão para o arquivo, com o motivo e uma data para revisar. Quando a compra acontece, "Registrar compra na carteira" cria o precatório na Carteira.</p>
+</div></section>
+
+<section data-v="prazos" class="band"><div class="wrap">
+  <div class="eyebrow">Controladoria</div><h2>Prazos e tarefas</h2>
+  <h3 style="margin-top:0">Prazos judiciais</h3>
+  <div id="pzj"></div>
+  <details id="pzjAdd" style="margin-top:12px"><summary class="sub">Lançar prazo judicial</summary>
+    <form id="zf" class="fs" style="margin-top:12px">
+      <label style="grid-column:1/-1">Ato a praticar<input id="zAto" required placeholder="Ex.: Impugnar o cálculo de atualização"></label>
+      <label>Precatório<select id="zPrec"><option value="">Nenhum</option></select></label>
+      <label>Intimação (início)<input type="date" id="zIni"></label>
+      <label>Prazo (dias)<input id="zDias" inputmode="numeric"></label>
+      <label>Contagem<select id="zCont"><option value="úteis">Dias úteis (CPC)</option><option value="corridos">Dias corridos</option></select></label>
+      <label>Data fatal<input type="date" id="zFatal"></label>
+      <label>Situação<select id="zSit"><option>Aberto</option><option>Duvidoso</option><option>Cumprido</option><option>Perdido</option></select></label>
+      <label style="grid-column:1/-1">Observação<input id="zObs"></label>
+      <p class="note" id="zSug" style="grid-column:1/-1;margin:0"></p>
+      <div style="grid-column:1/-1"><button>Lançar prazo</button></div>
+    </form>
+  </details>
+  <p class="note">As intimações não são puxadas automaticamente: o DJEN bloqueia consultas feitas de fora do Brasil. Lance aqui cada intimação dos precatórios. Na dúvida, marque <b>Duvidoso</b> e use a data mais cedo possível.</p>
+
+  <h3>Análise dos prazos de pagamento</h3>
+  <div class="kpis" id="anK" style="margin:0 0 14px"></div>
+  <label class="sub" style="display:inline-flex;gap:8px;align-items:center;margin-bottom:8px"><input type="checkbox" id="anAll" style="width:auto"> Mostrar também os que estão no prazo</label>
+  <div class="scroll"><table class="stack" id="anT"><thead><tr><th>Nº</th><th>Cedente · devedor</th><th>Regime</th><th>Orçamento</th><th>Prazo constitucional</th><th>Situação</th><th>O que fazer</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Regra: precatório apresentado até 2 de abril entra no orçamento do ano seguinte e deve ser pago até 31 de dezembro desse ano (CF, art. 100, § 5º). No regime especial não há data por precatório: o ente paga pela ordem cronológica, com repasses ao tribunal. Antes de pedir sequestro, confira se o município aderiu aos limites de pagamento da EC 136/2025, que podem alongar o prazo.</p>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Tarefas abertas</h3><div id="tasks"></div>
+      <details style="margin-top:16px"><summary class="sub">Concluídas</summary><div id="tasksDone"></div></details>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Nova tarefa</h3>
+      <form id="tf" class="fs">
+        <label style="grid-column:1/-1">Tarefa<input id="tTit" required></label>
+        <label>Precatório<select id="tPrec"><option value="">Nenhum</option></select></label>
+        <label>Responsável<select id="tResp"><option>Jurídico</option><option>Administrador</option></select></label>
+        <label>Prazo<input type="date" id="tPrazo"></label>
+        <label>Urgente<select id="tUrg"><option value="">Não</option><option value="1">Sim</option></select></label>
+        <div style="grid-column:1/-1"><button>Adicionar tarefa</button></div>
+      </form>
+      <h3>Prazos anotados nas fichas</h3><div id="pz"></div>
+    </div>
+  </div>
+</div></section>
+
+<section data-v="juridico" class="band"><div class="wrap">
+  <h2>Jurídico</h2>
+  <p>A auditoria dos seis precatórios pagos achou perda comprovada de cerca de R$ 11,3 mil (até R$ 20,7 mil com as teses). O erro principal é sistêmico: o SAPRE do TJMA deixa a Selic acumulada até 04/2024 fora da correção pelo IPCA. <a href="https://claude.ai/artifact/6kWuh4pCffjz11N7x4iPCS">Abrir a auditoria completa</a> (só para quem tem acesso ao documento).</p>
+  <h3>Mapa de riscos da carteira</h3>
+  <div class="kpis" id="rkK" style="margin:0 0 14px"></div>
+  <div class="scroll"><table class="stack" id="rkT"><thead><tr><th>Nº</th><th>Cedente · devedor</th><th>Risco</th><th class="r">Atualizado</th><th class="r">Valor provável</th><th>Recebimento</th><th>Principal risco</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Valor provável: o lançado na ficha ou, na falta dele, (atualizado − descontos previstos) × probabilidade. Precatórios sem avaliação aparecem como "Não avaliado". Anexe a cópia integral na ficha e use "Analisar com IA" para preencher.</p>
+  <h3>Antes de concordar com qualquer cálculo de atualização</h3>
+  <ul class="check">
+    <li>TJMA: a Selic acumulada até 04/2024 entra na base do IPCA posterior?</li>
+    <li>TJMA e TJSC: a Selic incide sobre principal mais juros, e não só sobre o principal?</li>
+    <li>TJSC: qual modelo de cálculo está sendo usado, e mudou depois da cessão?</li>
+    <li>Todos: a atualização vai até a data da transferência, e não só até o fim do mês do cálculo?</li>
+    <li>Previdência: a base exclui honorários destacados, juros e Selic, e o regime é o do ente devedor?</li>
+    <li>Honorários contratuais: o percentual reservado na escritura foi destacado no requisitório?</li>
+    <li>Planilha interna: lançar como crédito o valor líquido cedido, com a data-base, e não o bruto de 100%.</li>
+  </ul>
+  <h3>Erros que se repetem nos tribunais</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Padrão</th><th>Tribunal</th><th>Efeito</th><th>Fundamento</th></tr></thead><tbody>
+    <tr><td>Selic de 12/2021 a 04/2024 consolidada e deixada fora da base do IPCA</td><td>TJMA (SAPRE)</td><td>Perda de 1% a 11% da Selic acumulada</td><td>Prov. CNJ 207/2025, art. 3º, § 1º, "a"; Res. CNJ 303/2019, art. 22</td></tr>
+    <tr><td>Selic só sobre o principal, sem os juros de mora</td><td>TJMA; TJSC (Modelo12)</td><td>Base menor em todo o período da Selic</td><td>Res. CNJ 303/2019, art. 22, § 1º</td></tr>
+    <tr><td>Atualização encerrada no fim do mês do cálculo, não na transferência</td><td>TJMA, TJBA</td><td>1 a 2 meses sem correção</td><td>Prov. CNJ 207/2025, art. 10, § 1º</td></tr>
+    <tr><td>Concordância com os cálculos após despacho com aviso de preclusão</td><td>TJMA</td><td>Fecha a via administrativa; resta o erro material</td><td>—</td></tr>
+    <tr><td>Custas de alvará (FERJ) de R$ 139,02 descontadas da cessionária</td><td>TJMA</td><td>Provavelmente devidas</td><td>Tabela de custas do FERJ</td></tr>
+    <tr><td>Troca do modelo de cálculo sem decisão nem intimação</td><td>TJSC</td><td>Precatório reduzido na mesma data-base</td><td>Coisa julgada; Res. CNJ 303/2019, art. 22</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section data-v="financeiro" class="band"><div class="wrap">
+  <h2>Financeiro</h2>
+  <div class="kpis" id="finK" style="margin:0 0 22px"></div>
+  <div class="scroll"><table class="stack" id="finT"><thead><tr><th>Nº</th><th>Cedente</th><th class="r">Aquisição</th><th>Comprovante</th><th class="r">Intermediação</th><th class="r">Despesas</th><th class="r">Custo total</th><th class="r">Crédito</th><th class="r">Atualizado</th><th class="r">Deságio</th><th class="r">Resultado antes dos impostos</th><th class="r">Impostos (lucro presumido)</th><th class="r">Resultado após impostos</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+  <p class="note">Custo total da aquisição = valor pago pelo crédito + intermediação + cartório + certidões + outras despesas. Resultado antes dos impostos = valor atualizado (ou o recebido, se pago) menos o custo total. Impostos e resultado após impostos: estimativa do lucro presumido, detalhada no quadro "Impostos da operação" abaixo e na ficha de cada precatório (sem avaliação de risco, pelo valor atualizado; com ela, pelo valor provável). Deságio = valor pago pelo crédito ÷ crédito, como na planilha (por linha e no total). Os boletos de cartório lançados abaixo são gerais: para entrarem no custo de um precatório, lance o valor na ficha dele.</p>
+  <h3>Comprovantes de pagamento aos cedentes</h3>
+  <p class="note" style="margin-top:0">Envie vários comprovantes de uma vez (PDF ou foto). A IA lê data, valor e favorecido de cada um, e o sistema sugere o precatório pelo valor da aquisição, pela data do pagamento e pelo nome ou CPF de quem recebeu. Confira as sugestões e clique em "Vincular". Os comprovantes ficam na ficha de cada precatório, onde toda a equipe pode ver e anexar; a conferência com o valor da aquisição só você vê.</p>
+  <div id="compK" class="note"></div>
+  <div class="drop"><label class="sub" style="display:flex;gap:8px;align-items:center">Selecionar comprovantes<input type="file" id="compLote" multiple accept="application/pdf,image/*"></label><span id="compLMsg" class="sub" aria-live="polite"></span></div>
+  <div id="compQ"></div>
+  <h3>Impostos da operação · lucro presumido</h3>
+  <p class="note" style="margin-top:0">Estimativa para conferir com a contabilidade. Ajuste os parâmetros abaixo: valem para toda a carteira e só você vê.</p>
+  <form id="txf" class="fs" style="margin:12px 0 16px"></form>
+  <div class="kpis" id="txK" style="margin:0 0 14px"></div>
+  <div class="scroll"><table class="stack tx" id="txT"><thead><tr><th>Nº</th><th>Cedente</th><th>Base</th><th class="r">Valor recebido</th><th class="r">Receita tributável</th><th class="r">PIS</th><th class="r">COFINS</th><th class="r">IRPJ + adicional</th><th class="r">CSLL</th><th class="r">IRRF compensável</th><th class="r">Impostos</th><th class="r">Resultado após impostos</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+  <h3>Por trimestre (adicional de IRPJ)</h3>
+  <div class="scroll"><table class="stack tx" id="txQ"><thead><tr><th>Trimestre</th><th class="r">Receita tributável</th><th class="r">Base presumida IRPJ</th><th class="r">Adicional (10% acima do limite)</th><th class="r">Impostos do trimestre</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="txNote"></p>
+  <h3>Boletos de cartório</h3>
+  <div class="scroll"><table class="stack" id="despT"><thead><tr><th>Descrição</th><th>Vencimento</th><th class="r">Valor</th><th>Pago em</th><th></th></tr></thead><tbody></tbody></table></div>
+  <form id="df" class="row" style="margin-top:12px">
+    <label style="flex:2 1 180px" class="sub">Descrição<input id="dDesc" value="Despesas cartorárias"></label>
+    <label style="flex:1 1 140px" class="sub">Vencimento<input type="date" id="dVenc"></label>
+    <label style="flex:1 1 120px" class="sub">Valor (R$)<input id="dVal" inputmode="decimal" required></label>
+    <label style="flex:1 1 140px" class="sub">Pago em<input type="date" id="dPago"></label>
+    <button>Adicionar</button>
+  </form>
+</div></section>
+
+<section data-v="acesso" class="band"><div class="wrap" style="max-width:780px">
+  <h2>Acesso</h2>
+  <p>O sistema tem dois perfis.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Perfil</th><th>Quem</th><th>Vê e altera</th></tr></thead><tbody>
+    <tr><td><span class="chip ok">Administrador</span></td><td>O dono deste sistema</td><td>Tudo: carteira, situação jurídica, tarefas, valores de aquisição, intermediação, dados bancários, despesas e cadastro de novos precatórios.</td></tr>
+    <tr><td><span class="chip">Jurídico</span></td><td>O advogado, ou quem você convidar para a parte jurídica</td><td>A parte jurídica: inclui novos precatórios e altera dados dos processos, situação, valores do crédito e recebidos, auditoria, prazos, andamentos e tarefas. Não apaga nada (precatórios, prazos nem andamentos). Vê o valor pago pelo crédito, as despesas de cartório e certidões e os dados bancários do cedente; não vê a intermediação nem o resultado da operação.</td></tr>
+  </tbody></table></div>
+  <h3>Como criar o acesso Jurídico (advogado)</h3>
+  <ol>
+    <li>No topo desta página no claude.ai, abra <b>Compartilhar</b>.</li>
+    <li>Adicione o e-mail do advogado com o nível <b>Contributor</b> (ele precisa ter conta Claude).</li>
+    <li>Ao abrir o link, ele entra automaticamente no perfil <b>Jurídico</b>.</li>
+  </ol>
+  <p class="note">A restrição financeira é aplicada no banco de dados: mesmo com acesso de Editor, os dados financeiros só são lidos pelo dono. Quem tiver o nível Viewer entra como <b>Somente leitura</b>: vê a carteira, as análises, as tarefas e os prazos, e na ficha os dados da compra (valor pago, despesas e dados bancários do cedente), sem poder alterar nada.</p>
+  <h3>Pessoas que já registraram andamentos</h3><div id="people" class="sub">Nenhuma ainda.</div>
+</div></section>
+</main>
+<footer class="band" style="background:var(--navy);color:#fff;padding-block:22px;margin-top:20px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;font-size:14px">
+    <span><b>atitude8.com.br</b> <span style="color:var(--orange);margin-left:8px">Soluções em Créditos Judiciais</span></span>
+    <i style="color:var(--orange);font-weight:700">Tecnologia. Inteligência. Idoneidade.</i>
+  </div>
+</footer>
+
+<div id="shade"></div>
+<aside id="panel" aria-label="Ficha do precatório"><div class="head"><div><div class="lab" id="pNum"></div><h2 id="pTit" style="margin:0;font-size:24px"></h2></div><button class="ghost sm" id="close">Fechar</button></div><div class="body" id="pBody"></div></aside>
+<aside id="nPanel" aria-label="Análise de novo caso"><div class="head"><div><div class="lab" id="nNum"></div><h2 id="nTit" style="margin:0;font-size:24px"></h2></div><button class="ghost sm" id="nClose">Fechar</button></div><div class="body" id="nBody"></div></aside>
+<div id="printArea"></div>
+<div id="toast" role="status"><span id="tMsg"></span><button id="undo" hidden>Desfazer</button></div>
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/indices.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v==null||v===''||isNaN(v)?'—':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brlK=v=>{v=Number(v)||0;return v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':v>=1e3?'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil':brl(v)};
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fd=s=>{const d=pd(s);return d?d.toLocaleDateString('pt-BR'):''};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const daysTo=s=>{const d=pd(s);return d?Math.round((d-today())/864e5):null};
+const STATUS=['Aguardando pagamento','Pago parcial','Pago','Em impugnação','Pendência'];
+const S={role:null,uid:null,P:{},F:{},T:{},A:{},D:{},Z:{},open:null,last:null};
+let db=null,user=null,timer=null;
+
+/* routing */
+const views=()=>$$('section[data-v]').map(s=>s.dataset.v);
+function route(){let v=location.hash.slice(1);if(!views().includes(v)||(['financeiro','acesso'].includes(v)&&S.role!=='admin'))v='painel';
+  $$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+  $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));}
+addEventListener('hashchange',route);route();
+
+function toast(msg,undo){$('#tMsg').textContent=msg;$('#undo').hidden=!undo;$('#toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').classList.remove('on'),undo?7000:3500)}
+function sync(t){$('#sync').textContent=t}
+
+const list=()=>Object.entries(S.P).map(([id,p])=>({id,...p})).sort((a,b)=>(a.n||999)-(b.n||999));
+const adm=()=>S.role==='admin';
+function resOf(p){if(p.status!=='Pago'&&p.status!=='Pago parcial')return null;const v=p.residuoValor;
+  if(p.status==='Pago parcial'&&p.residuo!=='Sem resíduo: quitado')return{k:'res',t:'Saldo a receber'+(v?' · '+brl(v):''),c:'hot',long:'Pagamento parcial: ainda há saldo a receber.'+(p.residuoMotivo?' '+p.residuoMotivo:'')};
+  if(p.residuo==='Sem resíduo: quitado')return{k:'quit',t:'Quitado · sem resíduo',c:'ok',long:'Pago e conferido: não resta valor a receber.'};
+  if(p.residuo==='Há resíduo a receber'||p.residuo==='Resíduo em discussão no processo')return{k:'res',t:(p.residuo==='Há resíduo a receber'?'Resíduo a receber':'Resíduo em discussão')+(v?' · '+brl(v):''),c:'hot',long:p.residuo+(v?': '+brl(v):'')+'.'+(p.residuoMotivo?' '+p.residuoMotivo:'')};
+  return{k:'ver',t:'Resíduo: conferir',c:'',long:'Pago, mas ainda não conferido se sobrou valor a receber (juros da mora até o depósito, IR retido a maior, diferenças de cálculo). Preencha o campo "Depois do pagamento, resta valor a receber?".'}}
+const resChip=p=>{const r=resOf(p);return r?`<span class="chip ${r.c}" title="${esc(r.long)}">${esc(r.t)}</span>`:''};
+function posOf(p){if(!p.posFila||p.status==='Pago')return null;const d=p.posData?-daysTo(p.posData):null;return{t:p.posFila,d:p.posData,old:d==null||d>60,dias:d}}
+const posTxt=p=>{const o=posOf(p);return o?`<span class="sub">Fila: ${esc(o.t)}${o.d?' · em '+esc(fd(o.d)):''}</span>${o.old?' <span class="chip hot" title="Consulta com mais de 60 dias ou sem data">consultar de novo</span>':''}`:''};
+const chipSt=s=>`<span class="chip ${s==='Pago'?'ok':s==='Pago parcial'||s==='Em impugnação'?'hot':''}">${esc(s||'—')}</span>`;
+function prazoTxt(s){const n=daysTo(s);if(n==null)return'';return fd(s)+(n<0?' (vencido)':n===0?' (hoje)':` (${n} d)`)}
+const precLabel=id=>{const p=S.P[id];return p?`${String(p.n).padStart(2,'0')} · ${p.cedente} · ${p.devedor}`:''};
+const safra=p=>p.safra||'2025';
+const effVal=p=>p.status==='Pago'?(p.pago||0):(p.atualizado||p.face||0);
+
+/* painel */
+function renderPainel(){
+  const L=list();if(!L.length){$('#heroF').innerHTML='<div class="lab">Nenhum precatório cadastrado ainda.</div>';return}
+  const face=L.reduce((s,p)=>s+(p.face||0),0),atu=L.reduce((s,p)=>s+(p.atualizado||0),0),rec=L.reduce((s,p)=>s+(p.pago||0),0);
+  const pagos=L.filter(p=>p.status==='Pago').length,abertos=L.length-pagos;
+  const tOpen=Object.values(S.T).filter(t=>!t.feito);
+  let h;
+  if(adm()&&Object.keys(S.F).length){
+    const CF=L.filter(p=>S.F[p.id]?.aquisicao!=null),inv=CF.reduce((s,p)=>s+num0(S.F[p.id].aquisicao),0),int=CF.reduce((s,p)=>s+num0(S.F[p.id].intermediacao),0),
+      dsp=CF.reduce((s,p)=>s+despOf(S.F[p.id]),0);
+    const res=CF.reduce((s,p)=>s+effVal(p),0)-inv-int-dsp;
+    h=`<div class="lab">Resultado esperado antes dos impostos (precatórios com custo de aquisição lançado)</div><div class="big">${esc(brlK(res))}</div>
+    <div class="kpis"><div><span class="lab">Custo total da aquisição</span><b>${esc(brlK(inv+int+dsp))}</b><span class="sub">crédito ${esc(brlK(inv))} · intermediação ${esc(brlK(int))} · despesas ${esc(brlK(dsp))}</span></div><div><span class="lab">Crédito adquirido</span><b>${esc(brlK(face))}</b></div><div><span class="lab">Valor atualizado</span><b>${esc(brlK(atu))}</b></div><div><span class="lab">Já recebido</span><b>${esc(brlK(rec))}</b></div>${(()=>{const T=taxRows().rows,im=T.reduce((s,r)=>s+r.imp,0),rs=T.reduce((s,r)=>s+r.res,0);return`<div><span class="lab">Impostos estimados (lucro presumido)</span><b>${esc(brlK(im))}</b></div><div><span class="lab">Resultado após impostos</span><b>${esc(brlK(rs))}</b></div>`})()}<div><span class="lab">A receber, valor provável</span>${(()=>{const A=L.filter(p=>p.status!=='Pago'),V=A.filter(p=>vProv(p)!=null);return V.length?`<b>${esc(brlK(V.reduce((s,p)=>s+vProv(p),0)))}</b><span class="sub">${V.length} de ${A.length} com avaliação de risco</span>`:`<b>—</b><span class="sub">nenhum dos ${A.length} com avaliação de risco ainda</span>`})()}</div><div><span class="lab">Precatórios</span><b>${L.length} · ${pagos} pagos</b></div></div>`;
+  }else{
+    h=`<div class="lab">Precatórios na carteira</div><div class="big">${L.length}</div>
+    <div class="kpis"><div><span class="lab">Aguardando pagamento</span><b>${abertos}</b></div><div><span class="lab">Pagos</span><b>${pagos}</b></div><div><span class="lab">Crédito adquirido</span><b>${esc(brlK(face))}</b></div><div><span class="lab">Tarefas abertas</span><b>${tOpen.length}</b></div><div><span class="lab">Risco alto</span><b>${L.filter(p=>p.riscoNivel==='Alto').length}</b></div></div>`;
+  }
+  $('#heroF').innerHTML=h;renderPnTax();
+  const urg=tOpen.filter(t=>t.urgente||(t.prazo&&daysTo(t.prazo)<=7)).concat([]);
+  const pzs=L.filter(p=>p.prazo&&daysTo(p.prazo)!=null&&daysTo(p.prazo)<=15);
+  const zs=Object.values(S.Z).filter(z=>zOpen(z)&&(z.situacao==='Duvidoso'||(z.fatal&&daysTo(z.fatal)<=15))).sort((a,b)=>(a.fatal||'0').localeCompare(b.fatal||'0'));
+  const an=L.map(payAn).filter(Boolean),atr=an.filter(a=>a.sit==='Em atraso').length,vag=an.filter(a=>a.sit==='Vence agora').length;
+  $('#urg').innerHTML=(urg.length||pzs.length||zs.length||atr||vag)?
+    zs.map(z=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#prazos">${esc(z.ato)}${z.precId?' · '+esc(precLabel(z.precId)):''}</a><span class="chip hot">${esc(z.fatal?prazoTxt(z.fatal):z.situacao)}</span></div>`).join('')+
+    ((atr||vag)?`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#prazos">Pagamento: ${atr?atr+' precatório(s) em atraso':''}${atr&&vag?' e ':''}${vag?vag+' com prazo constitucional vencendo':''}</a><span class="chip hot">Análise</span></div>`:'')+
+    pzs.map(p=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><a href="#carteira" data-open="${esc(p.id)}">${esc(p.prazoDesc||'Prazo')} · ${esc(precLabel(p.id))}</a><span class="chip hot">${esc(prazoTxt(p.prazo))}</span></div>`).join('')+
+    urg.slice(0,6).map(t=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(t.titulo)}<br><span class="sub">${esc(precLabel(t.precId))}</span></span><span class="chip ${t.urgente?'hot':''}">${esc(t.prazo?prazoTxt(t.prazo):t.resp)}</span></div>`).join('')+
+    (urg.length>6?`<p class="note"><a href="#prazos">Ver as ${urg.length} tarefas urgentes</a></p>`:'')
+    :'<p class="sub">Nada urgente.</p>';
+  const grp=(k)=>{const m={};L.forEach(p=>{const g=p[k]||'Sem ano';m[g]=m[g]||{n:0,v:0};m[g].n++;m[g].v+=p.face||0});return m};
+  const bars=(m,sort)=>{const e=Object.entries(m).sort(sort);const mx=Math.max(...e.map(x=>x[1].v),1);
+    return e.map(([g,o])=>`<div class="bar"><span>${esc(g)}</span><i class="${g==='TJMA'||g==='2025'?'m':''}" style="width:${Math.max(2,o.v/mx*100)}%"></i><span class="sub">${o.n} · ${esc(brlK(o.v))}</span></div>`).join('')};
+  $('#byTrib').innerHTML=bars(grp('tribunal'),(a,b)=>b[1].v-a[1].v);
+  $('#byAno').innerHTML=bars(grp('ano'),(a,b)=>a[0].localeCompare(b[0]));
+  const n26=L.filter(p=>safra(p)==='2026').length;$('#barNote').textContent=`Barras pelo valor do crédito adquirido; o número é a quantidade de precatórios. ${L.length-n26} adquiridos em 2025 e ${n26} em 2026.`;
+}
+
+/* carteira */
+function fillFilters(){const L=list();
+  const set=(sel,vals,lab)=>{const cur=$(sel).value;$(sel).innerHTML=`<option value="">${lab}</option>`+[...new Set(vals)].filter(Boolean).sort().map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('')};
+  set('#fSt',STATUS.concat(L.map(p=>p.status)),'Todas as situações');{const cur=S.fStX||'';$('#fSt').insertAdjacentHTML('beforeend',`<option value="__res"${cur==='__res'?' selected':''}>Pagos com valor ainda a receber</option><option value="__ver"${cur==='__ver'?' selected':''}>Pagos com resíduo a conferir</option>`)}set('#fTr',L.map(p=>p.tribunal),'Todos os tribunais');set('#fAno',L.map(p=>p.ano||'Sem ano'),'Todos os anos');
+  ['#tPrec','#zPrec'].forEach(sel=>{const cur=$(sel).value;$(sel).innerHTML='<option value="">Nenhum</option>'+L.map(p=>`<option value="${esc(p.id)}"${p.id===cur?' selected':''}>${esc(precLabel(p.id))}</option>`).join('')});}
+/* regime e vencimento */
+const regOf=x=>{const r=(x.regime||'').toLowerCase();return /especial/.test(r)?'Especial':/geral|comum|ordin/.test(r)?'Geral':''};
+const prevEsp=x=>regOf(x)==='Especial'&&parseInt(x.anoPrevEsp)>1990?parseInt(x.anoPrevEsp):null;
+const prevPend=x=>regOf(x)==='Especial'&&!prevEsp(x);
+const regPend=x=>!regOf(x);
+const REGMSG='Antes de gerar a proposta, informe o regime de pagamento do devedor (especial ou geral): ele define o deságio e o prazo.';
+const PREVMSG='Regime especial sem previsão do ano de pagamento: aguarde a previsão para fazer a proposta oficial. Preencha o campo "Previsão do ano de pagamento" quando ela sair.';
+const regChip=x=>{const r=regOf(x),pe=prevEsp(x);return r==='Especial'?`<span class="chip hot" title="Sem data certa de pagamento: repasses mensais e ordem cronológica${pe?'. Previsão de pagamento: '+pe:''}">Regime especial${pe?' · pagto. prev. '+pe:''}</span>`:r==='Geral'?'<span class="chip ok" title="Prazo constitucional: até 31/12 do ano do orçamento">Regime geral</span>':'<span class="chip out">Regime não identificado</span>'};
+const anoOf=x=>{const y=parseInt(x.anoOrc||x.ano);if(y>1990)return y;const m=String(x.previsao||'').match(/20\d\d/);return m?+m[0]:null};
+function vencOf(x){if(x.status==='Pago')return{k:'pago',t:'Pago',c:'ok',long:'Já pago.'};const y=anoOf(x);
+  if(regOf(x)==='Especial'){const pe=prevEsp(x);return{k:'esp',t:pe?'Especial · prev. '+pe:'Regime especial',c:'',y,long:`Regime especial: sem vencimento anual${y?` (orçamento de ${y})`:''}; paga pela ordem cronológica e pelos repasses do ente${pe?`, com previsão para ${pe}`:''}.`}}
+  if(!y)return{k:'sem',t:'Sem orçamento',c:'out',long:'Ainda sem ano de orçamento: o prazo de pagamento é incerto.'};
+  return daysTo(y+'-12-31')<0?{k:'venc',t:'Vencido',c:'hot',y,long:`Orçamento de ${y}: vencido desde 01/01/${y+1} sem pagamento${x.status==='Pago parcial'?' integral':''}.`}
+    :{k:'avencer',t:'A vencer',c:'',y,long:`Orçamento de ${y}: vence em 31/12/${y}.`}}
+const vencChip=x=>{const v=vencOf(x);return`<span class="chip ${v.c}" title="${esc(v.long)}">${esc(v.t)}${v.y&&v.k!=='esp'?' · '+v.y:''}</span>`};
+function renderTab(){
+  const q=$('#q').value.trim().toLowerCase(),st=$('#fSt').value,tr=$('#fTr').value,an=$('#fAno').value,sf=$('#fSf').value,ve=$('#fVe').value,rg=$('#fRg').value;
+  const L=list().filter(p=>(!ve||vencOf(p).k===ve)&&(!rg||regOf(p)===rg)&&(!st||(st==='__res'?resOf(p)?.k==='res':st==='__ver'?resOf(p)?.k==='ver':p.status===st))&&(!tr||p.tribunal===tr)&&(!an||(p.ano||'Sem ano')===an)&&(!sf||safra(p)===sf)&&(!q||[p.cedente,p.devedor,p.precatorio,p.origem,p.doc].join(' ').toLowerCase().includes(q)));
+  $('#tab tbody').innerHTML=L.length?L.map(p=>`<tr data-id="${esc(p.id)}" tabindex="0"><td>${esc(String(p.n).padStart(2,'0'))}</td><td>${esc(p.cedente)}</td><td>${esc(p.devedor)}<br><span class="sub">${esc(p.tribunal)}</span> ${regChip(p)}</td><td>${esc(p.precatorio)}</td><td>${vencChip(p)}${posOf(p)?'<br>'+posTxt(p):''}</td><td class="r">${esc(brl(p.face))}</td><td>${chipSt(p.status)}${resOf(p)?'<br>'+resChip(p):''}</td><td>${riskChip(p)}</td><td>${(()=>{const z=Object.values(S.Z).filter(z=>z.precId===p.id&&zOpen(z)).sort((a,b)=>(a.fatal||'0').localeCompare(b.fatal||'0'))[0];const d=p.prazo||(z&&z.fatal);return d?`<span class="chip ${daysTo(d)<=7?'hot':''}">${esc(prazoTxt(d))}</span>`:z?'<span class="chip hot">Duvidoso</span>':''})()}</td></tr>`).join('')
+    :`<tr><td colspan="9"><div class="empty">${Object.keys(S.P).length?'Nenhum precatório com esses filtros.':'A carteira está vazia.'}</div></td></tr>`;
+  const vv=L.filter(p=>vencOf(p).k==='venc'),va=L.filter(p=>vencOf(p).k==='avencer'),es=L.filter(p=>regOf(p)==='Especial'&&p.status!=='Pago'),sm=a=>brlK(a.reduce((s,p)=>s+(p.atualizado||p.face||0),0));
+  $('#tabNote').textContent=`${L.length} de ${Object.keys(S.P).length} precatórios. Vencidos: ${vv.length} (${sm(vv)}). A vencer: ${va.length} (${sm(va)}). Em regime especial, a receber: ${es.length}.${(()=>{const rr=L.filter(p=>resOf(p)?.k==='res'),vr=L.filter(p=>resOf(p)?.k==='ver');return(rr.length?` Pagos com valor ainda a receber: ${rr.length}${rr.some(p=>p.residuoValor)?' ('+brlK(rr.reduce((s,p)=>s+(p.residuoValor||0),0))+' informados)':''}.`:'')+(vr.length?` Pagos sem conferência de resíduo: ${vr.length}.`:'')})()} Clique numa linha para abrir a ficha.`;
+}
+['#q','#fSt','#fTr','#fAno','#fSf','#fVe','#fRg'].forEach(s=>$(s).addEventListener('input',renderTab));$('#fSt').addEventListener('input',()=>{S.fStX=$('#fSt').value});
+$('#tab').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openP(tr.dataset.id)});
+$('#tab').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(tr.dataset.id)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();location.hash='carteira';openP(a.dataset.open)}});
+
+/* ficha */
+/* atualização dos créditos: índices oficiais do Banco Central embutidos (lib/indices.js) + meses novos gravados em parametros/indices */
+const ATU_IDX=['','IPCA-E','IPCA','INPC','SELIC','IGP-M','TR','Sem correção'],ATU_JUR=['','Sem juros','Juros da poupança','Percentual fixo ao mês'],ATU_NAT=['','Geral','Previdenciária'];
+const IDXN={'IPCA-E':'ipcae','IPCA':'ipca','INPC':'inpc','IGP-M':'igpm','TR':'tr','SELIC':'selic'};
+const amI=()=>{const x=S.PR?.indices?.series||{},o={};for(const k in (window.IDX0||{}))o[k]={...IDX0[k],...(x[k]||{})};return o};
+const amK=([y,m])=>y+'-'+String(m).padStart(2,'0'),amN=([y,m])=>y*12+m-1,amM=n=>[Math.floor(n/12),n%12+1],amF=a=>a?String(a[1]).padStart(2,'0')+'/'+a[0]:'—';
+const amLast=(I,s)=>{const ks=Object.keys(I[s]||{}).sort(),k=ks[ks.length-1];return k?k.split('-').map(Number):null};
+const amMin=(...a)=>a.filter(Boolean).reduce((p,c)=>amN(c)<amN(p)?c:p);
+function amBase(t){if(!t)return null;t=String(t);let m=t.match(/^(\d{4})-(\d{2})-\d{2}$/);if(m)return[+m[1],+m[2]];m=t.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return[+m[3],+m[2]];m=t.match(/\b(\d{1,2})\/(\d{4})\b/);if(m&&+m[1]>=1&&+m[1]<=12)return[+m[2],+m[1]];return null}
+function amPoup(I,mo){const n=amN(mo);if(n<=amN([2012,5]))return .5;const p=I.poupanca[amK(mo)],t=I.tr[amK(mo)];return p==null||t==null?null:((1+p/100)/(1+t/100)-1)*100}
+const pc=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4})+'%';
+function atuSrc(x,kind){return kind==='P'?{v:x.face,bt:x.atuBase||x.dataBase,btLab:x.atuBase?'informada':'data-base',ente:x.devedor||''}:{v:x.valor,bt:x.atuBase||x.valorData,btLab:x.atuBase?'informada':'data do valor',ente:x.ente||''}}
+const atuNat=(x,src)=>x.atuNat||(/\bINSS\b|seguro social|previd/i.test(src.ente+' '+(x.objeto||''))?'Previdenciária':'Geral');
+function atuAutos(x,src,I){const V=src.v,b=amBase(src.bt);if(V==null)return{err:'Falta o valor do crédito.'};if(!b)return{err:'Falta a data-base do valor.'};
+  if(!x.atuIdx)return{err:'Informe o índice usado no cálculo dos autos (a IA preenche ao ler o PDF).'};
+  const ser=IDXN[x.atuIdx],jur=x.atuJur||'Sem juros',st=amN(b)+1;
+  const cm=amMin(amLast(I,'ipca'),amLast(I,'selic'));if(ser==='selic'){const last=cm;let sm=0;for(let n=st;n<=amN(last);n++)sm+=I.selic[amK(amM(n))]||0;
+    return{v:V*(1+sm/100),ate:amF(last),fases:[`SELIC de ${amF(amM(st))} a ${amF(last)}: ${pc(sm)} (soma simples)`],crit:'SELIC'}}
+  if(jur==='Percentual fixo ao mês'&&x.atuJurAm==null)return{err:'Informe os juros ao mês usados nos autos.'};
+  const last=amMin(cm,ser?amLast(I,ser):null,jur==='Juros da poupança'?amMin(amLast(I,'poupanca'),amLast(I,'tr')):null);
+  let c=1,j=0,av=[];for(let n=st;n<=amN(last);n++){const mo=amM(n);if(ser){const v=I[ser][amK(mo)];if(v==null)return{err:`Falta o ${x.atuIdx} de ${amF(mo)}.`};c*=1+v/100}
+    if(jur==='Juros da poupança'){const p=amPoup(I,mo);if(p==null)return{err:`Faltam os juros da poupança de ${amF(mo)}.`};j+=p;if(amN(mo)<amN([2009,7])&&!av.length)av.push('Antes de 07/2009 os juros da poupança não existiam como regra: o sistema usou 0,5% ao mês.')}
+    else if(jur==='Percentual fixo ao mês')j+=x.atuJurAm*100}
+  const f=[];if(st<=amN(last)){if(ser)f.push(`${x.atuIdx} de ${amF(amM(st))} a ${amF(last)}: fator ${c.toLocaleString('pt-BR',{maximumFractionDigits:6})}`);if(j)f.push(`${jur==='Juros da poupança'?'Juros da poupança':'Juros de '+pc(x.atuJurAm*100)+' ao mês'}, simples, sobre o valor corrigido: ${pc(j)}`)}else f.push('Não há índice publicado depois da data-base.');
+  return{v:V*c*(1+j/100),ate:amF(last),fases:f,avisos:av,crit:x.atuIdx+(jur==='Sem juros'?'':' + '+(jur==='Juros da poupança'?'juros da poupança':pc(x.atuJurAm*100)+' a.m.'))}}
+function atuLei(x,src,I){const V=src.v,b=amBase(src.bt);if(V==null)return{err:'Falta o valor do crédito.'};if(!b)return{err:'Falta a data-base do valor.'};
+  const nat=atuNat(x,src),ser=nat==='Previdenciária'?'inpc':'ipcae',last=amMin(amLast(I,ser),amLast(I,'ipca'),amLast(I,'selic'),amLast(I,'poupanca'),amLast(I,'tr')),st=amN(b)+1,L=amN(last);
+  let bal=V;const f=[],av=[];
+  {const a=st,z=Math.min(L,amN([2021,11]));if(a<=z){let c=1,j=0;for(let n=a;n<=z;n++){const mo=amM(n);c*=1+(I[ser][amK(mo)]||0)/100;j+=amPoup(I,mo)??0}
+    if(a<amN([2009,7]))av.push('Antes de 07/2009 os juros contra a Fazenda variam conforme a matéria: o sistema usou 0,5% ao mês.');
+    bal=bal*c*(1+j/100);f.push(`${amF(amM(a))} a ${amF(amM(z))}: ${nat==='Previdenciária'?'INPC':'IPCA-E'} (fator ${c.toLocaleString('pt-BR',{maximumFractionDigits:6})}) e juros da poupança ${pc(j)}, simples (STF, Tema 810)`)}}
+  {const a=Math.max(st,amN([2021,12])),z=Math.min(L,amN([2025,8]));if(a<=z){let sm=0;for(let n=a;n<=z;n++)sm+=I.selic[amK(amM(n))]||0;bal*=1+sm/100;f.push(`${amF(amM(a))} a ${amF(amM(z))}: SELIC ${pc(sm)}, soma simples (EC 113/2021)`)}}
+  {const a=Math.max(st,amN([2025,9])),z=L;if(a<=z){let c=1,j=0,sm=0;for(let n=a;n<=z;n++){const k=amK(amM(n));c*=1+(I.ipca[k]||0)/100;j+=2/12;sm+=I.selic[k]||0}
+    const g=(c*(1+j/100)-1)*100,cap=g>sm;bal*=1+(cap?sm:g)/100;
+    f.push(`${amF(amM(a))} a ${amF(amM(z))}: IPCA (fator ${c.toLocaleString('pt-BR',{maximumFractionDigits:6})}) e juros simples de 2% ao ano (${pc(j)}) = ${pc(g)}; SELIC do período ${pc(sm)}${cap?': vale a SELIC (limite)':''} (EC 136/2025)`);
+    const ex=amBase(x.atuExped);if(!ex||amN(ex)>a)av.push('Depois de 09/2025, a EC 136/2025 trata só do período entre a expedição do precatório e o pagamento. Antes da expedição não há regra constitucional (STF, Tema 1.484, pendente); o sistema aplicou a mesma regra como estimativa.')}}
+  av.push('Não considera o período de graça constitucional (Súmula Vinculante 17), em que o tribunal pode excluir os juros. A atualização oficial é a do tribunal.');
+  if(x.calcFator&&x.calcFator!==1)av.push(`O fator de correção do cálculo (${String(x.calcFator).replace('.',',')}) não entra aqui: é aplicado depois, no cálculo do preço.`);
+  return{v:bal,ate:amF(last),fases:f.length?f:['Não há índice publicado depois da data-base.'],avisos:av,crit:'legislação atual ('+nat.toLowerCase()+')'}}
+function atuRun(x,kind){const I=amI(),src=atuSrc(x,kind);if(!window.IDX0){const e={err:'Os índices não carregaram. Recarregue a página.'};return{src,base:amBase(src.bt),autos:e,lei:e}}return{src,base:amBase(src.bt),autos:atuAutos(x,src,I),lei:atuLei(x,src,I)}}
+function atuLive(){if(!window.IDX0)return;for(const [key,kind,fv,fd] of [['P','P','atualizado','atualizadoAte'],['N','N','valorAtual','valorAtualData']]){const o=S[key]||{};
+  for(const id in o){const x=o[id];if(!x||!x.atuUso)continue;const r=atuRun(x,kind),res=x.atuUso==='Legislação atual'?r.lei:r.autos;
+    if(res&&!res.err){x[fv]=Math.round(res.v*100)/100;x[fd]=`${res.ate} (${x.atuUso==='Legislação atual'?'legislação atual':'critério dos autos'}, automático)`}}}}
+const ATUF=[['atuBase','Data-base do valor (vazio: usa a data do valor)','date'],['atuIdx','Índice de correção no cálculo dos autos','sel',ATU_IDX,'Não informado'],['atuJur','Juros no cálculo dos autos','sel',ATU_JUR,'Não informado'],['atuJurAm','Juros ao mês (%), se fixo','pct'],['atuNat','Natureza, para a legislação atual','sel',ATU_NAT,'Automática'],['atuExped','Expedição do precatório (ofício)','date']];
+function atuBlock(x,kind,ro){const col=kind==='P'?'precatorios':'analises';
+  return`<h3 id="${kind}AtuH">Atualização do crédito</h3><p class="note" style="margin-top:0">O sistema atualiza o valor com os índices oficiais do Banco Central por dois caminhos: pelo critério que o cálculo dos autos usa, e pela legislação atual (o que sairia de uma reanálise do cálculo). Escolha um deles para manter o valor atualizado sozinho, mês a mês.</p><div class="fs">${ATUF.map(f=>inp(col,f,x[f[0]],ro)).join('')}</div>
+  <div class="full"><label for="f-${col}-atuCrit">Critério de atualização nos autos (o que dizem o cálculo homologado e o ofício)<textarea id="f-${col}-atuCrit" data-c="${col}" data-f="atuCrit" data-t="txt" style="min-height:60px"${ro?' disabled':''}>${esc(x.atuCrit)}</textarea></label></div><div id="${kind}AtuRes"></div>`}
+function atuRes(x,kind,ro){const r=atuRun(x,kind),src=r.src,cards=[['Critério dos autos',r.autos],['Legislação atual',r.lei]];
+  const card=([t,c])=>`<div class="atuc${x.atuUso===t?' on':''}"><div class="sub">${t==='Critério dos autos'?'Pelos critérios dos autos':'Pela legislação atual (reanálise)'}</div>${c.err?`<p class="note" style="margin:4px 0 0">${esc(c.err)}</p>`:`<b class="vp">${esc(brl(c.v))}</b><div class="sub">atualizado até ${esc(c.ate)} · ${esc(c.crit)}${src.v?` · ${esc(((c.v/src.v-1)*100).toLocaleString('pt-BR',{maximumFractionDigits:2}))}% sobre o valor`:''}</div><ul class="sub" style="margin:6px 0 0;padding-left:18px">${c.fases.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${(c.avisos||[]).length?`<ul class="sub" style="margin:6px 0 0;padding-left:18px;color:#8a4b00">${c.avisos.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`}
+    ${ro||c.err?'':x.atuUso===t?`<div class="chip ok" style="margin-top:8px">Atualização automática ligada</div>`:`<button type="button" class="ghost sm" style="margin-top:8px" data-atuuso="${t}" data-kind="${kind}">Manter o valor atualizado por este caminho</button>`}</div>`;
+  const d=!r.autos.err&&!r.lei.err?r.autos.v-r.lei.v:null,I=amI();
+  return`<p class="note" style="margin-top:6px">Valor de ${esc(brl(src.v))} na data-base ${esc(amF(r.base))}${r.base?` (${esc(src.btLab)})`:''}.</p><div class="atug">${cards.map(card).join('')}</div>
+    ${d!=null&&Math.abs(d)>=1?`<p class="note">Diferença entre os dois caminhos: <b>${esc(brl(Math.abs(d)))}</b> ${d>0?'a mais pelo critério dos autos':'a mais pela legislação atual'}.</p>`:''}
+    ${x.atuUso&&!ro?`<div class="acts"><button type="button" class="ghost sm" data-atuuso="" data-kind="${kind}">Parar a atualização automática (guarda o valor de hoje)</button></div>`:''}
+    <p class="note">Índices do Banco Central até ${esc(amF(amLast(I,'ipca')))} (IPCA e INPC) e ${esc(amF(amLast(I,'selic')))} (SELIC e IPCA-E). Meses mais novos entram por atualização dos índices no sistema.</p>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-atuuso]');if(!b||!db)return;const kind=b.dataset.kind,v=b.dataset.atuuso,col=kind==='P'?'precatorios':'analises',id=kind==='P'?S.open:S.nOpen,x=(kind==='P'?S.P:S.N)[id];if(!x)return;
+  const fv=kind==='P'?'atualizado':'valorAtual',fd=kind==='P'?'atualizadoAte':'valorAtualData',up={atuUso:v};
+  if(!v){up[fv]=x[fv]??null;up[fd]=String(x[fd]||'').replace(', automático','')}
+  await save(col,id,up,{atuUso:x.atuUso||''},'atuUso');if(kind==='P')openP(id)});
+const RESOP=['','Sem resíduo: quitado','Há resíduo a receber','Resíduo em discussão no processo'];
+const FP=[['Identificação',[['cedente','Cedente'],['doc','CPF/CNPJ do cedente'],['natureza','Natureza'],['regime','Regime do devedor'],['devedor','Devedor'],['uf','UF'],['tribunal','Tribunal'],['origem','Processo de origem'],['precatorio','Nº do precatório'],['percentual','Percentual adquirido (%)','pct'],['ano','Ano do orçamento'],['anoPrevEsp','Previsão do ano de pagamento (regime especial)','num'],['safra','Ano da aquisição']]],
+ ['Valores',[['face','Valor do crédito (R$)','num'],['dataBase','Data-base'],['atualizado','Valor atualizado (R$)','num'],['atualizadoAte','Atualizado até (planilha importada: 17/07/2026)'],['pago','Valor recebido (R$)','num'],['dataPago','Data do recebimento','date'],['residuo','Depois do pagamento, resta valor a receber?','sel',RESOP,'Não conferido'],['residuoValor','Resíduo a receber (R$)','num'],['residuoMotivo','Origem do resíduo (ex.: juros da mora, IR retido a maior, saldo de parcela)']]],
+ ['Posição na fila de pagamento',[['posFila','Posição na lista (ex.: 312º de 1.540)'],['posData','Data da consulta','date'],['posLista','Lista consultada (tribunal, ano, link)']]],
+ ['Situação jurídica',[['status','Situação','st'],['prazo','Próximo prazo','date'],['prazoDesc','O que vence'],['perda','Perda comprovada na auditoria (R$)','num'],['comTeses','Perda com teses']]]];
+const NIV=['','Baixo','Médio','Alto'];
+const FR=[['riscoNivel','Nível de risco','sel',NIV],['riscoProb','Probabilidade de receber (%)','pct'],['riscoValorProvavel','Valor provável a receber, líquido (R$)','num'],['riscoPrazo','Recebimento estimado','date'],
+ ['descIR','IR retido no pagamento (R$)','num'],['descPrev','Previdência retida (R$)','num'],['descHonor','Honorários destacados (R$)','num'],['descCustas','Custas e alvará (R$)','num'],['descOutros','Outros descontos (R$)','num']];
+const FTX=[['irrfAtitude8','IRRF retido no CNPJ da Atitude8, compensável (R$)','num']];
+const compraDe=f=>f&&(f.aquisicao!=null||f.recebedor||despOf(f))?{valor:f.aquisicao??null,data:f.dataAquisicao||'',pagoEm:f.dataPagAquisicao||'',desagio:f.desagio??null,despCartorio:f.despCartorio??null,despCertidoes:f.despCertidoes??null,outrasDesp:f.outrasDesp??null,outrasDespDesc:f.outrasDespDesc||'',recebedor:f.recebedor||''}:null;
+const compraOf=id=>adm()?compraDe(S.F[id]):(S.P[id]?.compra||null);
+/* o Jurídico vê valor pago pelo crédito, despesas e dados bancários do cedente (espelhados em precatorios/<id>.compra); intermediação e resultado ficam só em fin */
+function syncCompra(){if(!adm()||!db||!S.live?.P||!S.live?.F||S.syncC)return;const ups=[];
+  for(const [id,p] of Object.entries(S.P)){const t=compraDe(S.F[id]);
+    if(JSON.stringify(p.compra??null)!==JSON.stringify(t))ups.push([id,t])}
+  if(!ups.length)return;S.syncC=true;Promise.all(ups.map(([id,t])=>db.doc('precatorios/'+id).update({compra:t}).catch(()=>{}))).finally(()=>{S.syncC=false})}
+const despOf=f=>num0(f?.despCartorio)+num0(f?.despCertidoes)+num0(f?.outrasDesp);
+const custoOf=f=>f&&f.aquisicao!=null?num0(f.aquisicao)+num0(f.intermediacao)+despOf(f):null;
+const custoTxt=f=>{const c=custoOf(f);if(c==null)return'';const it=[['crédito',f.aquisicao],['intermediação',f.intermediacao],['cartório',f.despCartorio],['certidões',f.despCertidoes],[f.outrasDespDesc?'outras: '+f.outrasDespDesc:'outras despesas',f.outrasDesp]].filter(([,v])=>num0(v));return`<b>Custo total da aquisição: ${esc(brl(c))}</b> <span class="sub">= ${it.map(([l,v])=>esc(l)+' '+esc(brl(v))).join(' + ')}</span>`};
+const FF=[['aquisicao','Valor pago pelo crédito (R$)','num'],['dataAquisicao','Data da aquisição'],['dataPagAquisicao','Pagamento da aquisição'],['intermediacao','Intermediação (R$)','num'],['dataIntermediacao','Pagamento da intermediação'],['intermediador','Intermediador'],['desagio','Deságio (%)','num'],['diferenca','Diferença em valores (R$)','num'],['despCartorio','Despesas cartorárias (R$)','num'],['despCertidoes','Despesas de certidões (R$)','num'],['outrasDesp','Outras despesas da aquisição (R$)','num'],['outrasDespDesc','Quais outras despesas']];
+const val=(t,v)=>t==='pct'?(v==null?'':+(v*100).toFixed(2)):t==='num'?(v==null?'':String(v).replace('.',',')):v??'';
+function inp(col,[f,l,t],v,ro){const id=`f-${col}-${f}`,dis=ro?' disabled':'';
+  if(t==='sel')return`<label for="${id}">${l}<select id="${id}" data-c="${col}" data-f="${f}" data-t="txt"${dis}>${arguments[1][3].map(s=>`<option value="${esc(s)}"${s===(v||'')?' selected':''}>${esc(s||arguments[1][4]||'Não avaliado')}</option>`).join('')}</select></label>`;
+  if(t==='st')return`<label for="${id}">${l}<select id="${id}" data-c="${col}" data-f="${f}" data-t="st"${dis}>${STATUS.map(s=>`<option${s===v?' selected':''}>${s}</option>`).join('')}</select></label>`;
+  return`<label for="${id}">${l}<input id="${id}" data-c="${col}" data-f="${f}" data-t="${t||'txt'}" ${t==='date'?'type="date"':t==='num'||t==='pct'?'inputmode="decimal"':''} value="${esc(val(t,v))}"${dis}></label>`}
+function openP(id){S.open=id;const p=S.P[id];if(!p)return;const ro=!S.canWrite;
+  $('#pNum').textContent=`Precatório ${String(p.n).padStart(2,'0')} · ${p.tribunal||''}`;$('#pTit').textContent=p.cedente||'Sem cedente';
+  let h=`<div class="acts" style="margin-top:14px">${regChip(p)} ${vencChip(p)}</div><p class="note" style="margin-top:6px">${esc(vencOf(p).long)} ${p.status==='Pago'?'':regOf(p)==='Especial'?'Regime especial: sem data certa; o ente paga por repasses mensais e pela ordem cronológica.'+(prevEsp(p)?` Previsão de pagamento: ${prevEsp(p)}.`:' Preencha a previsão do ano de pagamento.'):regOf(p)==='Geral'?'Regime geral: prazo constitucional até 31/12 do ano do orçamento; atraso permite pedir sequestro.':'Regime do devedor não identificado: preencha o campo Regime.'}</p><div id="pTopN"></div>`;
+  h+=FP.map(([g,fs])=>`<h3>${g}</h3><div class="fs">${fs.map(x=>inp('precatorios',x,p[x[0]],ro)).join('')}</div>`).join('');
+  h+=atuBlock(p,'P',ro);
+  h+=riskBlock(p,ro);
+  h+=`<div class="full"><label for="f-precatorios-auditoria">Achados da auditoria<textarea id="f-precatorios-auditoria" data-c="precatorios" data-f="auditoria" data-t="txt"${ro?' disabled':''}>${esc(p.auditoria)}</textarea></label></div>`;
+  h+=`<div class="full"><label for="f-precatorios-obs">Observações<textarea id="f-precatorios-obs" data-c="precatorios" data-f="obs" data-t="txt"${ro?' disabled':''}>${esc(p.obs)}</textarea></label></div>`;
+  h+=`<p class="note">Fonte: ${esc(p.fonte||'cadastro no sistema')}. Cada campo é salvo ao sair dele.</p>`;
+  const pa=payAn(p);if(pa)h+=`<p class="note"><span class="chip ${pa.c}">${esc(pa.sit)}</span> ${esc(pa.txt)}</p>`;
+  h+=`<h3>Comprovantes de pagamento da compra</h3><div id="pComp"></div>`;
+  h+=`<h3>Prazos judiciais</h3><div id="pZ"></div>`;
+  h+=`<h3>Tarefas</h3><div id="pTasks"></div>`;
+  h+=`<h3>Andamentos</h3><ul class="tl" id="pAnd"></ul>`;
+  if(!ro)h+=`<form id="af" class="row" style="margin-top:10px"><label class="sub" style="flex:0 1 160px">Data<input type="date" id="aData" value="${todayIso()}"></label><label class="sub" style="flex:1 1 260px">Andamento<input id="aTxt" required placeholder="Ex.: Petição de correção da base previdenciária protocolada"></label><button>Registrar</button></form>`;
+  if(!adm()){const c=compraOf(id),d=c?num0(c.despCartorio)+num0(c.despCertidoes)+num0(c.outrasDesp):0,k=(l,v)=>`<div><span class="sub">${l}</span><b>${esc(v)}</b></div>`;h+=`<div class="lock"><h3>Compra do crédito</h3>${c?`<div class="kpis" style="margin-top:0">${k('Valor pago pelo crédito',brl(c.valor))}${k('Data da aquisição',c.data||'—')}${k('Pagamento',c.pagoEm||'—')}${c.desagio!=null?k('Deságio',Number(c.desagio).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%'):''}${c.despCartorio?k('Despesas cartorárias',brl(c.despCartorio)):''}${c.despCertidoes?k('Certidões',brl(c.despCertidoes)):''}${c.outrasDesp?k('Outras despesas'+(c.outrasDespDesc?' ('+c.outrasDespDesc+')':''),brl(c.outrasDesp)):''}${d?k('Total de despesas',brl(d)):''}</div>${c.recebedor?`<p style="margin:10px 0 0"><span class="sub">Quem recebeu (dados bancários do cedente)</span><br>${esc(c.recebedor)}</p>`:''}<p class="note">Lançado pelo administrador. A intermediação e o resultado da operação ficam só com ele.</p>`:'<p class="sub">O administrador ainda não lançou os dados da compra deste crédito.</p>'}</div>`}
+  if(adm()){const f=S.F[id]||{};h+=`<div class="lock"><h3>Financeiro <span class="chip">só o administrador vê</span></h3><p class="note" id="pCusto" style="margin:0 0 10px"></p><div class="fs">${FF.concat(FTX).map(x=>inp('fin',x,f[x[0]])).join('')}</div>
+    <h3>Impostos da operação <span class="chip">lucro presumido · estimativa</span></h3><div id="pTax"></div>
+    <div class="full"><label for="f-fin-recebedor">Quem recebeu o valor (nome, CPF, dados bancários)<textarea id="f-fin-recebedor" data-c="fin" data-f="recebedor" data-t="txt" style="min-height:70px">${esc(f.recebedor)}</textarea></label></div>
+    <div class="full"><label for="f-fin-obsFin">Observação financeira<textarea id="f-fin-obsFin" data-c="fin" data-f="obsFin" data-t="txt" style="min-height:70px">${esc(f.obsFin)}</textarea></label></div>
+    <div style="margin-top:16px"><button class="ghost sm" id="delP">Excluir precatório</button></div></div>`}
+  $('#pBody').innerHTML=h;renderPSub();
+  $('#panel').classList.add('open');$('#shade').classList.add('open');$('#close').focus();}
+function renderPSub(){const id=S.open;if(!id)return;
+  if($('#pTopN')){const p=S.P[id],r=resOf(p),o=posOf(p);$('#pTopN').innerHTML=(r?`<p class="note">${resChip(p)} ${esc(r.long)}</p>`:'')+(o?`<p class="note">${posTxt(p)}${p.posLista?' <span class="sub">· '+esc(p.posLista)+'</span>':''}</p>`:p.status!=='Pago'?`<p class="note"><span class="chip">Fila</span> Posição na fila de pagamento ainda não consultada: preencha em "Posição na fila de pagamento".</p>`:'')}
+  if($('#PAtuRes'))$('#PAtuRes').innerHTML=atuRes(S.P[id],'P',!S.canWrite);
+  if($('#pCusto')){const f=S.F[id];$('#pCusto').innerHTML=custoOf(f)!=null?custoTxt(f):'Lance o valor pago pelo crédito: o custo total da aquisição soma esse valor, a intermediação, cartório, certidões e outras despesas.'}
+  const zz=Object.entries(S.Z).filter(([,z])=>z.precId===id).sort(zSort);
+  $('#pZ').innerHTML=zz.length?zz.map(([k,z])=>zRow(k,z,false)).join(''):'<p class="sub">Nenhum prazo judicial lançado. <a href="#prazos">Lançar</a></p>';
+  const ts=Object.entries(S.T).filter(([,t])=>t.precId===id);
+  $('#pTasks').innerHTML=ts.length?ts.map(([k,t])=>taskRow(k,t)).join(''):'<p class="sub">Nenhuma tarefa ligada a este precatório.</p>';
+  const as=Object.entries(S.A).filter(([,a])=>a.precId===id).sort((a,b)=>(b[1].data||'').localeCompare(a[1].data||'')||(b[1].criadoEm||0)-(a[1].criadoEm||0));
+  $('#pAnd').innerHTML=as.length?as.map(([k,a])=>`<li><div class="meta">${esc(fd(a.data))} · <span data-uid="${esc(a.autor)}">…</span>${adm()?` · <button class="ghost sm" data-dela="${esc(k)}">Excluir</button>`:''}</div>${esc(a.texto)}</li>`).join(''):'<li class="sub" style="border:0">Nenhum andamento registrado.</li>';
+  renderRisk();renderPComp();if(adm())renderPTax();
+  names();}
+function closeP(){S.open=null;$('#panel').classList.remove('open');$('#shade').classList.remove('open')}
+$('#close').onclick=closeP;$('#shade').onclick=closeP;addEventListener('keydown',e=>{if(e.key==='Escape'&&S.open)closeP()});
+function parse(t,v){v=v.trim();if(t==='num'||t==='pct'){if(v==='')return null;let w=v.replace(/\s|R\$/g,'');w=w.includes(',')||/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(w)?w.replace(/\./g,'').replace(',','.'):w;const n=Number(w);return isNaN(n)?undefined:(t==='pct'?n/100:n)}return v}
+$('#pBody').addEventListener('change',async e=>{const el=e.target;if(!el.dataset.f||!db)return;const id=S.open,c=el.dataset.c,f=el.dataset.f;
+  const v=parse(el.dataset.t,el.value);if(v===undefined){toast('Valor inválido: use números, como 12.345,67');return}
+  const old=(c==='fin'?S.F[id]||{}:S.P[id])[f]??(el.dataset.t==='num'||el.dataset.t==='pct'?null:'');if(old===v)return;
+  const up={[f]:v};if(c==='precatorios'&&['atualizado','atualizadoAte'].includes(f)&&S.P[id].atuUso)up.atuUso='';
+  if(c==='precatorios'&&f==='posFila'&&v&&(!S.P[id].posData||S.P[id].posFila))up.posData=todayIso();
+  if(c==='precatorios'&&f==='residuo'&&v==='Sem resíduo: quitado'&&S.P[id].residuoValor)up.residuoValor=null;
+  const prev=Object.fromEntries(Object.keys(up).map(k=>[k,k===f?old:((c==='fin'?S.F[id]||{}:S.P[id])[k]??(k==='atuUso'?'':null))]));const okS=await save(c,id,up,prev,f);
+  if(okS&&c==='precatorios'&&['posFila','posData'].includes(f)&&v){const P2={...S.P[id],...up};if(P2.posFila)db.collection('andamentos').add({precId:id,data:P2.posData||todayIso(),texto:`Posição na fila de pagamento: ${P2.posFila}${P2.posLista?' ('+P2.posLista+')':''}. Consulta em ${fd(P2.posData||todayIso())}.`,autor:S.uid||'',criadoEm:Date.now()}).catch(()=>{})}});
+async function save(c,id,data,oldData,label){try{sync('Salvando…');const ref=db.doc(c+'/'+id);
+  if(c==='fin'&&!S.F[id])await ref.set(data);else await ref.update(data);
+  sync('Salvo');S.last={c,id,data:oldData};toast('Alteração salva',true);return true}catch(err){sync('');toast(err?.code==='invalid_argument'?'Você não tem permissão para alterar este campo.':'Não foi possível salvar. Tente de novo.');return false}}
+$('#undo').onclick=async()=>{const l=S.last;if(!l)return;S.last=null;$('#toast').classList.remove('on');try{await db.doc(l.c+'/'+l.id).update(l.data);toast('Alteração desfeita');if(S.open===l.id)openP(l.id)}catch{toast('Não foi possível desfazer.')}};
+$('#pBody').addEventListener('submit',async e=>{if(e.target.id!=='af')return;e.preventDefault();const t=$('#aTxt').value.trim();if(!t)return;
+  try{await db.collection('andamentos').add({precId:S.open,data:$('#aData').value||todayIso(),texto:t,autor:S.uid||'',criadoEm:Date.now()});$('#aTxt').value='';toast('Andamento registrado')}catch{toast('Não foi possível registrar.')}});
+$('#pBody').addEventListener('click',async e=>{const b=e.target.closest('[data-dela]');if(b){if(!adm())return;if(b.dataset.sure){await db.doc('andamentos/'+b.dataset.dela).delete();toast('Andamento excluído')}else{b.dataset.sure=1;b.textContent='Confirmar exclusão'}}
+  if(e.target.id==='delP'&&adm()){const b2=e.target;if(b2.dataset.sure){const id=S.open;closeP();try{await db.doc('precatorios/'+id).delete();if(S.F[id])await db.doc('fin/'+id).delete().catch(()=>{});toast('Precatório excluído. Prazos, tarefas e andamentos ligados a ele continuam nas listas.')}catch{toast('Não foi possível excluir.')}}else{b2.dataset.sure=1;b2.textContent='Confirmar: excluir este precatório'}}});
+$('#novo').onclick=async()=>{const ns=list().map(p=>p.n||0),n=(ns.length?Math.max(...ns):0)+1,id='p'+String(n).padStart(2,'0')+'-'+Date.now().toString(36);
+  try{await db.doc('precatorios/'+id).set({n,cedente:'Novo cedente',doc:'',natureza:'Alimentar',regime:'Comum',devedor:'',uf:'',tribunal:'',origem:'',precatorio:'',percentual:1,ano:'',face:null,dataBase:'',atualizado:null,status:'Aguardando pagamento',pago:null,dataPago:'',perda:null,comTeses:'',auditoria:'',obs:'',prazo:'',prazoDesc:'',fonte:'Cadastro no sistema',safra:String(new Date().getFullYear())});
+  if(adm())await db.doc('fin/'+id).set({});S.P[id]=S.P[id]||{n,cedente:'Novo cedente'};openP(id);toast('Precatório criado; preencha a ficha')}catch{toast('Não foi possível criar.')}};
+
+/* tarefas */
+function taskRow(k,t){return`<div class="task${t.feito?' done':''}"><input type="checkbox" data-tk="${esc(k)}" aria-label="Concluída"${t.feito?' checked':''}${S.canWrite?'':' disabled'}><span><span class="t">${esc(t.titulo)}</span><span class="sub">${t.precId?`<a href="#carteira" data-open="${esc(t.precId)}">${esc(precLabel(t.precId))}</a> · `:''}${esc(t.resp==='Advogado'?'Jurídico':t.resp)}</span></span><span>${t.urgente?'<span class="chip hot">Urgente</span> ':''}${t.prazo?`<span class="chip">${esc(prazoTxt(t.prazo))}</span>`:''}</span></div>`}
+function renderTasks(){const E=Object.entries(S.T).sort((a,b)=>(b[1].urgente?1:0)-(a[1].urgente?1:0)||(a[1].prazo||'9').localeCompare(b[1].prazo||'9'));
+  const o=E.filter(([,t])=>!t.feito),d=E.filter(([,t])=>t.feito);
+  $('#tasks').innerHTML=o.length?o.map(([k,t])=>taskRow(k,t)).join(''):'<div class="empty">Nenhuma tarefa aberta.</div>';
+  $('#tasksDone').innerHTML=d.length?d.map(([k,t])=>taskRow(k,t)).join(''):'<p class="sub">Nenhuma ainda.</p>';
+  const pz=list().filter(p=>p.prazo||p.prazoDesc);
+  $('#pz').innerHTML=pz.length?pz.map(p=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><span><a href="#carteira" data-open="${esc(p.id)}">${esc(precLabel(p.id))}</a><br><span class="sub">${esc(p.prazoDesc)}</span></span><span class="chip ${p.prazo&&daysTo(p.prazo)<=7?'hot':''}">${esc(p.prazo?prazoTxt(p.prazo):'Sem data')}</span></div>`).join(''):'<p class="sub">Nenhum prazo lançado.</p>';}
+document.addEventListener('change',async e=>{const k=e.target.dataset.tk;if(!k||!db)return;const v=e.target.checked;try{await db.doc('tarefas/'+k).update({feito:v,feitoEm:v?todayIso():''});toast(v?'Tarefa concluída':'Tarefa reaberta')}catch{e.target.checked=!v;toast('Não foi possível salvar.')}});
+$('#tf').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const t=$('#tTit').value.trim();if(!t)return;
+  try{await db.collection('tarefas').add({titulo:t,precId:$('#tPrec').value,resp:$('#tResp').value,prazo:$('#tPrazo').value,urgente:!!$('#tUrg').value,feito:false,criadoEm:todayIso()});$('#tTit').value='';$('#tPrazo').value='';toast('Tarefa adicionada')}catch{toast('Não foi possível adicionar.')}});
+
+
+/* prazos judiciais */
+const ZSIT={Aberto:'',Duvidoso:'hot',Cumprido:'ok',Perdido:'out'};
+const zOpen=z=>z.situacao==='Aberto'||z.situacao==='Duvidoso';
+const zSort=(a,b)=>(zOpen(b[1])-zOpen(a[1]))||(a[1].fatal||'0').localeCompare(b[1].fatal||'0');
+function zRow(k,z,showPrec=true){const n=z.fatal?daysTo(z.fatal):null;
+  return`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><span><span class="t">${esc(z.ato)}</span><span class="sub">${showPrec&&z.precId?`<a href="#carteira" data-open="${esc(z.precId)}">${esc(precLabel(z.precId))}</a> · `:''}${z.dias?esc(z.dias+' dias '+(z.contagem||''))+' · ':''}${z.inicio?'intimação '+esc(fd(z.inicio))+' · ':''}${esc(z.obs||'')}${z.fonte?` <span class="sub">(fonte: ${esc(z.fonte)})</span>`:''}</span>
+  ${S.canWrite?`<span class="row" style="margin-top:6px;gap:6px">${zOpen(z)?`<button class="ghost sm" data-zok="${esc(k)}">Marcar cumprido</button>`:`<button class="ghost sm" data-zre="${esc(k)}">Reabrir</button>`}${adm()?`<button class="ghost sm" data-zdel="${esc(k)}">Excluir</button>`:''}</span>`:''}</span>
+  <span style="text-align:right"><span class="chip ${ZSIT[z.situacao]||''}">${esc(z.situacao)}</span><br><span class="sub">${z.fatal?esc(zOpen(z)?prazoTxt(z.fatal):fd(z.fatal)):'sem data fatal'}</span></span></div>`}
+function renderZ(){const E=Object.entries(S.Z).sort(zSort);
+  $('#pzj').innerHTML=E.length?E.map(([k,z])=>zRow(k,z)).join(''):'<div class="empty">Nenhum prazo judicial lançado.</div>';
+  $('#pzjAdd').hidden=!S.canWrite;}
+/* soma dias úteis (seg a sex) pulando o recesso de 20/12 a 20/01; não conhece feriados locais */
+function addDays(ini,dias,tipo){const d=pd(ini);if(!d||!dias)return'';
+  const rec=x=>{const m=x.getMonth()+1,dd=x.getDate();return(m===12&&dd>=20)||(m===1&&dd<=20)};
+  if(tipo==='corridos'){d.setDate(d.getDate()+dias)}else{let n=0;while(n<dias){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6&&!rec(d))n++}}
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function zSug(){const s=addDays($('#zIni').value,parseInt($('#zDias').value),$('#zCont').value);
+  $('#zSug').textContent=s?`Sugestão de data fatal: ${fd(s)} (${$('#zCont').value==='corridos'?'dias corridos':'dias úteis, sem o recesso de 20/12 a 20/01; confira feriados locais e o início da contagem'}).`:'';
+  if(s&&!$('#zFatal').dataset.touched)$('#zFatal').value=s}
+['#zIni','#zDias','#zCont'].forEach(x=>$(x).addEventListener('input',zSug));
+$('#zFatal').addEventListener('input',()=>$('#zFatal').dataset.touched=1);
+$('#zf').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const ato=$('#zAto').value.trim();if(!ato)return;
+  const fatal=$('#zFatal').value,sit=$('#zSit').value;
+  if(!fatal&&sit==='Aberto'){toast('Sem data fatal: marque como Duvidoso');return}
+  try{await db.collection('prazos').add({precId:$('#zPrec').value,ato,inicio:$('#zIni').value,dias:parseInt($('#zDias').value)||null,contagem:$('#zCont').value,fatal,situacao:sit,obs:$('#zObs').value.trim(),fonte:'Lançado no sistema',autor:S.uid||'',criadoEm:todayIso()});
+    ['#zAto','#zIni','#zDias','#zFatal','#zObs'].forEach(x=>$(x).value='');delete $('#zFatal').dataset.touched;$('#zSug').textContent='';toast('Prazo lançado')}catch{toast('Não foi possível lançar.')}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-zok],[data-zre],[data-zdel]');if(!b||!db)return;
+  try{if(b.dataset.zok)await db.doc('prazos/'+b.dataset.zok).update({situacao:'Cumprido',cumpridoEm:todayIso()});
+  else if(b.dataset.zre)await db.doc('prazos/'+b.dataset.zre).update({situacao:'Aberto'});
+  else if(!adm())return;else if(b.dataset.sure){await db.doc('prazos/'+b.dataset.zdel).delete();toast('Prazo excluído')}else{b.dataset.sure=1;b.textContent='Confirmar exclusão'}}catch{toast('Não foi possível salvar.')}});
+
+/* análise dos prazos de pagamento */
+function payAn(p){if(p.status==='Pago')return null;const y=parseInt(p.ano),reg=(p.regime||'').toLowerCase();
+  if(regOf(p)==='Especial')return{sit:'Regime especial',c:'',ord:3,fatal:'',txt:'Sem data fixa. Acompanhar a posição na lista cronológica e os repasses do ente ao tribunal.'};
+  if(!y)return{sit:'Sem orçamento',c:'hot',ord:1,fatal:'',txt:'Ano do orçamento não informado: conferir o ofício requisitório e a lista do tribunal.'};
+  const f=y+'-12-31',n=daysTo(f);
+  if(n<0)return{sit:'Em atraso',c:'hot',ord:0,fatal:f,txt:`Venceu em 31/12/${y}. Conferir a posição na lista e se houve preterição ou falta de dotação; nesses casos cabe pedido de sequestro (CF, art. 100, § 6º).`+(p.status==='Pago parcial'?' Há saldo a receber.':'')};
+  if(n<=60)return{sit:'Vence agora',c:'hot',ord:2,fatal:f,txt:`Deve ser pago até 31/12/${y}. Sem pagamento, está em mora a partir de 01/01/${y+1}: pedir informação ao setor de precatórios.`};
+  return{sit:'No prazo',c:'ok',ord:4,fatal:f,txt:`Orçamento ${y}: acompanhar a inclusão na lista do ano.`}}
+function renderAn(){const all=$('#anAll').checked;const R0=list().map(p=>({p,a:payAn(p)})).filter(x=>x.a),R=R0.filter(x=>all||x.a.ord<4).sort((x,y)=>x.a.ord-y.a.ord||(x.a.fatal||'').localeCompare(y.a.fatal||'')||x.p.n-y.p.n);
+  const ct={};R0.forEach(x=>{ct[x.a.sit]=ct[x.a.sit]||{n:0,v:0};ct[x.a.sit].n++;ct[x.a.sit].v+=x.p.atualizado||x.p.face||0});
+  $('#anK').innerHTML=['Em atraso','Vence agora','Sem orçamento','Regime especial','No prazo'].filter(k=>ct[k]).map(k=>`<div><span class="sub">${k}</span><b>${ct[k].n} · ${esc(brlK(ct[k].v))}</b></div>`).join('');
+  $('#anT tbody').innerHTML=R.length?R.map(({p,a})=>`<tr data-id="${esc(p.id)}" tabindex="0"><td>${esc(String(p.n).padStart(2,'0'))}</td><td>${esc(p.cedente)}<br><span class="sub">${esc(p.devedor)} · ${esc(p.tribunal)}</span></td><td>${esc(p.regime||'—')}</td><td>${esc(p.ano||'—')}</td><td>${a.fatal?esc(fd(a.fatal)):'—'}</td><td><span class="chip ${a.c}">${esc(a.sit)}</span></td><td class="sub">${esc(a.txt)}</td></tr>`).join(''):'<tr><td colspan="7"><div class="empty">Todos os precatórios estão pagos.</div></td></tr>';}
+$('#anAll').addEventListener('change',renderAn);
+$('#anT').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openP(tr.dataset.id)});
+
+
+/* comprovantes de pagamento aos cedentes: todos veem e anexam (ficam em precatorios/<id>.comprovantes); só o administrador remove e vê a conferência com a aquisição */
+const COMPT=['Cedente','Advogado do cedente','Intermediador','Cartório e certidões','Outro'];
+const compOf=id=>S.P[id]?.comprovantes||S.F[id]?.comprovantes||[];
+async function compSave(id,L){await db.doc('precatorios/'+id).update({comprovantes:L});if(S.P[id])S.P[id].comprovantes=L}
+function compSum(id){const f={aquisicao:compraOf(id)?.valor??null},L=compOf(id),pg=L.filter(c=>['Cedente','Advogado do cedente'].includes(c.tipo||'Cedente')).reduce((s,c)=>s+(Number(c.valor)||0),0);
+  return{n:L.length,pg,aq:f.aquisicao,ok:f.aquisicao!=null&&L.length>0&&Math.abs(pg-f.aquisicao)<0.05}}
+function compChip(id){const L=compOf(id),f=S.F[id]||{};if(!L.length)return f.aquisicao!=null?'<span class="chip hot">Falta</span>':'<span class="sub">—</span>';
+  const c=compSum(id);return c.ok?`<span class="chip ok">${L.length} · confere</span>`:`<span class="chip" title="Soma paga ao cedente nos comprovantes: ${esc(brl(c.pg))}">${L.length} · soma difere</span>`}
+async function finSave(id,data){const ref=db.doc('fin/'+id);if(S.F[id])await ref.update(data);else await ref.set(data);S.F[id]={...(S.F[id]||{}),...data}}
+const nrmT=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase(),digs=s=>String(s||'').replace(/\D/g,'');
+const brDates=s=>[...(String(s||'').match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[]).map(t=>{const [d,m,y]=t.split('/');return y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0')}),...(String(s||'').match(/\d{4}-\d{2}-\d{2}/g)||[])];
+async function pdfImg(file){try{pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const pg=await doc.getPage(1),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;return await new Promise(r=>cv.toBlob(r,'image/png'))}catch{return null}}
+async function compRead(file){if(!sample)return{};let txt='',imgs=[];
+  if(file.type==='application/pdf'){try{txt=(await pdfText(file)).slice(0,3).join('\n').slice(0,8000)}catch{}if(txt.replace(/\s/g,'').length<60){txt='';const b=await pdfImg(file);if(b)imgs=[b]}}
+  else if(/^image\//.test(file.type))imgs=[file];
+  if(!txt&&!imgs.length)return{};
+  if(imgs.length){const lim=await sample.limits?.().catch(()=>null);if(!lim?.images)return{}}
+  const q=`Leia este comprovante bancário (PIX, TED, DOC, transferência ou depósito) e responda SOMENTE com um objeto JSON, sem texto antes ou depois:
+{"data":"AAAA-MM-DD"|null,"valor":number|null,"favorecido":string|null,"documentoFavorecido":string|null,"bancoFavorecido":string|null,"pagador":string|null,"forma":"PIX"|"TED"|"DOC"|"Depósito"|"Transferência"|"Outro"|null,"autenticacao":string|null}
+"favorecido" é quem recebeu o dinheiro; "pagador" é quem pagou. Valor em reais como número (ex.: 12345.67). Não invente: o que não estiver legível fica null.${txt?'\n\nTexto do comprovante:\n'+txt:''}`;
+  try{const r=await sample(q,{modelTier:'quick',...(imgs.length?{images:imgs}:{})});const t=r.text||'';const o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+    if(o.valor!=null&&typeof o.valor!=='number')o.valor=parse('num',String(o.valor))??null;if(o.data&&!/^\d{4}-\d{2}-\d{2}$/.test(o.data))o.data=null;return o}catch{return{}}}
+function compMatch(r){const out=[];for(const p of list()){const f=S.F[p.id]||{};let sc=0,tipo='Cedente';const why=[];
+    if(r.valor!=null){if(f.aquisicao!=null&&Math.abs(r.valor-f.aquisicao)<0.02){sc+=55;why.push('valor igual à aquisição')}
+      else if(f.intermediacao!=null&&Math.abs(r.valor-f.intermediacao)<0.02){sc+=45;why.push('valor igual à intermediação');tipo='Intermediador'}
+      else if(f.aquisicao&&r.valor>0&&r.valor<f.aquisicao)sc+=3}
+    const ds=[...brDates(f.dataPagAquisicao),...brDates(f.dataIntermediacao)];
+    if(r.data&&ds.length){const dd=Math.min(...ds.map(x=>Math.round(Math.abs((pd(x)-pd(r.data))/864e5))));if(dd===0){sc+=25;why.push('mesma data do pagamento')}else if(dd<=3){sc+=12;why.push(`data a ${dd} dia${dd>1?'s':''} do pagamento`)}}
+    const fav=nrmT(r.favorecido),tk=nrmT(p.cedente).split(/[^A-Z]+/).filter(w=>w.length>2&&!['DOS','DAS','DOS','LTDA','EPP'].includes(w));
+    if(fav&&tk.length){const hit=tk.filter(w=>fav.includes(w)).length/tk.length;if(hit>=.5){sc+=Math.round(30*hit);why.push('favorecido com o nome do cedente')}}
+    const dg=digs(r.documentoFavorecido);if(dg.length>=11&&(digs(f.recebedor).includes(dg)||digs(p.doc)===dg)){sc+=25;why.push('CPF/CNPJ do favorecido confere')}
+    else if(dg.length>=5&&digs(p.doc).includes(dg)){sc+=10;why.push('parte do CPF confere')}
+    const rc=nrmT(f.recebedor);if(fav&&/ADVOGAD/.test(rc)){const t2=rc.split(/[^A-Z]+/).filter(w=>w.length>3&&!['ADVOGADO','ADVOGADA','BANCO','BRASIL','CEDENTE'].includes(w));if(t2.filter(w=>fav.includes(w)).length>=2){sc+=25;why.push('favorecido é o advogado indicado no financeiro');tipo='Advogado do cedente'}}
+    if(sc>=10)out.push({id:p.id,sc,why,tipo})}
+  out.sort((a,b)=>b.sc-a.sc);const t=out[0],s2=out[1];const conf=!t?'':t.sc>=70&&(!s2||s2.sc<=t.sc-20)?'alta':t.sc>=45?'média':'';return{cands:out.slice(0,5),conf}}
+const compDup=(id,r)=>compOf(id).some(c=>r.valor!=null&&Math.abs((c.valor||0)-r.valor)<0.02&&(c.data||'')===(r.data||''));
+function compItem(asset,file,r,tipo){return{id:asset.id,nome:file.name,tamanho:asset.sizeBytes||file.size,anexadoEm:todayIso(),tipo:tipo||'Cedente',data:r.data||'',valor:r.valor??null,favorecido:r.favorecido||'',docFavorecido:r.documentoFavorecido||'',banco:r.bancoFavorecido||'',forma:r.forma||'',autenticacao:r.autenticacao||'',lidoPorIA:!!(r.valor!=null||r.data)}}
+function renderPComp(force){const id=S.open,box=$('#pComp');if(!box)return;if(!force&&box.contains(document.activeElement)&&document.activeElement.matches('input,select'))return;const ro=!S.canWrite;const L=compOf(id),cp=compraOf(id),f={aquisicao:cp?.valor??null,dataPagAquisicao:cp?.pagoEm||''},c=compSum(id);
+  box.innerHTML=`<div class="drop" style="display:block">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>Arquivo</th><th>Pago em</th><th class="r">Valor (R$)</th><th>Para</th><th>Favorecido</th><th></th></tr></thead><tbody>${L.map((x,i)=>`<tr>
+    <td><a href="/_blob/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.nome)}</a>${x.forma?` <span class="sub">${esc(x.forma)}</span>`:''}${x.lidoPorIA?' <span class="sub" title="Data, valor e favorecido lidos pela IA: confira">· lido pela IA</span>':''}</td>
+    <td><input type="date" data-ci="${esc(x.id)}" data-ck="data" value="${esc(x.data||'')}" aria-label="Data do pagamento"${ro?' disabled':''}></td>
+    ${adm()||x.tipo!=='Intermediador'?`<td class="r"><input data-ci="${esc(x.id)}" data-ck="valor" value="${x.valor!=null?esc(Number(x.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})):''}" aria-label="Valor pago" style="text-align:right;max-width:140px"${ro?' disabled':''}></td>`:'<td class="r"><span class="sub" title="Valor pago a intermediário: só o administrador vê">—</span></td>'}
+    <td><select data-ci="${esc(x.id)}" data-ck="tipo" aria-label="A quem foi pago"${ro||(!adm()&&x.tipo==='Intermediador')?' disabled':''}>${COMPT.map(t=>`<option${(x.tipo||'Cedente')===t?' selected':''}>${t}</option>`).join('')}</select></td>
+    <td><input data-ci="${esc(x.id)}" data-ck="favorecido" value="${esc(x.favorecido||'')}" aria-label="Favorecido"${ro?' disabled':''}></td>
+    <td>${adm()?`<button type="button" class="ghost sm" data-cdel="${esc(x.id)}">Remover</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sub" style="margin-top:0">Nenhum comprovante anexado.</p>'}
+    ${`<p class="note" style="margin:8px 0">${L.length?`Pago ao cedente ou ao advogado dele, segundo os comprovantes: <b>${esc(brl(c.pg))}</b>. Valor pago pelo crédito, lançado: <b>${esc(brl(f.aquisicao))}</b>. ${c.ok?'<span class="chip ok">Confere</span>':f.aquisicao!=null?`<span class="chip hot">Diferença de ${esc(brl(f.aquisicao-c.pg))}</span>`:''}`:f.aquisicao!=null?`Aquisição lançada: ${esc(brl(f.aquisicao))}, paga em ${esc(f.dataPagAquisicao||'data não informada')}.`:''}</p>`}
+    ${ro?'':assets?`<label class="sub" style="display:flex;gap:8px;align-items:center">Anexar comprovante (PDF ou foto; pode escolher vários)<input type="file" id="compFile" multiple accept="application/pdf,image/*"></label>`:'<p class="note">O envio de arquivos não está disponível nesta visualização.</p>'}
+    <div id="compMsg" class="note" aria-live="polite"></div></div>`}
+$('#pBody').addEventListener('change',async e=>{const el=e.target,id=S.open;if(!S.canWrite||!db||!id)return;
+  if(el.id==='compFile'){const files=[...el.files];if(!files.length||!assets)return;const m=t=>{const x=$('#compMsg');if(x)x.textContent=t};const add=[],warn=[];
+    for(const [i,file] of files.entries()){try{m(`Enviando ${file.name} (${i+1} de ${files.length})…`);const a=await assets.upload(file);m(`Lendo ${file.name} com IA…`);const r=await compRead(file);
+        const mt=compMatch(r),mine=mt.cands.find(c=>c.id===id),top=mt.cands[0];if(top&&top.id!==id&&mt.conf==='alta')warn.push(`${file.name} parece ser do precatório nº ${String(S.P[top.id]?.n).padStart(2,'0')} (${S.P[top.id]?.cedente||''})`);
+        if(compDup(id,r))warn.push(`${file.name} repete um comprovante já anexado (mesmo valor e data)`);add.push(compItem(a,file,r,mine?.tipo))}catch(err){warn.push(file.name+': '+(err?.message||'não foi possível enviar'))}}
+    if(add.length){try{await compSave(id,[...compOf(id),...add]);renderPComp(true)}catch{warn.push('não foi possível salvar na ficha')}}
+    m(`${add.length} comprovante${add.length===1?'':'s'} anexado${add.length===1?'':'s'}.${warn.length?' Atenção: '+warn.join('; ')+'.':''}${sample?' Confira data e valor lidos pela IA.':' Preencha data e valor.'}`);return}
+  if(el.dataset.ck){const k=el.dataset.ck;const L=compOf(id).map(x=>({...x})),i=L.findIndex(x=>x.id===el.dataset.ci);if(i<0){toast('Este comprovante mudou: confira a lista.');renderPComp(true);return}
+    if(!adm()&&(L[i].tipo==='Intermediador'&&['valor','tipo'].includes(k)||k==='tipo'&&el.value==='Intermediador'&&L[i].valor!=null)){toast('Comprovante de intermediário: só o administrador altera valor e tipo.');renderPComp(true);return}let v=el.value;if(k==='valor'){v=parse('num',v);if(v===undefined){toast('Valor inválido: use números, como 12.345,67');return}}
+    L[i][k]=v;if(k!=='tipo')L[i].lidoPorIA=false;try{await compSave(id,L);toast('Comprovante atualizado');renderPComp(true)}catch{toast('Não foi possível salvar.')}}});
+$('#pBody').addEventListener('click',async e=>{const b=e.target.closest('[data-cdel]');if(!b||!adm())return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmar';return}
+  const id=S.open,L=compOf(id).filter(x=>x.id!==b.dataset.cdel);try{await compSave(id,L);toast('Comprovante removido da ficha');renderPComp(true)}catch{toast('Não foi possível remover.')}});
+/* lote */
+S.compQ=[];
+function renderCompQ(){const box=$('#compQ');if(!box)return;const Q=S.compQ;if(!Q.length){box.innerHTML='';return}const P=list().filter(p=>S.F[p.id]?.aquisicao!=null||S.F[p.id]);
+  const opt=sel=>`<option value="">Escolha o precatório…</option>`+list().map(p=>{const f=S.F[p.id]||{};return`<option value="${esc(p.id)}"${sel===p.id?' selected':''}>${esc(String(p.n).padStart(2,'0'))} · ${esc(p.cedente||'')} · aquisição ${esc(brl(f.aquisicao))}${f.dataPagAquisicao?' em '+esc(f.dataPagAquisicao):''}</option>`}).join('');
+  box.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Comprovante</th><th>Lido</th><th>Precatório</th><th>Para</th><th>Sugestão</th></tr></thead><tbody>${Q.map((q,i)=>`<tr>
+   <td>${q.asset?`<a href="/_blob/${encodeURIComponent(q.asset.id)}" target="_blank" rel="noopener">${esc(q.file.name)}</a>`:esc(q.file.name)}${q.st==='feito'?' <span class="chip ok">Vinculado</span>':''}</td>
+   <td>${q.st==='lendo'?'<span class="sub">lendo…</span>':q.st==='erro'?`<span class="chip hot">${esc(q.err||'Erro')}</span>`:`${esc(q.r.data?fd(q.r.data):'data ?')} · <b>${esc(q.r.valor!=null?brl(q.r.valor):'valor ?')}</b><br><span class="sub">${esc(q.r.favorecido||'favorecido não lido')}</span>`}</td>
+   <td><select data-qi="${i}" data-qk="sel" aria-label="Precatório do comprovante"${q.st==='feito'?' disabled':''}>${opt(q.sel)}</select></td>
+   <td><select data-qi="${i}" data-qk="tipo" aria-label="A quem foi pago"${q.st==='feito'?' disabled':''}>${COMPT.map(t=>`<option${q.tipo===t?' selected':''}>${t}</option>`).join('')}</select></td>
+   <td>${q.st==='pronto'||q.st==='feito'?(q.conf?`<span class="chip ${q.conf==='alta'?'ok':''}">Confiança ${q.conf}</span>`:'<span class="chip hot">DUVIDOSO: escolha</span>')+(q.why?`<br><span class="sub">${esc(q.why)}</span>`:'')+(q.dup?'<br><span class="chip hot">Já existe igual na ficha</span>':''):''}</td></tr>`).join('')}</tbody></table></div>
+   <div class="acts"><button type="button" id="compLink"${Q.some(q=>q.st==='pronto'&&q.sel)?'':' disabled'}>Vincular os comprovantes com precatório escolhido</button><button type="button" class="ghost" id="compClear">Limpar a lista</button></div>`}
+$('#compLote')?.addEventListener('change',async e=>{if(!adm()||!assets){toast('O envio de arquivos não está disponível nesta visualização.');return}const files=[...e.target.files];e.target.value='';
+  const items=files.map(file=>({file,st:'lendo',r:{},sel:'',tipo:'Cedente'}));S.compQ.push(...items);renderCompQ();
+  for(const [i,q] of items.entries()){$('#compLMsg').textContent=`Processando ${i+1} de ${items.length}…`;
+    try{q.asset=await assets.upload(q.file);q.r=await compRead(q.file);const mt=compMatch(q.r),t=mt.cands[0];q.conf=mt.conf;
+      if(t&&mt.conf){q.sel=t.id;q.tipo=t.tipo;q.why=t.why.join(', ')}else if(t)q.why='Mais próximo: nº '+String(S.P[t.id]?.n).padStart(2,'0')+' ('+t.why.join(', ')+')';
+      q.dup=q.sel?compDup(q.sel,q.r):false;q.st='pronto'}catch(err){q.st='erro';q.err=err?.message||'Não foi possível enviar'}renderCompQ()}
+  $('#compLMsg').textContent=`${items.length} arquivo${items.length===1?'':'s'} processado${items.length===1?'':'s'}. Confira as sugestões antes de vincular.`});
+$('#compQ')?.addEventListener('change',e=>{const el=e.target;if(!el.dataset.qk)return;const q=S.compQ[+el.dataset.qi];if(!q)return;q[el.dataset.qk]=el.value;if(el.dataset.qk==='sel'){q.dup=el.value?compDup(el.value,q.r):false;if(el.value&&!q.conf)q.conf='escolhida por você'}renderCompQ()});
+$('#compQ')?.addEventListener('click',async e=>{if(e.target.id==='compClear'){S.compQ=[];renderCompQ();$('#compLMsg').textContent='';return}
+  if(e.target.id!=='compLink'||!adm())return;e.target.disabled=true;const by={};S.compQ.filter(q=>q.st==='pronto'&&q.sel&&q.asset).forEach(q=>(by[q.sel]=by[q.sel]||[]).push(q));let n=0,er=0;
+  Object.values(by).flat().forEach(q=>q.st='salvando');
+  for(const [pid,qs] of Object.entries(by)){try{await compSave(pid,[...compOf(pid),...qs.map(q=>compItem(q.asset,q.file,q.r,q.tipo))]);qs.forEach(q=>q.st='feito');n+=qs.length}catch{qs.forEach(q=>q.st='pronto');er+=qs.length}}
+  renderCompQ();toast(`${n} comprovante${n===1?'':'s'} vinculado${n===1?'':'s'}${er?`; ${er} com erro`:''}.`)});
+
+/* financeiro */
+function renderFin(){if(!adm())return;const L=list();let ti=0,tn=0,td=0,tc=0,tf=0,ta=0,tr=0,tim=0,tre=0;const TX={};taxRows().rows.forEach(r=>TX[r.p.id]=r);
+  $('#finT tbody').innerHTML=L.map(p=>{const f=S.F[p.id]||{};const d=despOf(f);const has=f.aquisicao!=null;const ct=custoOf(f);const r=has?effVal(p)-ct:null;
+    const x=TX[p.id];if(has){ti+=f.aquisicao;tn+=f.intermediacao||0;td+=d;tc+=ct;tf+=p.face||0;ta+=effVal(p);tr+=r;if(x){tim+=x.imp;tre+=x.res}}
+    return`<tr data-id="${esc(p.id)}" tabindex="0"><td>${esc(String(p.n).padStart(2,'0'))}</td><td>${esc(p.cedente)}</td><td class="r">${esc(brl(f.aquisicao))}</td><td>${compChip(p.id)}</td><td class="r">${esc(brl(f.intermediacao))}</td><td class="r">${d?esc(brl(d)):'—'}</td><td class="r"><b>${esc(brl(ct))}</b></td><td class="r">${esc(brl(p.face))}</td><td class="r">${esc(brl(p.status==='Pago'?p.pago:p.atualizado))}${p.status==='Pago'?' <span class="sub">pago</span>':''}</td><td class="r">${f.desagio!=null?esc(f.desagio.toLocaleString('pt-BR',{maximumFractionDigits:1}))+'%':'—'}</td><td class="r"><b>${esc(brl(r))}</b></td><td class="r">${x?esc(brl(x.imp)):'—'}</td><td class="r"><b>${x?esc(brl(x.res)):'—'}</b></td></tr>`}).join('');
+  $('#finT tfoot').innerHTML=`<tr><td></td><td>Total (com dados de aquisição)</td><td class="r">${esc(brl(ti))}</td><td></td><td class="r">${esc(brl(tn))}</td><td class="r">${esc(brl(td))}</td><td class="r"><b>${esc(brl(tc))}</b></td><td class="r">${esc(brl(tf))}</td><td class="r">${esc(brl(ta))}</td><td class="r">${tf?esc((ti/tf*100).toLocaleString('pt-BR',{maximumFractionDigits:1}))+'%':''}</td><td class="r">${esc(brl(tr))}</td><td class="r">${esc(brl(tim))}</td><td class="r">${esc(brl(tre))}</td></tr>`;
+  const bol=Object.values(S.D).reduce((s,x)=>s+(x.valor||0),0);
+  $('#finK').innerHTML=[['Custo total da aquisição',tc],['Pago pelos créditos',ti],['Intermediação',tn],['Cartório, certidões e outras',td],['Resultado esperado antes dos impostos',tr],['Impostos estimados (lucro presumido)',tim,tr>0?(tim/tr*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'% do ganho · conta na ficha de cada caso':''],['Resultado após impostos',tre],['Boletos de cartório lançados',bol]].map(([l,v,n])=>`<div><span class="sub">${l}</span><b>${esc(brl(v))}</b>${n?`<span class="sub">${esc(n)}</span>`:''}</div>`).join('');
+  {const C=L.filter(p=>S.F[p.id]?.aquisicao!=null),cc=C.filter(p=>compOf(p.id).length),ok=C.filter(p=>compSum(p.id).ok);$('#compK').innerHTML=`<b>${cc.length} de ${C.length}</b> compras com comprovante anexado · ${ok.length} com a soma igual à aquisição lançada.`;renderCompQ()}
+  const D=Object.entries(S.D).sort((a,b)=>(a[1].venc||'').localeCompare(b[1].venc||''));
+  $('#despT tbody').innerHTML=D.length?D.map(([k,x])=>`<tr><td>${esc(x.desc)}</td><td>${esc(fd(x.venc))}</td><td class="r">${esc(brl(x.valor))}</td><td>${x.pagoEm?esc(fd(x.pagoEm)):'<span class="chip hot">Em aberto</span>'}</td><td><button class="ghost sm" data-deld="${esc(k)}">Excluir</button></td></tr>`).join(''):'<tr><td colspan="5"><div class="empty">Nenhum boleto lançado.</div></td></tr>';}
+$('#finT').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openP(tr.dataset.id)});
+$('#despT').addEventListener('click',async e=>{const b=e.target.closest('[data-deld]');if(!b||!adm())return;if(b.dataset.sure){await db.doc('despesas/'+b.dataset.deld).delete();toast('Boleto excluído')}else{b.dataset.sure=1;b.textContent='Confirmar'}});
+$('#df').addEventListener('submit',async e=>{e.preventDefault();const v=parse('num',$('#dVal').value);if(v==null||v===undefined){toast('Informe o valor');return}
+  try{await db.collection('despesas').add({desc:$('#dDesc').value.trim()||'Despesa',venc:$('#dVenc').value,valor:v,pagoEm:$('#dPago').value});$('#dVal').value='';toast('Boleto adicionado')}catch{toast('Não foi possível adicionar.')}});
+
+
+/* riscos, cópia integral e análise por IA */
+let assets=null,sample=null,downloads=null;
+const num0=v=>Number(v)||0;
+const descTot=p=>num0(p.descIR)+num0(p.descPrev)+num0(p.descHonor)+num0(p.descCustas)+num0(p.descOutros);
+function vProv(p){if(p.status==='Pago')return p.pago||0;if(p.riscoValorProvavel!=null)return p.riscoValorProvavel;
+  const b=(p.atualizado||p.face||0)-(p.status==='Pago parcial'?(p.pago||0):0)-descTot(p);if(p.riscoProb==null)return null;return Math.max(0,b)*p.riscoProb+(p.status==='Pago parcial'?(p.pago||0):0)}
+const riskChip=p=>p.riscoNivel?`<span class="chip ${p.riscoNivel==='Alto'?'hot':p.riscoNivel==='Baixo'?'ok':''}">${esc(p.riscoNivel)}</span>`:'<span class="sub">—</span>';
+function riskBlock(p,ro){
+  return`<div class="risk"><h3 style="margin-top:0">Riscos e recebimento provável</h3><div id="rkTop"></div>
+  <div class="fs" style="margin-top:14px">${FR.map(x=>inp('precatorios',x,p[x[0]],ro)).join('')}</div>
+  <div class="full"><label for="f-precatorios-riscoNotas">Riscos do caso (anote o que pesa no recebimento)<textarea id="f-precatorios-riscoNotas" data-c="precatorios" data-f="riscoNotas" data-t="txt" style="min-height:80px"${ro?' disabled':''}>${esc(p.riscoNotas)}</textarea></label></div>
+  <h3>Cópia integral e análise</h3><div id="rkCopy"></div><div id="rkMsg" class="note" aria-live="polite"></div><div class="prog" id="rkProg" hidden><i></i></div><div id="rkAn"></div>
+  <div class="full"><label for="f-precatorios-relatorio">Relatório de análise (cole aqui um relatório feito fora do sistema)<textarea id="f-precatorios-relatorio" data-c="precatorios" data-f="relatorio" data-t="txt"${ro?' disabled':''}>${esc(p.relatorio)}</textarea></label></div></div>`}
+function renderRisk(){const id=S.open,p=S.P[id];if(!p||!$('#rkTop'))return;const v=vProv(p),base=p.atualizado||p.face;
+  $('#rkTop').innerHTML=`<div class="top"><div><div class="sub">${p.status==='Pago'?'Recebido':'Valor provável a receber'}</div><div class="vp">${v==null?'Não avaliado':esc(brl(v))}</div></div>
+   <div><div class="sub">Probabilidade</div><b>${p.riscoProb!=null?esc((p.riscoProb*100).toLocaleString('pt-BR',{maximumFractionDigits:0}))+'%':'—'}</b></div>
+   <div><div class="sub">Atualizado</div><b>${esc(brl(base))}</b></div><div><div class="sub">Descontos previstos</div><b>${esc(brl(descTot(p)))}</b></div>
+   <div><div class="sub">Risco</div>${riskChip(p)}</div>${p.riscoPrazo?`<div><div class="sub">Recebimento</div><b>${esc(fd(p.riscoPrazo))}</b></div>`:''}</div>`;
+  const c=p.copia;
+  $('#rkCopy').innerHTML=`<div class="drop">${c?`<span><b>${esc(c.nome)}</b><br><span class="sub">${esc((c.tamanho/1048576).toLocaleString('pt-BR',{maximumFractionDigits:1}))} MB · anexada em ${esc(fd(c.data))}</span></span><a href="/_blob/${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Abrir PDF</a>`:'<span class="sub">Nenhuma cópia integral anexada.</span>'}
+   ${S.canWrite&&assets?`<label class="sub" style="display:flex;gap:8px;align-items:center">${c?'Trocar':'Anexar'} PDF<input type="file" id="rkFile" accept="application/pdf"></label>`:''}
+   ${S.canWrite&&sample&&c?`<button id="rkAI" type="button">Analisar com IA</button>`:''}</div>
+   ${!assets&&S.canWrite?'<p class="note">O envio de arquivos não está disponível nesta visualização.</p>':''}`;
+  const a=p.analise;if(!a){$('#rkAn').innerHTML='';return}
+  const L=(t,arr,f)=>arr&&arr.length?`<h3>${t}</h3><ul>${arr.map(f).join('')}</ul>`:'';
+  $('#rkAn').innerHTML=`<div style="margin-top:14px"><div class="sub">Análise ${esc(a.origem||'IA')} de ${esc(fd(a.data))}${a.paginas?` · ${esc(a.paginas)} páginas lidas`:''}. Confira antes de agir.</div>
+   <p>${esc(a.resumo||'')}</p>
+   <div class="kpis" style="margin-top:8px"><div><span class="sub">Bruto estimado</span><b>${esc(brl(a.valorBrutoEstimado))}</b></div><div><span class="sub">Líquido provável</span><b>${esc(brl(a.valorLiquidoProvavel))}</b></div><div><span class="sub">Faixa</span><b>${esc(brl(a.faixaMin))} a ${esc(brl(a.faixaMax))}</b></div><div><span class="sub">Probabilidade</span><b>${a.probabilidade!=null?esc(a.probabilidade)+'%':'—'}</b></div></div>
+   ${L('Possíveis erros de cálculo',a.errosCalculo,e=>`<li><b>${esc(e.descricao)}</b>${e.impactoEstimado!=null?` · impacto ~${esc(brl(e.impactoEstimado))}`:''}${e.confianca?` · confiança ${esc(e.confianca)}`:''}${e.pagina?` · pág. ${esc(e.pagina)}`:''}${e.fundamento?`<br><span class="sub">${esc(e.fundamento)}</span>`:''}</li>`)}
+   ${L('Riscos',a.riscos,r=>`<li><b>${esc(r.titulo)}</b>${r.gravidade?` · ${esc(r.gravidade)}`:''}${r.detalhe?`<br><span class="sub">${esc(r.detalhe)}</span>`:''}</li>`)}
+   ${L('Descontos esperados no pagamento',a.descontos?Object.entries(a.descontos).filter(([,v])=>v):[],([k,v])=>`<li>${esc({ir:'Imposto de renda',previdencia:'Previdência',honorarios:'Honorários destacados',custas:'Custas',outros:'Outros'}[k]||k)}: ${esc(brl(v))}</li>`)}
+   ${L('Providências',a.providencias,t=>`<li>${esc(t)}</li>`)}</div>`}
+async function pdfText(src,onp){if(!window.pdfjsLib)throw new Error('Leitor de PDF não carregou.');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+  const doc=await pdfjsLib.getDocument(src instanceof Blob?{data:new Uint8Array(await src.arrayBuffer())}:src).promise;const out=[];
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();out.push(tc.items.map(t=>t.str).join(' ').replace(/\s+/g,' ').trim());onp&&onp(i,doc.numPages)}
+  return out}
+const KW=/c[aá]lculo|atualiza|selic|ipca|juros|corre[cç][aã]o|honor[aá]ri|imposto|irrf|previd|cess[aã]o|cession|planilha|requisit|of[ií]cio|homolog|impugna|dep[oó]sit|alvar[aá]|valor|preclus|parcela|sapre|depre|or[cç]amento|ordem cronol/gi;
+function pickPages(pages,max=170000){const tot=pages.reduce((s,t)=>s+t.length,0);const fmt=i=>`\n[pág. ${i+1}]\n${pages[i]}`;
+  if(tot<=max)return pages.map((t,i)=>fmt(i)).join('');
+  const keep=new Set([0,1,2,3,4,...pages.map((_,i)=>i).slice(-12)]);
+  pages.map((t,i)=>[i,(t.match(KW)||[]).length]).sort((a,b)=>b[1]-a[1]).forEach(([i])=>keep.add(i));
+  let used=0;const sel=[];for(const i of keep){const L=pages[i].length+12;if(used+L>max)continue;used+=L;sel.push(i)}
+  return sel.sort((a,b)=>a-b).map(fmt).join('')+`\n[Foram enviadas ${sel.length} de ${pages.length} páginas, escolhidas pelos termos de cálculo e valores.]`}
+function aiPrompt(p,txt){const f=x=>x==null||x===''?'não informado':x;
+  return`Você é auditor de precatórios da ATITUDE8, empresa cessionária que comprou ${p.percentual!=null?Math.round(p.percentual*100)+'%':'parte'} deste crédito. Analise a cópia integral abaixo e responda SOMENTE com um objeto JSON, sem texto antes ou depois.
+
+Dados do sistema: cedente ${f(p.cedente)}; devedor ${f(p.devedor)}; tribunal ${f(p.tribunal)}; regime ${f(p.regime)}; natureza ${f(p.natureza)}; processo de origem ${f(p.origem)}; precatório ${f(p.precatorio)}; ano do orçamento ${f(p.ano)}; valor do crédito ${f(p.face)} na data-base ${f(p.dataBase)}; valor atualizado lançado ${f(p.atualizado)}; situação ${f(p.status)}; já recebido ${f(p.pago)}. Hoje é ${new Date().toLocaleDateString('pt-BR')}.
+
+Confira em especial (erros já achados em outros precatórios da carteira): Selic de 12/2021 a 04/2024 consolidada e deixada fora da base do IPCA posterior (TJMA/SAPRE); Selic só sobre o principal, sem os juros (TJMA, TJSC Modelo12); troca do modelo de cálculo após a cessão; atualização encerrada antes da data da transferência; base da previdência incluindo honorários destacados, juros ou Selic; IR calculado fora do RRA (art. 12-A da Lei 7.713/1988) quando cabível; honorários contratuais reservados na escritura e não destacados; precatório expedido sobre valor ainda impugnado (CPC, art. 535, §§ 3º e 4º); falecimento ou habilitação do cedente; cessão não homologada; preferências (idade, doença) que mudam a ordem; posição na lista e regime de pagamento do ente; prazos com aviso de preclusão.
+
+Regras: use só o que está nos autos e nos dados acima; não invente valores, datas nem páginas; o que não der para saber, deixe null e diga no resumo. Valores em reais referem-se à parte da ATITUDE8. "probabilidade" é a chance, de 0 a 100, de a ATITUDE8 receber pelo menos o valorLiquidoProvavel até prazoEstimado.
+
+Formato:
+{"resumo":"3 a 5 frases","valorBrutoEstimado":number|null,"descontos":{"ir":number|null,"previdencia":number|null,"honorarios":number|null,"custas":number|null,"outros":number|null},"valorLiquidoProvavel":number|null,"faixaMin":number|null,"faixaMax":number|null,"probabilidade":number|null,"prazoEstimado":"AAAA-MM-DD"|null,"nivelRisco":"Baixo"|"Médio"|"Alto","errosCalculo":[{"descricao":"","impactoEstimado":number|null,"confianca":"alta"|"média"|"baixa","pagina":"","fundamento":""}],"riscos":[{"titulo":"","gravidade":"alta"|"média"|"baixa","detalhe":""}],"providencias":[""]}
+
+Cópia integral (texto extraído do PDF):
+${txt}`}
+const msg=(t,pct)=>{const m=$('#rkMsg');if(m)m.textContent=t;const g=$('#rkProg');if(g){g.hidden=pct==null;if(pct!=null)g.firstElementChild.style.width=Math.round(pct*100)+'%'}};
+$('#pBody').addEventListener('change',async e=>{if(e.target.id!=='rkFile')return;const file=e.target.files[0],id=S.open;if(!file||!assets)return;
+  if(file.type!=='application/pdf'){msg('Envie um arquivo PDF.');return}
+  try{msg('Enviando '+file.name+'…',0.2);const r=await assets.upload(file);
+    await db.doc('precatorios/'+id).update({copia:{id:r.id,nome:file.name,tamanho:r.sizeBytes||file.size,data:todayIso(),autor:S.uid||''}});
+    S.file={id,file};msg('Cópia integral anexada. Clique em "Analisar com IA".')}catch(err){msg(err?.message||'Não foi possível enviar o arquivo.')}});
+$('#pBody').addEventListener('click',async e=>{if(e.target.id!=='rkAI'||!sample)return;const b=e.target,id=S.open,p=S.P[id];if(!p?.copia)return;
+  b.disabled=true;try{
+    msg('Lendo o PDF…',0.02);const src=S.file?.id===id?S.file.file:'/_blob/'+encodeURIComponent(p.copia.id);
+    const pages=await pdfText(src,(i,n)=>msg(`Lendo o PDF: página ${i} de ${n}`,i/n*0.4));
+    const chars=pages.reduce((s,t)=>s+t.length,0);
+    if(chars<pages.length*80){msg(`O PDF parece escaneado (pouco texto em ${pages.length} páginas). A IA daqui só lê texto: peça a análise ao Claude na conversa e cole o relatório no campo abaixo.`);return}
+    const txt=pickPages(pages);msg('Analisando com IA… pode levar alguns minutos.',0.5);
+    const r=await sample(aiPrompt(p,txt),{modelTier:'complex',onText:({text})=>msg(`Analisando com IA… ${text.length.toLocaleString('pt-BR')} caracteres recebidos`,Math.min(0.95,0.5+text.length/12000))});
+    const raw=(r.text||'').slice((r.text||'').indexOf('{'),(r.text||'').lastIndexOf('}')+1);let a;try{a=JSON.parse(raw)}catch{throw new Error('A IA respondeu fora do formato. Tente de novo.')}
+    const an={...a,origem:'IA',data:todayIso(),autor:S.uid||'',paginas:pages.length};const up={analise:an};const cur=S.P[id];
+    if(!cur.riscoNivel&&['Baixo','Médio','Alto'].includes(a.nivelRisco))up.riscoNivel=a.nivelRisco;
+    if(cur.riscoProb==null&&typeof a.probabilidade==='number')up.riscoProb=a.probabilidade/100;
+    if(cur.riscoValorProvavel==null&&typeof a.valorLiquidoProvavel==='number')up.riscoValorProvavel=a.valorLiquidoProvavel;
+    if(!cur.riscoPrazo&&/^\d{4}-\d{2}-\d{2}$/.test(a.prazoEstimado||''))up.riscoPrazo=a.prazoEstimado;
+    const dm={descIR:'ir',descPrev:'previdencia',descHonor:'honorarios',descCustas:'custas',descOutros:'outros'};
+    for(const[k,v]of Object.entries(dm))if(cur[k]==null&&typeof a.descontos?.[v]==='number')up[k]=a.descontos[v];
+    await db.doc('precatorios/'+id).update(up);msg('Análise salva. Campos vazios de risco foram preenchidos com a estimativa da IA; os que você já tinha preenchido ficaram como estavam.')}
+  catch(err){msg(err?.code==='not_granted'?'A análise por IA não foi autorizada nesta conta.':err?.code==='rate_limited'?'Muitas análises seguidas. Espere alguns minutos.':(err?.message||'A análise falhou.'))}
+  finally{b.disabled=false}});
+function renderRiskMap(){const L=list();const by=k=>L.filter(p=>(p.riscoNivel||'')===k);
+  $('#rkK').innerHTML=[['Alto',by('Alto')],['Médio',by('Médio')],['Baixo',by('Baixo')],['Não avaliado',by('')]].map(([k,a])=>`<div><span class="sub">${k}</span><b>${a.length} · ${esc(brlK(a.reduce((s,p)=>s+(p.atualizado||p.face||0),0)))}</b></div>`).join('');
+  const ord={Alto:0,'Médio':1,Baixo:2,'':3};const R=L.filter(p=>p.status!=='Pago').sort((a,b)=>ord[a.riscoNivel||'']-ord[b.riscoNivel||'']||a.n-b.n);
+  $('#rkT tbody').innerHTML=R.map(p=>{const top=p.analise?.riscos?.[0]?.titulo||(p.riscoNotas||'').split(/\n|\. /)[0]||'';return`<tr data-id="${esc(p.id)}" tabindex="0"><td>${esc(String(p.n).padStart(2,'0'))}</td><td>${esc(p.cedente)}<br><span class="sub">${esc(p.devedor)} · ${esc(p.tribunal)}</span></td><td>${riskChip(p)}</td><td class="r">${esc(brl(p.atualizado||p.face))}</td><td class="r">${esc(vProv(p)==null?'—':brl(vProv(p)))}</td><td>${esc(fd(p.riscoPrazo)||'—')}</td><td class="sub">${esc(top)}</td></tr>`}).join('')}
+$('#rkT').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openP(tr.dataset.id)});
+
+/* impostos: lucro presumido */
+const TXD={base:'ganho',presIRPJ:0.32,presCSLL:0.32,irpj:0.15,adic:0.10,limTri:60000,csll:0.09,pis:0.0065,cofins:0.03};
+const TXF=[['base','Receita tributável','sel'],['presIRPJ','Presunção IRPJ (%)','pct'],['presCSLL','Presunção CSLL (%)','pct'],['irpj','IRPJ (%)','pct'],['adic','Adicional de IRPJ (%)','pct'],['limTri','Limite do adicional por trimestre (R$)','num'],['csll','CSLL (%)','pct'],['pis','PIS cumulativo (%)','pct'],['cofins','COFINS cumulativa (%)','pct']];
+S.X={};const cfg=()=>({...TXD,...(S.X.config||{})});
+const qOf=d=>{const x=pd(d);return x?`${x.getFullYear()}-T${Math.floor(x.getMonth()/3)+1}`:'Sem data'};
+const taxVal=p=>{if(p.status==='Pago')return{R:p.pago||0,fonte:'valor recebido',k:'rec'};const v=vProv(p);if(v!=null)return{R:v,fonte:'valor provável da avaliação de risco',k:'prov'};
+  return{R:effVal(p),fonte:p.atualizado?'valor atualizado cheio (sem avaliação de risco)':'valor de face (sem valor atualizado nem avaliação de risco)',k:'atu'}};
+const pctX=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
+function taxRows(){const c=cfg();const rows=list().map(p=>{const f=S.F[p.id]||{};const real=p.status==='Pago';const tv=taxVal(p),R=tv.R;if(f.aquisicao==null)return null;
+    const rec=c.base==='total'?R:Math.max(0,R-(custoOf(f)||0));
+    const d=real?p.dataPago:(p.riscoPrazo||(parseInt(p.ano)?p.ano+'-12-31':''));
+    const dd=pd(d);
+    return{p,f,real,R,rec,fonte:tv.fonte,k:tv.k,custo:custoOf(f)||0,d,mes:dd?String(dd.getMonth()+1).padStart(2,'0')+'/'+dd.getFullYear():'',q:qOf(d),pis:rec*c.pis,cof:rec*c.cofins,presI:rec*c.presIRPJ,irpj:rec*c.presIRPJ*c.irpj,csll:rec*c.presCSLL*c.csll,irrf:num0(f.irrfAtitude8),ad:0}}).filter(Boolean);
+  const Q={};rows.forEach(r=>{(Q[r.q]=Q[r.q]||{rec:0,presI:0,rows:[]});Q[r.q].rec+=r.rec;Q[r.q].presI+=r.presI;Q[r.q].rows.push(r)});
+  Object.values(Q).forEach(q=>{q.ad=Math.max(0,q.presI-c.limTri)*c.adic;q.rows.forEach(r=>r.ad=q.presI?q.ad*r.presI/q.presI:0)});
+  rows.forEach(r=>{r.Qo=Q[r.q];r.imp=r.pis+r.cof+r.irpj+r.ad+r.csll-r.irrf;r.ant=r.R-r.custo;r.res=r.ant-r.imp});
+  Object.values(Q).forEach(q=>q.imp=q.rows.reduce((s,r)=>s+r.imp,0));return{rows,Q,c}}
+function renderTax(){if(!adm()||!$('#txf'))return;const{rows,Q,c}=taxRows();
+  if(!$('#txf').dataset.on){$('#txf').dataset.on=1;$('#txf').addEventListener('change',async e=>{const el=e.target,k=el.dataset.x;if(!k)return;const v=k==='base'?el.value:parse(el.dataset.t,el.value);if(v==null||v===undefined){toast('Valor inválido');return}
+    try{await db.doc('tributos/config').set({...(S.X.config||{}),[k]:v});toast('Parâmetro salvo')}catch{toast('Não foi possível salvar.')}})}
+  if(!$('#txf').contains(document.activeElement))$('#txf').innerHTML=TXF.map(([k,l,t])=>t==='sel'?`<label class="sub">${l}<select data-x="${k}"><option value="ganho"${c.base==='ganho'?' selected':''}>Ganho: recebido menos o custo total da aquisição</option><option value="total"${c.base==='total'?' selected':''}>Valor recebido inteiro</option></select></label>`:`<label class="sub">${l}<input data-x="${k}" data-t="${t}" inputmode="decimal" value="${esc(val(t,c[k]))}"></label>`).join('');
+  const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);const re=rows.filter(r=>r.real),pr=rows.filter(r=>!r.real);
+  $('#txK').innerHTML=[['Impostos sobre o já recebido',sum(re,'imp')],['Resultado realizado após impostos',sum(re,'res')],['Impostos previstos no a receber',sum(pr,'imp')],['Resultado previsto após impostos',sum(pr,'res')]].map(([l,v])=>`<div><span class="sub">${l}</span><b>${esc(brl(v))}</b></div>`).join('');
+  const tr=r=>`<tr data-id="${esc(r.p.id)}" tabindex="0"><td>${esc(String(r.p.n).padStart(2,'0'))}</td><td>${esc(r.p.cedente)}</td><td>${r.real?'<span class="chip ok">Recebido</span>':`<span class="chip${r.k==='atu'?' hot':''}">Previsto</span><br><span class="sub">${r.k==='prov'?'valor provável':r.k==='atu'?'sem avaliação de risco':''}</span>`}</td><td class="r">${esc(brl(r.R))}</td><td class="r">${esc(brl(r.rec))}</td><td class="r">${esc(brl(r.pis))}</td><td class="r">${esc(brl(r.cof))}</td><td class="r">${esc(brl(r.irpj+r.ad))}</td><td class="r">${esc(brl(r.csll))}</td><td class="r">${r.irrf?esc(brl(-r.irrf)):'—'}</td><td class="r"><b>${esc(brl(r.imp))}</b></td><td class="r">${esc(brl(r.res))}</td></tr>`;
+  $('#txT tbody').innerHTML=rows.length?re.concat(pr).map(tr).join(''):'<tr><td colspan="12"><div class="empty">Sem dados de aquisição e valor provável.</div></td></tr>';
+  $('#txT tfoot').innerHTML=`<tr><td></td><td>Total</td><td></td><td class="r">${esc(brl(sum(rows,'R')))}</td><td class="r">${esc(brl(sum(rows,'rec')))}</td><td class="r">${esc(brl(sum(rows,'pis')))}</td><td class="r">${esc(brl(sum(rows,'cof')))}</td><td class="r">${esc(brl(sum(rows,'irpj')+sum(rows,'ad')))}</td><td class="r">${esc(brl(sum(rows,'csll')))}</td><td class="r">${esc(brl(-sum(rows,'irrf')))}</td><td class="r">${esc(brl(sum(rows,'imp')))}</td><td class="r">${esc(brl(sum(rows,'res')))}</td></tr>`;
+  $('#txQ tbody').innerHTML=Object.entries(Q).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,q])=>`<tr><td>${esc(k)}</td><td class="r">${esc(brl(q.rec))}</td><td class="r">${esc(brl(q.presI))}</td><td class="r">${esc(brl(q.ad))}</td><td class="r">${esc(brl(q.imp))}</td></tr>`).join('');
+  const sem=rows.filter(r=>r.k==='atu').length,sa=list().filter(p=>S.F[p.id]?.aquisicao==null).length;
+  $('#txNote').textContent=`Recebidos: pelo valor que entrou. A receber: pelo valor provável da avaliação de risco; sem ela, pelo valor atualizado cheio, o mesmo do "resultado esperado"${sem?` (${sem} precatórios estão nessa situação e o imposto deles tende a estar acima do que será pago, porque o valor provável costuma ser menor)`:''}.${sa?` ${sa} precatórios sem o valor pago pelo crédito lançado ficam fora.`:''} O trimestre do previsto é o do recebimento estimado ou, sem ele, o fim do ano do orçamento. O custo total da aquisição (crédito, intermediação, cartório, certidões e outras) só reduz a base na escolha "ganho" acima; com "valor recebido inteiro", não reduz. O IRRF retido no CNPJ da Atitude8 entra como crédito; o retido em nome do cedente não.`}
+$('#txT').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openP(tr.dataset.id)});
+function taxMemo(r,c){const L=(t,v,cl)=>`<tr${cl?` class="${cl}"`:''}><td>${t}</td><td class="r">${v}</td></tr>`,B=v=>esc(brl(v));const f=r.f,q=r.Qo||{rec:0,presI:0,ad:0};
+  const cst=[['crédito',f.aquisicao],['intermediação',f.intermediacao],['cartório',f.despCartorio],['certidões',f.despCertidoes],['outras',f.outrasDesp]].filter(x=>num0(x[1])).map(x=>x[0]+' '+brl(x[1])).join(' + ');
+  const exc=Math.max(0,q.presI-c.limTri);
+  return`<table class="memo"><tbody>
+   ${L(`<b>${r.real?'Valor recebido':'Valor que se espera receber'}</b><br><span class="sub">${esc(r.fonte)}${r.real&&r.p.dataPago?' em '+esc(fd(r.p.dataPago)):''}</span>`,`<b>${B(r.R)}</b>`)}
+   ${L(`(−) Custo total da aquisição<br><span class="sub">${esc(cst)}</span>`,B(-r.custo))}
+   ${L('<b>(=) Ganho da operação, antes dos impostos</b>',`<b>${B(r.ant)}</b>`)}
+   ${L(`Receita tributável<br><span class="sub">${c.base==='total'?'parâmetro: valor recebido inteiro':r.ant<0?'ganho negativo: sem receita tributável':'parâmetro: o ganho'}</span>`,B(r.rec))}
+   ${L(`PIS cumulativo: ${pctX(c.pis)} da receita tributável`,B(r.pis))}
+   ${L(`COFINS cumulativa: ${pctX(c.cofins)} da receita tributável`,B(r.cof))}
+   ${L(`IRPJ: presunção de ${pctX(c.presIRPJ)} da receita (${B(r.presI)}) × ${pctX(c.irpj)}`,B(r.irpj))}
+   ${L(`Adicional de IRPJ (${esc(r.q)})<br><span class="sub">${q.ad?`base presumida do trimestre, somando todos os casos: ${B(q.presI)}; o que passa de ${B(c.limTri)} (${B(exc)}) paga ${pctX(c.adic)} = ${B(q.ad)}; a parte deste caso é proporcional à sua base`:`a base presumida do trimestre (${B(q.presI)}) não passa de ${B(c.limTri)}: sem adicional`}</span>`,B(r.ad))}
+   ${L(`CSLL: presunção de ${pctX(c.presCSLL)} da receita (${B(r.rec*c.presCSLL)}) × ${pctX(c.csll)}`,B(r.csll))}
+   ${r.irrf?L('(−) IRRF retido no CNPJ da Atitude8, compensável',B(-r.irrf)):''}
+   ${L(`<b>(=) Impostos da Atitude8</b><br><span class="sub">${r.rec?pctX(r.imp/r.rec)+' da receita tributável':''}${r.ant>0?' · '+pctX(r.imp/r.ant)+' do ganho':''}</span>`,`<b>${B(r.imp)}</b>`)}
+   ${L('<b>Resultado após impostos</b>',`<b>${B(r.res)}</b>`,'tot')}
+  </tbody></table>
+  <p class="note">Apuração: PIS e COFINS no mês ${esc(r.mes||'(sem data prevista)')}; IRPJ e CSLL no trimestre ${esc(r.q)}.${r.real?'':' A data é a do recebimento estimado na avaliação de risco ou, sem ela, o fim do ano do orçamento.'}${r.k==='atu'?' <b>Estimativa pelo valor atualizado cheio:</b> faça a avaliação de risco para passar a usar o valor provável.':''} Parâmetros na aba Financeiro; conferir com a contabilidade.</p>`}
+function renderPTax(){const el=$('#pTax');if(!el)return;const T=taxRows(),r=T.rows.find(x=>x.p.id===S.open);
+  el.innerHTML=r?`<div class="kpis" style="margin-top:0"><div><span class="sub">Ganho antes dos impostos</span><b>${esc(brl(r.ant))}</b></div><div><span class="sub">Impostos</span><b>${esc(brl(r.imp))}</b></div><div><span class="sub">Resultado após impostos</span><b>${esc(brl(r.res))}</b></div></div>${taxMemo(r,T.c)}`
+   :'<p class="sub">Lance o valor pago pelo crédito: sem ele não há ganho nem imposto a estimar.</p>'}
+function renderPnTax(){const el=$('#pnTax');if(!el)return;if(!adm()||!Object.keys(S.F).length){el.innerHTML='';return}
+  const{rows,c}=taxRows();if(!rows.length){el.innerHTML='';return}
+  const S_=(a,k)=>a.reduce((s,r)=>s+r[k],0),re=rows.filter(r=>r.real),pr=rows.filter(r=>!r.real),B=v=>esc(brl(v));
+  const col=a=>({ant:S_(a,'ant'),rec:S_(a,'rec'),pis:S_(a,'pis'),cof:S_(a,'cof'),ir:S_(a,'irpj')+S_(a,'ad'),cs:S_(a,'csll'),irrf:S_(a,'irrf'),imp:S_(a,'imp'),res:S_(a,'res')});
+  const A=col(re),P=col(pr),T=col(rows),sem=pr.filter(r=>r.k==='atu').length;
+  const now=new Date(),qn=`${now.getFullYear()}-T${Math.floor(now.getMonth()/3)+1}`,qR=S_(re.filter(r=>r.q===qn),'imp'),qP=S_(pr.filter(r=>r.q===qn),'imp');
+  const ln=(t,k,b)=>`<tr${b?' class="tot"':''}><td>${t}</td><td class="r">${B(A[k])}</td><td class="r">${B(P[k])}</td><td class="r">${b?'<b>':''}${B(T[k])}${b?'</b>':''}</td></tr>`;
+  el.innerHTML=`<div class="lock" style="margin-top:28px"><h3>Impostos da Atitude8 <span class="chip">lucro presumido · estimativa</span></h3>
+  <div class="kpis" style="margin-top:0"><div><span class="lab">Ganho antes dos impostos</span><b>${esc(brlK(T.ant))}</b></div><div><span class="lab">Impostos estimados</span><b>${esc(brlK(T.imp))}</b><span class="sub">${T.ant>0?pctX(T.imp/T.ant)+' do ganho':''}</span></div><div><span class="lab">Resultado após impostos</span><b>${esc(brlK(T.res))}</b></div><div><span class="lab">Trimestre atual (${esc(qn)})</span><b>${esc(brlK(qR+qP))}</b><span class="sub">${esc(brlK(qR))} do já recebido · ${esc(brlK(qP))} do previsto para o trimestre</span></div></div>
+  <div class="scroll"><table class="stack tx"><thead><tr><th></th><th class="r">Já recebido (${re.length})</th><th class="r">A receber (${pr.length})</th><th class="r">Total</th></tr></thead><tbody>
+   ${ln('Ganho antes dos impostos (recebido ou esperado − custo total)','ant')}${ln(`Receita tributável (${c.base==='total'?'valor recebido inteiro':'o ganho'})`,'rec')}
+   ${ln(`PIS (${pctX(c.pis)})`,'pis')}${ln(`COFINS (${pctX(c.cofins)})`,'cof')}${ln(`IRPJ (${pctX(c.irpj)} sobre ${pctX(c.presIRPJ)} da receita) + adicional`,'ir')}${ln(`CSLL (${pctX(c.csll)} sobre ${pctX(c.presCSLL)} da receita)`,'cs')}
+   ${A.irrf||P.irrf?`<tr><td>(−) IRRF compensável</td><td class="r">${B(-A.irrf)}</td><td class="r">${B(-P.irrf)}</td><td class="r">${B(-T.irrf)}</td></tr>`:''}
+   ${ln('<b>Impostos</b>','imp',1)}${ln('<b>Resultado após impostos</b>','res',1)}
+  </tbody></table></div>
+  <p class="note">A receber: pelo valor provável da avaliação de risco${sem?`; ${sem} precatórios ainda sem avaliação entram pelo valor atualizado cheio, o que tende a superestimar ganho e imposto`:''}. Cada ficha mostra a conta passo a passo. <a href="#financeiro">Parâmetros e quadro por trimestre</a>. Estimativa para conferir com a contabilidade.</p></div>`}
+
+/* novos casos: análise, proposta e arquivo */
+S.N={};S.nOpen=null;
+const ETAPAS=['Em análise','Proposta','Comprado','Arquivado'],RECS=['','Adquirir','Aguardar','Não adquirir'],SN=['','Sim','Não'];
+const NG=[['Decisão',[['status','Etapa','sel',ETAPAS],['recomendacao','Recomendação','sel',RECS,'A definir'],['revisarEm','Revisar em','date'],['dataAnalise','Data da análise','date'],['analista','Responsável pela análise']]],
+ ['1. Processo',[['uf','UF'],['ente','Ente devedor'],['cnpjEnte','CNPJ do ente'],['tribunal','Tribunal'],['justica','Justiça'],['objeto','Objeto da ação principal'],['origem','Processo originário'],['cs','Processo do cumprimento de sentença'],['procPrec','Processo do precatório']]],
+ ['2. Partes e valores',[['parte','Parte (credor original)'],['cpf','CPF / CNPJ'],['pessoa','O cedente é','sel',['','PF','PJ'],'A verificar'],['advogado','Advogado'],['hc','Honorários contratuais (HC)'],['hs','Honorários sucumbenciais (HS)'],['valor','Valor do precatório (R$)','num'],['valorData','Data do valor'],['valorAtual','Valor atualizado (R$)','num'],['valorAtualData','Data do valor atualizado'],['titular','Titular atual do precatório']]],
+ ['3. Pagamento',[['regime','Regime do devedor','sel',['','Geral','Especial'],'Não identificado'],['anoOrc','Ano do orçamento (vencimento)','num'],['anoPrevEsp','Previsão do ano em que será pago (regime especial)','num'],['natureza','Natureza'],['inclusao','Inclusão'],['previsao','Previsão de pagamento'],['ordem','Ordem cronológica'],['aFrente','À frente na fila'],['receitaEnte','Receita do ente (R$)','num'],['dividaEnte','Dívida total de precatórios do ente (R$)','num'],['qtdPrec','Quantidade de precatórios do ente']]],
+ ['4. Riscos e retenções',[['inadimplente','Ente devedor inadimplente','sel',SN,'A verificar'],['penhora','Penhora no rosto dos autos','sel',SN,'A verificar'],['cessao','Cessão de crédito anterior','sel',SN,'A verificar'],['retencoes','Retenções legais'],['credAdv','Crédito de honorários do advogado do caso (contratuais ou sucumbência)','sel',SN,'A verificar'],['declaraIR','Cedente pessoa física declara imposto de renda','sel',SN,'A verificar'],['rra','IR como RRA (rendimentos recebidos acumuladamente)','sel',['','Não se aplica','Risco de desconto','Será descontado'],'A analisar']]]];
+const NTA={fila:'Fila por ano de vencimento',risco:'Risco',obs:'Observações sobre o ente e a fila',baseCalculo:'Base de cálculo do imposto e retenções',problemas:'6. Problemas no precatório',diligencias:'Diligências (o que fazer, quem faz, situação)',fonteAnalise:'Fonte da análise (documentos consultados)',motivoArquivo:'Motivo do arquivamento',rraAnalise:'RRA: análise do caso concreto (risco de o IR ser descontado no pagamento, mesmo que o ofício diga que não)',debAutos:'Débitos e execuções fiscais que aparecem nos autos (preenchido pela IA)',debObs:'Observações sobre os débitos (protocolo das certidões, acordos, parcelamentos)'};
+const NC=[['pctAq','Percentual do crédito a adquirir (%)','pct'],['calcBase','Base de cálculo (R$)','num'],['calcFator','Fator de correção do cálculo (1 = sem correção)','num'],['calcHC','Honorários contratuais (%)','pct'],['calcRet','Retenção de imposto de renda (%)','pct'],['calcINSS','INSS / previdência (%), se houver','pct'],['calcOutros','Outros descontos (%), se houver','pct'],['calcOutrosDesc','Quais são os outros descontos'],['calcDes','Deságio (%) · vazio: regra da casa (geral 50%, especial 80%)','pct']];
+const PCTS=[1,.9,.8,.7,.6,.5,.4,.3];
+function retTxt(a,c){let price=a.propFechado??a.propValor??a.valorSugerido??c.s5;if(!price||!c.s3)return'';const pay=price;price=price+(c.dv||0);const g=c.s3-price,r=c.s3/price-1,y0=prevEsp(a)||(regOf(a)==='Especial'?null:anoOf(a)),y=y0?[String(y0)]:null;
+  let an='';if(y&&new Date(+y[0],11,31)>today()){const end=new Date(+y[0],11,31),yrs=Math.max(.25,(end-today())/(365.25*864e5));an=` · cerca de ${pctT(Math.pow(c.s3/price,1/yrs)-1)}% ao ano se pago até 31/12/${y[0]}`}
+  return`<p class="note">Retorno esperado: recebe ${esc(brl(c.s3))} líquidos (já sem honorários e retenções) e paga ${esc(brl(price))}${c.dv?` (${esc(brl(pay))} ao cedente + ${esc(brl(c.dv))} para quitar os débitos dele)`:''}. Ganho de ${esc(brl(g))} (${esc(pctT(r))}%)${esc(an)}.</p>`}
+const NPR=[['propValor','Valor máximo autorizado (R$)','num'],['propAbertura','Oferta inicial sugerida (R$, opcional)','num'],['propFechado','Valor fechado na negociação (R$)','num'],['propValidade','Proposta válida até','date'],['propStatus','Situação da proposta','sel',['','Rascunho','Enviada','Aceita','Recusada'],'—'],['propEnviada','Enviada em','date']];
+const PROP_COND='Pagamento à vista, na assinatura da escritura pública de cessão de crédito.\nCustos de cartório da escritura por conta da ATITUDE8.\nA compra depende da confirmação, nos autos, dos dados do precatório e da inexistência de penhora, cessão anterior ou outro impedimento.\nA ATITUDE8 comunica a cessão ao juízo e ao tribunal.';
+const nList=()=>Object.entries(S.N).map(([id,a])=>({id,...a})).sort((a,b)=>(a.n||999)-(b.n||999));
+const pctT=v=>String(+(v*100).toFixed(2)).replace('.',',');
+const recChip=r=>r==='Adquirir'?'<span class="chip ok">Adquirir</span>':r==='Não adquirir'?'<span class="chip hot">Não adquirir</span>':r==='Aguardar'?'<span class="chip">Aguardar</span>':'<span class="chip out">A definir</span>';
+const etChip=e=>e==='Comprado'?'<span class="chip ok">Comprado</span>':e==='Arquivado'?'<span class="chip out">Arquivado</span>':e==='Proposta'?'<span class="chip hot">Proposta</span>':'<span class="chip">Em análise</span>';
+const revDue=a=>a.status==='Arquivado'&&a.revisarEm&&daysTo(a.revisarEm)<=0;
+/* gatilho obrigatório: débitos do cedente com União e município */
+const DEBST=['','Nada consta','Positiva com efeito de negativa','Débito em dívida ativa','Débito não inscrito','Débitos inscritos e não inscritos'],DEBTR=['','Cedente quita antes da escritura','Não comprar'];
+const DEBF=[['debUniaoSt','União: Receita Federal e PGFN (certidão conjunta)','sel',DEBST,'Não consultado'],['debUniaoValor','Débitos com a União (R$)','num'],['debUniaoData','Consulta à União em','date'],
+  ['debMunNome','Município consultado (domicílio do cedente)'],['debMunSt','Município: dívida ativa e débitos','sel',DEBST,'Não consultado'],['debMunValor','Débitos com o município (R$)','num'],['debMunData','Consulta ao município em','date'],
+  ['debEstSt','Estado (obrigatório se o devedor for estadual)','sel',DEBST,'Não consultado'],['debEstValor','Débitos com o Estado (R$)','num'],['debTrat','O que fazer com os débitos','sel',DEBTR,'Descontar do preço']];
+const DEBK=DEBF.map(x=>x[0]);
+const isDeb=st=>/^Débito/.test(st||'');
+const entEst=a=>/\bestado\b|governo do|fazenda (p[úu]blica )?(do )?estad|\bdistrito federal\b/i.test(a.ente||'');
+function debGate(a){const pend=[],it=[];let tot=0;
+  const chk=(st,v,nm,req)=>{if(!st){if(req)pend.push(nm+': não consultado');return}
+    if(isDeb(st)){if(v==null)pend.push(nm+': falta o valor do débito');else tot+=v;it.push(`${nm}: ${st.toLowerCase()}${v!=null?' de '+brl(v):''}`)}else it.push(`${nm}: ${st.toLowerCase()}`)};
+  chk(a.debUniaoSt,a.debUniaoValor,'União',true);
+  chk(a.debMunSt,a.debMunValor,'Município'+(a.debMunNome?' de '+a.debMunNome:''),true);
+  if(a.debMunSt&&!a.debMunNome)pend.push('Município: informe qual município foi consultado');
+  chk(a.debEstSt,a.debEstValor,'Estado',entEst(a));
+  const has=it.some(t=>/débito/.test(t));
+  if(pend.length)return{k:'pend',pend,it,tot,t:'Débitos: checar',c:'hot'};
+  if(has&&a.debTrat==='Não comprar')return{k:'block',pend,it,tot,t:'Débitos: não comprar',c:'hot'};
+  if(has)return{k:'deb',pend,it,tot,t:'Com débitos · '+brlK(tot),c:'out'};
+  return{k:'ok',pend,it,tot,t:'Sem débitos',c:'ok'}}
+const debChip=a=>{const g=debGate(a);return`<span class="chip ${g.c}" title="${esc(g.pend.concat(g.it).join(' · '))}">${esc(g.t)}</span>`};
+const debDesc=a=>{const g=debGate(a);return g.k==='deb'&&(a.debTrat||'')===''?g.tot:0};
+function calcN(a){const b0=a.atuUso&&a.valorAtual!=null?a.valorAtual:a.calcBase??a.valorAtual??a.valor;if(b0==null)return null;const pct=a.pctAq??a.propPct??1,b=b0*pct,f=a.calcFator??1;const s1=b*f,s2=s1*(1-(a.calcHC||0)),sR=s2*(1-(a.calcRet||0)),sI=sR-s2*(a.calcINSS||0),s3=sI-s2*(a.calcOutros||0),s4=s3*(1-desOf(a)),dv=debDesc(a),s5=s4-dv;return{b0,pct,b,f,s1,s2,sR,sI,s3,s4,dv,s5}}
+function renderNovos(){if(!$('#nTab'))return;const L=nList(),q=($('#nQ').value||'').toLowerCase(),et=$('#nEt').value,re=$('#nRe').value;
+  const by=k=>L.filter(a=>(a.status||'Em análise')===k);
+  $('#nK').innerHTML=[['Em análise',by('Em análise').length],['Com proposta',by('Proposta').length+' · '+brlK(by('Proposta').reduce((s,a)=>s+(a.propValor||0),0))],['Aguardando previsão de pagamento',L.filter(a=>['Em análise','Proposta'].includes(a.status||'Em análise')&&prevPend(a)).length],['Débitos não checados',L.filter(a=>['Em análise','Proposta'].includes(a.status||'Em análise')&&debGate(a).k==='pend').length],['Recomendados para compra',L.filter(a=>a.recomendacao==='Adquirir'&&!['Comprado','Arquivado'].includes(a.status)).length],['Comprados',by('Comprado').length],['Arquivados',by('Arquivado').length+(L.filter(revDue).length?` · ${L.filter(revDue).length} para revisar`:'')]].map(([l,v])=>`<div><span class="sub">${l}</span><b>${esc(v)}</b></div>`).join('');
+  const R=L.filter(a=>{const st=a.status||'Em análise';if(et==='ativos'&&!['Em análise','Proposta'].includes(st))return false;if(et==='rev'&&!revDue(a))return false;if(et&&!['ativos','rev'].includes(et)&&st!==et)return false;
+    if(re==='-'?a.recomendacao:re&&a.recomendacao!==re)return false;if(q&&![a.parte,a.ente,a.origem,a.procPrec,a.cpf,a.uf,a.tribunal].join(' ').toLowerCase().includes(q))return false;return true});
+  $('#nTab tbody').innerHTML=R.length?R.map(a=>`<tr data-n="${esc(a.id)}" tabindex="0"><td>${esc(String(a.n||'').padStart(2,'0'))}</td><td><b>${esc(a.parte||(a.lendo?'Lendo o PDF…':'Sem nome'))}</b><br><span class="sub">${esc(a.cpf||'')}</span></td><td>${esc(a.ente||'')}<br><span class="sub">${esc([a.uf,a.tribunal].filter(Boolean).join(' · '))}</span><br>${regChip(a)} ${vencChip(a)}</td><td class="r">${esc(brl(a.valorAtual??a.valor))}</td><td>${recChip(a.recomendacao)}</td><td class="r">${esc(a.status==='Proposta'&&a.propValor!=null?brl(a.propValor):brl(a.valorSugerido))}</td><td>${debChip(a)}</td><td>${etChip(a.status||'Em análise')}${prevPend(a)&&['Em análise','Proposta'].includes(a.status||'Em análise')?'<br><span class="chip hot" title="Regime especial sem previsão do ano de pagamento">Aguardando previsão</span>':''}</td><td>${a.revisarEm?`<span class="${revDue(a)?'chip hot':''}">${esc(fd(a.revisarEm))}</span>`:'—'}</td></tr>`).join('')
+   :`<tr><td colspan="9"><div class="empty">${L.length?'Nenhuma análise com esses filtros.':'Nenhuma análise ainda.'}</div></td></tr>`}
+['#nQ','#nEt','#nRe'].forEach(k=>$(k).addEventListener('input',renderNovos));
+$('#nTab').addEventListener('click',e=>{const tr=e.target.closest('tr[data-n]');if(tr)openN(tr.dataset.n)});
+$('#nTab').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-n]');if(tr)openN(tr.dataset.n)}});
+const nta=(f,v,ro,h)=>`<div class="full"><label for="f-analises-${f}">${NTA[f]}<textarea id="f-analises-${f}" data-c="analises" data-f="${f}" data-t="txt"${h?` style="min-height:${h}px"`:''}${ro?' disabled':''}>${esc(v)}</textarea></label></div>`;
+function openN(id){const a=S.N[id];if(!a)return;S.nOpen=id;const ro=!S.canWrite;
+  $('#nNum').textContent=`Análise ${String(a.n||'').padStart(2,'0')} · ${[a.uf,a.tribunal].filter(Boolean).join(' · ')}`;$('#nTit').textContent=a.parte||'Novo caso';
+  let h=`<div class="risk"><div id="nTop"></div><div class="full"><label for="f-analises-resumo">Em resumo<textarea id="f-analises-resumo" data-c="analises" data-f="resumo" data-t="txt" style="min-height:80px"${ro?' disabled':''}>${esc(a.resumo)}</textarea></label></div><div class="acts" id="nActs"></div></div>`;
+  h+=NG.map(([g,fs],i)=>`<h3>${g}</h3><div class="fs">${fs.map(x=>inp('analises',x,a[x[0]],ro)).join('')}</div>`+(i===0?nta('motivoArquivo',a.motivoArquivo,ro,60):i===2?atuBlock(a,'N',ro):i===3?nta('fila',a.fila,ro,120)+nta('obs',a.obs,ro,70):i===4?nta('risco',a.risco,ro,90)+nta('baseCalculo',a.baseCalculo,ro,90)+nta('rraAnalise',a.rraAnalise,ro,110):'')).join('');
+  h+=`<h3 id="nDebH">Débitos do cedente · gatilho obrigatório</h3><div id="nDebBox"></div><p class="note" style="margin-top:0">Consulte e anexe as certidões: União (certidão conjunta da Receita Federal e da PGFN, que cobre a dívida ativa e os débitos ainda não inscritos) e município do domicílio do cedente (certidão de dívida ativa e de tributos). Se o devedor for o Estado, consulte também o Estado. Sem essa checagem, a proposta não pode ser enviada nem a compra registrada.</p><div class="fs">${DEBF.map(x=>inp('analises',x,a[x[0]],ro)).join('')}</div>`+nta('debAutos',a.debAutos,ro,70)+nta('debObs',a.debObs,ro,60);
+  h+=`<h3>5. Aquisição</h3>${ro?'':`<div class="acts" style="margin:0 0 10px" aria-label="Percentual a adquirir"><span class="sub" style="align-self:center">Quanto do crédito comprar:</span>${PCTS.map(v=>`<button type="button" class="ghost sm" data-pct="${v}">${pctT(v)}%</button>`).join('')}</div>`}<div id="nPctNote"></div><div class="fs">${NC.map(x=>inp('analises',x,a[x[0]],ro)).join('')}</div><div id="nCalc"></div>
+   <div class="fs" style="margin-top:12px">${inp('analises',['valorSugerido','Valor sugerido de aquisição (R$)','num'],a.valorSugerido,ro)}${inp('analises',['valorSugeridoObs','Observação sobre o valor sugerido'],a.valorSugeridoObs,ro)}</div>`;
+  h+=nta('problemas',a.problemas,ro,140)+nta('diligencias',a.diligencias,ro,80)+nta('fonteAnalise',a.fonteAnalise,ro,50);
+  h+=`<h3 id="nPropH">Proposta</h3><div id="nPropBox"></div>`;
+  h+=`<h3>Documentos</h3><div id="nDocs"></div><div id="nMsg" class="note" aria-live="polite"></div><div class="prog" id="nProg" hidden><i></i></div>`;
+  if(adm())h+=`<div style="margin-top:22px"><button class="ghost sm" id="nDel">Excluir análise</button> <span class="sub">Prefira arquivar: o arquivo guarda o caso para revisões e compras futuras.</span></div>`;
+  $('#nBody').innerHTML=h;renderNSub();
+  $('#nPanel').classList.add('open');$('#shade').classList.add('open');$('#nClose').focus()}
+function renderNSub(){const id=S.nOpen,a=S.N[id];if(!a||!$('#nTop'))return;const ro=!S.canWrite,st=a.status||'Em análise';
+  $('#nTop').innerHTML=`<div class="top"><div><div class="sub">Valor do crédito${a.valorAtual!=null?' (atualizado)':''}</div><div class="vp">${esc(brl(a.valorAtual??a.valor))}</div></div><div><div class="sub">Recomendação</div>${recChip(a.recomendacao)}</div><div><div class="sub">Devedor</div>${regChip(a)}</div><div><div class="sub">Vencimento</div>${vencChip(a)}</div><div><div class="sub">Valor sugerido</div><b>${esc(brl(a.valorSugerido))}</b></div>${a.propValor!=null?`<div><div class="sub">Teto ao intermediário</div><b>${esc(brl(a.propValor))}</b> ${a.propStatus?`<span class="chip">${esc(a.propStatus)}</span>`:''}</div>`:''}${a.propFechado!=null?`<div><div class="sub">Fechado</div><b>${esc(brl(a.propFechado))}</b>${a.propValor!=null&&a.propFechado<a.propValor?` <span class="chip ok">${esc(brl(a.propValor-a.propFechado))} abaixo do teto</span>`:''}</div>`:''}<div><div class="sub">Etapa</div>${etChip(st)}</div></div>`;
+  const acts=[];if(!ro){if(st!=='Comprado'&&st!=='Arquivado')acts.push('<button type="button" id="nMakeProp">'+(a.propValor!=null?'Ver a proposta':'Montar proposta')+'</button>');
+    if(st==='Arquivado')acts.push('<button type="button" class="ghost" id="nReopen">Reabrir análise</button>');else if(st!=='Comprado')acts.push('<button type="button" class="ghost" id="nArch">Arquivar para revisar depois</button>');
+    if(st!=='Comprado')acts.push('<button type="button" class="ghost" id="nBuy">Registrar compra na carteira</button>');}
+  if(a.precId&&S.P[a.precId])acts.push(`<button type="button" class="ghost" id="nGoP">Abrir na carteira (nº ${esc(String(S.P[a.precId].n).padStart(2,'0'))})</button>`);
+  if($('#NAtuRes'))$('#NAtuRes').innerHTML=atuRes(a,'N',ro);
+  const dg=debGate(a);
+  if(prevPend(a)&&!['Comprado','Arquivado'].includes(st))acts.unshift(`<div class="debwarn" role="status"><b>Aguardando a previsão de pagamento</b> Devedor em regime especial sem ano de previsão. Dá para montar a proposta como rascunho, mas a proposta oficial só sai depois de preencher a previsão do ano de pagamento. <a href="#" id="nGoPrev">Ir para o campo</a>${debGate(a).k!=='block'?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><b>Aviso ao intermediário</b> Documento sem valores dizendo que o caso aguarda a previsão de pagamento para receber a proposta oficial.${a.avisoPrevEm?` <span class="chip ok">Gerado em ${esc(fd(a.avisoPrevEm))}</span>`:''}<details id="nAvDet" style="margin-top:8px"${S.avOpen===id?' open':''}><summary class="sub">Ver o aviso</summary><div class="prop" id="nAvDoc">${avHtml(a)}</div></details><div class="acts"><button type="button" id="nAvPrint">Imprimir o aviso ou salvar em PDF</button>${downloads?'<button type="button" class="ghost" id="nAvDoc2">Baixar o aviso (abre no Word)</button>':''}<button type="button" class="ghost" id="nAvCopy">Copiar o texto do aviso</button></div></div>`:''}</div>`);
+  if(dg.k!=='ok'&&!['Comprado','Arquivado'].includes(st))acts.unshift(`<div class="debwarn" role="status"><b>${dg.k==='pend'?'Gatilho obrigatório: checar débitos do cedente':dg.k==='block'?'Débitos do cedente: marcado para não comprar':'Cedente com débitos'}</b> ${esc(dg.k==='pend'?dg.pend.join(' · ')+'. A proposta não pode ser enviada nem a compra registrada antes disso.':dg.k==='block'?dg.it.join(' · '):dg.it.join(' · ')+(a.debTrat==='Cedente quita antes da escritura'?'. O cedente quita antes da escritura.':'. Valor descontado do preço.'))} <a href="#" id="nGoDeb">Ir para os débitos</a></div>`);
+  if(regPend(a)&&!['Comprado','Arquivado'].includes(st))acts.unshift(`<div class="debwarn" role="status" id="nRegQ"><b>Antes da proposta: qual é o regime de pagamento do devedor?</b> A análise não identificou o regime de ${esc(a.ente||'o devedor')}. Ele define o deságio (geral ${esc(pctT(prm().desagioGeral??.5))}%, especial ${esc(pctT(prm().desagioEspecial??.8))}%) e o prazo de pagamento. A proposta só é gerada depois da resposta.${ro?'':'<div class="acts" style="margin-top:8px"><button type="button" data-reg="Especial">Regime especial</button><button type="button" class="ghost" data-reg="Geral">Regime geral</button></div>'}</div>`);
+  {const l=$('#f-analises-anoPrevEsp')?.closest('label');if(l)l.hidden=regOf(a)==='Geral'}
+  $('#nActs').innerHTML=acts.join('');
+  if($('#nDebBox'))$('#nDebBox').innerHTML=`<div class="acts" style="margin:0 0 8px">${debChip(a)}${dg.tot?` <span class="sub" style="align-self:center">Total encontrado: ${esc(brl(dg.tot))}</span>`:''}</div>`;
+  $$('#nBody [data-pct]').forEach(b=>b.classList.toggle('on',+b.dataset.pct===(a.pctAq??1)));
+  $('#nPctNote').innerHTML=a.pctDisponivel!=null&&a.pctDisponivel<1?`<p class="note" style="margin-top:0">Pelo documento, o cedente ainda tem ${esc(pctT(a.pctDisponivel))}% do crédito${a.cessao==='Sim'?' (parte já foi cedida)':''}.</p>`:'';
+  const c=calcN(a);$('#nCalc').innerHTML=c?`<div class="calc"><span>Base${a.atuUso&&a.valorAtual!=null?` (valor atualizado até ${esc(a.valorAtualData||'')})`:a.calcBase==null?(a.valorAtual!=null?' (valor atualizado)':' (valor do precatório)'):''}</span><span class="r">${esc(brl(c.b0))}</span>
+    ${c.pct!==1?`<span>× ${esc(pctT(c.pct))}% do crédito adquirido</span><span class="r">${esc(brl(c.b))}</span>`:''}
+    ${c.f!==1?`<span>× ${esc(String(c.f).replace('.',','))} (correção do cálculo)</span><span class="r">${esc(brl(c.s1))}</span>`:''}
+    ${a.calcHC?`<span>− ${esc(pctT(a.calcHC))}% honorários contratuais</span><span class="r">${esc(brl(c.s2))}</span>`:''}
+    ${a.calcRet?`<span>− ${esc(pctT(a.calcRet))}% imposto de renda${a.calcRetMotivo?`<br><span class="sub">${esc(a.calcRetMotivo)}</span>`:''}</span><span class="r">${esc(brl(c.sR))}</span>`:''}
+    ${a.calcINSS?`<span>− ${esc(pctT(a.calcINSS))}% INSS / previdência</span><span class="r">${esc(brl(c.sI))}</span>`:''}
+    ${a.calcOutros?`<span>− ${esc(pctT(a.calcOutros))}% outros descontos${a.calcOutrosDesc?` (${esc(a.calcOutrosDesc)})`:''}</span><span class="r">${esc(brl(c.s3))}</span>`:''}
+    ${rraRisk(a)&&!a.calcRet?`<span class="sub" style="grid-column:1/-1;color:#b3261e">Atenção: há risco de IR por RRA e nenhuma retenção de IR está lançada.</span>`:''}
+    ${desOf(a)?`<span>− ${esc(pctT(desOf(a)))}% deságio${a.calcDes==null?' (regra da casa)':''}</span><span class="r">${esc(brl(c.s4))}</span>`:''}
+    ${c.dv?`<span>− débitos do cedente (União, município e Estado), pagos com parte do preço</span><span class="r">${esc(brl(c.s5))}</span>`:''}
+    <span class="tot">Valor calculado</span><span class="r tot">${esc(brl(c.s5))}</span></div>${retTxt(a,c)}${ro?'':`<div class="acts"><button type="button" class="ghost sm" id="nUseCalc">Usar ${esc(brl(Math.round(c.s5*100)/100))} como valor sugerido</button></div>`}`:'<p class="sub">Lance o valor do precatório ou a base de cálculo para calcular o valor sugerido.</p>';
+  const hasProp=!(a.propValor==null&&!a.propStatus);
+  if(hasProp&&$('#nPropDoc'))$('#nPropDoc').innerHTML=propHtml(a);else $('#nPropBox').innerHTML=!hasProp?`<p class="sub">Nenhuma proposta montada. ${ro?'':'Use "Montar proposta" no topo: o sistema preenche com o valor sugerido e condições padrão, que você pode alterar.'}</p>`
+    :`<div class="fs"><label for="f-analises-propIntermediario">Intermediário (quem recebe a proposta)<input id="f-analises-propIntermediario" data-c="analises" data-f="propIntermediario" data-t="txt" list="nIntList" value="${esc(a.propIntermediario)}"${ro?' disabled':''}></label>${NPR.map(x=>inp('analises',x,a[x[0]],ro)).join('')}</div>
+     <datalist id="nIntList">${[...new Set(nList().map(x=>x.propIntermediario).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+     <div class="full"><label for="f-analises-propJustif">Por que este valor: explicação ao intermediário (uma razão por linha)<textarea id="f-analises-propJustif" data-c="analises" data-f="propJustif" data-t="txt" style="min-height:150px"${ro?' disabled':''}>${esc(a.propJustif)}</textarea></label></div>${ro?'':'<div class="acts"><button type="button" class="ghost sm" id="nReJust">Refazer a explicação com os dados atuais da ficha</button></div>'}
+     <div class="full"><label for="f-analises-propCondicoes">Condições da compra para o cedente (uma por linha)<textarea id="f-analises-propCondicoes" data-c="analises" data-f="propCondicoes" data-t="txt" style="min-height:110px"${ro?' disabled':''}>${esc(a.propCondicoes)}</textarea></label></div>
+     <div class="prop" id="nPropDoc">${propHtml(a)}</div><div id="nPropActs"></div>`;
+  if($('#nPropActs'))$('#nPropActs').innerHTML=`${['pend','block'].includes(debGate(a).k)?'<p class="note"><b>Bloqueado:</b> conclua a checagem de débitos do cedente para imprimir, baixar ou copiar a proposta.</p>':''}${prevPend(a)?'<p class="note"><b>Rascunho interno · aguardando a previsão de pagamento.</b> Devedor em regime especial sem ano de previsão: a proposta oficial só pode ser impressa, baixada, copiada ou enviada depois que a previsão for preenchida.</p>':''}<div class="acts"><button type="button" id="nPrint">Imprimir ou salvar em PDF</button>${downloads?'<button type="button" class="ghost" id="nDoc">Baixar (abre no Word)</button>':''}<button type="button" class="ghost" id="nCopy">Copiar o texto</button></div>`;
+  const docs=a.anexos||[],tipo=$('#nDocTipo')?.value;
+  $('#nDocs').innerHTML=`<div class="drop" style="display:block">${docs.length?`<ul style="margin:0 0 10px;padding-left:18px">${docs.map(d=>`<li><a href="/_blob/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">${esc(d.nome)}</a> <span class="sub">${esc(d.tipo||'')} · ${esc(fd(d.data))}</span></li>`).join('')}</ul>`:'<p class="sub" style="margin-top:0">Nenhum documento anexado.</p>'}
+    ${!ro&&assets?`<div class="row" style="gap:10px;align-items:center"><select id="nDocTipo" aria-label="Tipo do documento" style="width:auto"><option>Cópia dos autos</option><option>Ofício requisitório</option><option>Análise</option><option>Certidão de débitos</option><option>Proposta assinada</option><option>Escritura de cessão</option><option>Outro</option></select><label class="sub" style="display:flex;gap:8px;align-items:center">Anexar PDF<input type="file" id="nFile" accept="application/pdf"></label></div>`:''}
+    ${!ro&&sample&&docs.length?`<div class="acts"><button type="button" class="ghost" id="nAI">Preencher a ficha com IA a partir do PDF</button><span class="sub" style="align-self:center">Usa o último PDF anexado e só preenche campos vazios.</span></div>`:''}</div>`;
+  if(tipo&&$('#nDocTipo'))$('#nDocTipo').value=tipo;
+  {const lk=['pend','block'].includes(debGate(a).k)||prevPend(a);['#nPrint','#nDoc','#nCopy'].forEach(k=>{const b=$(k);if(b)b.disabled=lk})}
+  names()}
+const extenso=d=>{const x=pd(d)||today();return x.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})};
+/* regra da casa para a retenção de 27,5% */
+let retNote='';
+const rraRisk=a=>['Risco de desconto','Será descontado'].includes(a.rra);
+const isPJ=a=>a.pessoa==='PJ'||(a.pessoa!=='PF'&&/\/\d{4}-/.test(a.cpf||''));
+function retRule(a){const P=prm(),r=P.retencaoPF;
+  if(a.credAdv==='Sim'&&!isPJ(a))return{v:r,m:'honorários do advogado do caso'};
+  if(isPJ(a))return{v:null,m:'pessoa jurídica: retenção conforme o ofício'};
+  if(a.declaraIR==='Sim')return{v:r,m:'pessoa física que declara imposto de renda'};
+  if(a.declaraIR==='Não'&&rraRisk(a))return{v:r,m:'não declara imposto de renda, mas há risco de retenção como RRA no pagamento (ver a análise de RRA)'};
+  if(a.declaraIR==='Não')return{v:0,m:'pessoa física que não declara imposto de renda: sem os 27,5%'};
+  return{v:r,m:'por cautela: falta confirmar se o cedente declara imposto de renda'}}
+function retApply(a,ofc){const R=retRule(a);if(R.v==null)return{calcRet:ofc??a.calcRet??null,calcRetMotivo:R.m};
+  const base=ofc??a.calcRetOficio??0;return{calcRet:R.v===0?base:Math.max(R.v,base),calcRetMotivo:R.m}}
+function justOf(a){const L=[],r=regOf(a),v=vencOf(a),pct=a.pctAq??1;
+  L.push(r==='Especial'?`Devedor em regime especial: não há data certa de pagamento; o ente paga por repasses mensais, seguindo a ordem cronológica.${prevEsp(a)?` Nossa previsão é receber em ${prevEsp(a)}.`:''}`:r==='Geral'?`Devedor em regime geral: o pagamento tem prazo constitucional (até 31/12 do ano do orçamento) e, se atrasar, cabe pedido de sequestro.`:`Regime do devedor ainda não identificado: conferir antes de fechar.`);
+  L.push(v.k==='esp'?v.long:v.k==='venc'?`Precatório vencido: era do orçamento de ${v.y} e não foi pago até 31/12/${v.y}.`:v.k==='avencer'?`Precatório a vencer: orçamento de ${v.y}, com pagamento previsto até 31/12/${v.y}.`:`Ainda sem ano de orçamento: o prazo de pagamento é incerto.`);
+  if(a.aFrente)L.push(`À frente na fila: ${a.aFrente}.`);else if(a.ordem)L.push(`Posição na fila: ${a.ordem}.`);
+  if(a.inadimplente==='Sim')L.push('O ente devedor está em atraso com os pagamentos.');
+  if(pct<1)L.push(`Compra de ${pctT(pct)}% do crédito${a.pctDisponivel!=null&&a.pctDisponivel<1?' (parte já foi cedida antes)':''}.`);
+  if(a.calcHC)L.push(`Honorários contratuais de ${pctT(a.calcHC)}% saem do crédito${a.hc?` (${a.hc})`:''}.`);
+  if(a.calcRet)L.push(`Retenção estimada de ${pctT(a.calcRet)}% de imposto de renda no pagamento${a.calcRetMotivo?` (${a.calcRetMotivo})`:''}.`);else if(a.calcRetMotivo)L.push(`Sem retenção de imposto considerada: ${a.calcRetMotivo}.`);
+  if(a.calcINSS)L.push(`Desconto de ${pctT(a.calcINSS)}% de INSS / previdência no pagamento.`);
+  if(a.calcOutros)L.push(`Outros descontos de ${pctT(a.calcOutros)}%${a.calcOutrosDesc?`: ${a.calcOutrosDesc}`:''}.`);
+  if(rraRisk(a))L.push(a.rra==='Será descontado'?'O imposto de renda será retido como rendimentos recebidos acumuladamente (RRA) no pagamento.':'Há risco de o imposto de renda ser retido como rendimentos recebidos acumuladamente (RRA) no pagamento, mesmo sem previsão no ofício.');
+  if(a.calcFator&&a.calcFator!==1)L.push(`O cálculo homologado deve ser corrigido (fator ${String(a.calcFator).replace('.',',')}), o que reduz o valor a receber.`);
+  {const g=debGate(a);if(g.k==='ok')L.push('Débitos do cedente checados: nada consta com a União e o município'+(a.debEstSt?' e o Estado':'')+'.');
+    else if(g.k==='deb')L.push(a.debTrat==='Cedente quita antes da escritura'?`O cedente tem débitos (${g.it.filter(t=>/débito/.test(t)).join('; ')}): ele deve quitá-los e apresentar certidão negativa antes da escritura.`:`O cedente tem débitos (${g.it.filter(t=>/débito/.test(t)).join('; ')}): ${brl(g.tot)} saem do preço para quitá-los.`);
+    else L.push('Débitos do cedente com União e município ainda não checados: obrigatório antes de fechar.')}
+  if(a.penhora==='Sim')L.push('Há penhora no rosto dos autos.');
+  if(desOf(a))L.push(`Deságio de ${pctT(desOf(a))}% sobre o valor líquido, já descontados honorários e impostos${a.calcDes==null?(regOf(a)==='Geral'?' (regra da casa para devedor em regime geral)':regOf(a)==='Especial'?' (regra da casa para devedor em regime especial, pela incerteza do prazo)':' (regra da casa do regime especial, aplicada porque o regime do devedor não foi identificado)'):''}.`);
+  return L.join('\n')}
+function avHtml(a){const dg=debGate(a),r=regOf(a);
+  return`<img src="img/logo.png" alt="Atitude8 — Soluções em Créditos Judiciais"><h4>AVISO AO INTERMEDIÁRIO · CASO AGUARDANDO PREVISÃO DE PAGAMENTO</h4>
+  <p>${esc(extenso(todayIso()))}</p><p>A/C <b>${esc(a.propIntermediario||'intermediário')}</b></p>
+  <div class="ref"><b>Cedente:</b> ${esc(a.parte||'—')}<br><b>Precatório:</b> ${esc(a.procPrec||'—')}<br><b>Devedor:</b> ${esc(a.ente||'—')}${a.uf?' ('+esc(a.uf)+')':''}${a.tribunal?' · '+esc(a.tribunal):''}<br><b>Regime do devedor:</b> regime especial de pagamento de precatórios<br><b>Previsão do ano de pagamento:</b> ainda não divulgada</div>
+  <p>Analisamos o crédito acima. O devedor paga precatórios pelo regime especial e ainda não há previsão do ano em que este precatório será pago.</p>
+  <p>Sem essa previsão não é possível medir o prazo de retorno da compra. Por isso <b>a ATITUDE8 não emite proposta oficial de valor para este caso neste momento</b>. O caso fica em espera e não foi recusado.</p>
+  <p style="border:2px solid #ff5922;padding:10px 14px"><b>Importante:</b> não apresente ao cedente valor, percentual nem compromisso de compra em nome da ATITUDE8 enquanto não receber a proposta oficial por escrito.</p>
+  <p><b>O que destrava a proposta</b></p><ul><li>A divulgação da previsão de pagamento pelo tribunal ou pelo ente devedor (lista cronológica, plano anual de pagamento ou ofício com o ano previsto).</li><li>Se você tiver acesso a essa informação, envie para nós: refazemos a análise e mandamos a proposta oficial.</li>${dg.k==='pend'?'<li>Para adiantar: certidões de débitos do cedente com a União e com o município, que também precisamos conferir antes da proposta.</li>':''}</ul>
+  ${a.revisarEm?`<p>Vamos rever este caso por conta própria em ${esc(fd(a.revisarEm))}.</p>`:''}
+  <p>Atenciosamente,</p><p><b>ATITUDE8</b><br>Soluções em Créditos Judiciais</p>
+  <div class="foot">atitude8.com.br · Tecnologia. Inteligência. Idoneidade. · Aviso ao intermediário; não contém proposta de valor.</div>`}
+function propHtml(a){const dg=debGate(a),cond=[...(a.propCondicoes||PROP_COND).split('\n').map(t=>t.trim()).filter(Boolean),...(dg.k==='deb'?[a.debTrat==='Cedente quita antes da escritura'?'O cedente deve quitar os débitos com a União e o município e apresentar certidões negativas (ou positivas com efeito de negativa) antes da escritura.':`Os débitos do cedente (${brl(dg.tot)}) serão quitados com parte do preço, descontados do valor pago a ele.`]:[])],pct=a.pctAq??a.propPct??1,P=prm(),c=calcN(a),jus=(a.propJustif||justOf(a)).split('\n').map(t=>t.trim()).filter(Boolean),v=vencOf(a),r=regOf(a);
+  const row=(l,x)=>`<tr><td>${l}</td><td style="text-align:right;white-space:nowrap">${esc(brl(x))}</td></tr>`;
+  return`<img src="img/logo.png" alt="Atitude8 — Soluções em Créditos Judiciais"><h4>PROPOSTA DE AQUISIÇÃO DE CRÉDITO · ORIENTAÇÃO AO INTERMEDIÁRIO</h4>
+  <p>${esc(extenso(a.propEnviada||todayIso()))}</p><p>A/C <b>${esc(a.propIntermediario||'intermediário')}</b></p>
+  <div class="ref"><b>Cedente:</b> ${esc(a.parte||'—')}${a.cpf&&!/conferir/i.test(a.cpf)?` · CPF/CNPJ ${esc(a.cpf)}`:''}<br><b>Precatório:</b> ${esc(a.procPrec||'—')}<br><b>Devedor:</b> ${esc(a.ente||'—')}${a.uf?' ('+esc(a.uf)+')':''}${a.tribunal?' · '+esc(a.tribunal):''}<br><b>Regime do devedor:</b> ${r?'regime '+r.toLowerCase():'não identificado'}${prevEsp(a)?' · pagamento previsto para '+prevEsp(a):''}<br><b>Vencimento:</b> ${esc(v.long)}<br><b>Débitos do cedente:</b> ${esc(dg.k==='ok'?'nada consta com a União e o município':dg.k==='pend'?'checagem pendente':dg.it.join(' · '))}${a.valor!=null?`<br><b>Valor do crédito:</b> ${esc(brl(a.valor))}${a.valorData?' ('+esc(a.valorData)+')':''}`:''}${a.valorAtual!=null?` · atualizado ${esc(brl(a.valorAtual))}${a.valorAtualData?' ('+esc(a.valorAtualData)+')':''}`:''}</div>
+  <p>A ATITUDE8 autoriza negociar a compra, por cessão, de <b>${esc(pctT(pct))}% do crédito</b> pelo valor <b>máximo de ${esc(brl(a.propValor))}</b>.${a.propAbertura!=null?` Sugerimos abrir a negociação em ${esc(brl(a.propAbertura))}.`:''}</p>
+  <p style="border:2px solid #ff5922;padding:10px 14px"><b>Combinado:</b> ${esc(P.acordo)}</p>
+  ${c?`<p><b>Como chegamos ao valor</b></p><table style="width:100%;max-width:520px;border-collapse:collapse">${row(a.calcBase!=null?'Base de cálculo':a.valorAtual!=null?'Valor atualizado do crédito':'Valor do crédito',c.b0)}${c.pct!==1?row(`× ${pctT(c.pct)}% do crédito`,c.b):''}${c.f!==1?row(`× ${String(c.f).replace('.',',')} (correção do cálculo)`,c.s1):''}${a.calcHC?row(`− ${pctT(a.calcHC)}% honorários contratuais`,c.s2):''}${a.calcRet?row(`− ${pctT(a.calcRet)}% imposto de renda`,c.sR):''}${a.calcINSS?row(`− ${pctT(a.calcINSS)}% INSS / previdência`,c.sI):''}${a.calcOutros?row(`− ${pctT(a.calcOutros)}% outros descontos${a.calcOutrosDesc?' ('+esc(a.calcOutrosDesc)+')':''}`,c.s3):''}${desOf(a)?row(`− ${pctT(desOf(a))}% deságio`,c.s4):''}${c.dv?row('− débitos do cedente, quitados com parte do preço',c.s5):''}<tr><td><b>Valor máximo autorizado</b></td><td style="text-align:right"><b>${esc(brl(a.propValor))}</b></td></tr></table>`:''}
+  <p><b>Por que este valor</b></p><ul>${jus.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <p><b>Condições da compra para o cedente</b></p><ul>${cond.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  ${a.propValidade?`<p>Esta autorização vale até ${esc(extenso(a.propValidade))}.</p>`:''}
+  <p>Atenciosamente,</p><p><b>ATITUDE8</b><br>Soluções em Créditos Judiciais</p>
+  <div class="foot">atitude8.com.br · Tecnologia. Inteligência. Idoneidade. · Documento para o intermediário; não é proposta ao cedente.</div>`}
+function closeN(){S.nOpen=null;$('#nPanel').classList.remove('open');if(!S.open)$('#shade').classList.remove('open')}
+$('#nClose').onclick=closeN;$('#shade').addEventListener('click',closeN);addEventListener('keydown',e=>{if(e.key==='Escape'&&S.nOpen)closeN()});
+const nMsg=(t,pct)=>{const m=$('#nMsg');if(m)m.textContent=t;const g=$('#nProg');if(g){g.hidden=pct==null;if(pct!=null)g.firstElementChild.style.width=Math.round(pct*100)+'%'}};
+$('#nBody').addEventListener('change',async e=>{const el=e.target,id=S.nOpen;if(!db||!id)return;
+  if(el.id==='nFile'){const file=el.files[0];if(!file||!assets)return;if(file.type!=='application/pdf'){nMsg('Envie um arquivo PDF.');return}
+    try{nMsg('Enviando '+file.name+'…',0.3);const r=await assets.upload(file);const docs=[...(S.N[id].anexos||[]),{id:r.id,nome:file.name,tamanho:r.sizeBytes||file.size,data:todayIso(),tipo:$('#nDocTipo').value}];
+      await db.doc('analises/'+id).update({anexos:docs});S.nFile={id:r.id,file};nMsg('Documento anexado.')}catch(err){nMsg(err?.message||'Não foi possível enviar o arquivo.')}return}
+  if(!el.dataset.f)return;const f=el.dataset.f,v=parse(el.dataset.t,el.value);if(v===undefined){toast('Valor inválido: use números, como 12.345,67');return}
+  const old=S.N[id][f]??(el.dataset.t==='num'||el.dataset.t==='pct'?null:'');if(old===v)return;const up={[f]:v};
+  if(['credAdv','declaraIR','pessoa','rra','calcINSS','calcOutros'].includes(f)){const m={...S.N[id],[f]:v},ra=retApply(m);Object.assign(up,ra);
+    const o0=S.N[id];if(/^Calculado pelo sistema/.test(o0.valorSugeridoObs||'')){const c=calcN({...m,...ra});if(c&&c.s5>0){up.valorSugerido=Math.floor(c.s5/100)*100;
+      if((o0.propStatus||'')==='Rascunho'&&o0.propValor===o0.valorSugerido)up.propValor=up.valorSugerido}}
+    if(o0.propJustif&&o0.propJustif===justOf(o0))up.propJustif=justOf({...m,...up});
+    retNote=`Retenção ajustada para ${pctT(ra.calcRet||0)}%: ${ra.calcRetMotivo}.`}
+  if(DEBK.includes(f)||['regime','calcDes'].includes(f)){const o0=S.N[id],m={...o0,[f]:v};if(/^Calculado pelo sistema/.test(o0.valorSugeridoObs||'')){const c=calcN(m);if(c&&c.s5>0){up.valorSugerido=Math.floor(c.s5/100)*100;
+      if((o0.propStatus||'')==='Rascunho'&&o0.propValor===o0.valorSugerido)up.propValor=up.valorSugerido}}
+    if(o0.propJustif&&o0.propJustif===justOf(o0))up.propJustif=justOf({...m,...up});
+    if(['debUniaoSt','debMunSt','debEstSt'].includes(f)&&v&&!o0[f.replace('St','Data')])up[f.replace('St','Data')]=todayIso()}
+  if((f==='propStatus'&&['Enviada','Aceita'].includes(v)||f==='status'&&['Proposta','Comprado'].includes(v))&&['pend','block'].includes(debGate(S.N[id]).k)){
+    el.value=old??'';const g=debGate(S.N[id]);toast(g.k==='pend'?'Antes, faça a checagem obrigatória de débitos do cedente (União e município).':'A ficha diz para não comprar por causa dos débitos do cedente.');$('#nDebH')?.scrollIntoView({behavior:'smooth'});return}
+  if((f==='propStatus'&&['Enviada','Aceita'].includes(v)||f==='status'&&v==='Proposta')&&regPend(S.N[id])){el.value=old??'';toast(REGMSG);$('#nRegQ')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if((f==='propStatus'&&['Enviada','Aceita'].includes(v)||f==='status'&&v==='Proposta')&&prevPend(S.N[id])){el.value=old??'';toast(PREVMSG);$('#f-analises-anoPrevEsp')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(f==='status'&&v==='Comprado'&&!S.N[id].precId){el.value=old??'';toast('Use o botão "Registrar compra na carteira": ele cria o precatório e marca a etapa.');return}
+  if(['valorAtual','valorAtualData'].includes(f)&&S.N[id].atuUso)up.atuUso='';
+  if(f==='pctAq'&&v!=null)Object.assign(up,pctUp(S.N[id],v));
+  if(f==='propStatus'&&v==='Enviada'){up.status='Proposta';if(!S.N[id].propEnviada)up.propEnviada=todayIso()}
+  if(f==='propStatus'&&v==='Recusada'&&S.N[id].status==='Proposta')up.status='Em análise';
+  if(f==='status'&&v==='Arquivado'&&!S.N[id].revisarEm){const d=today();d.setMonth(d.getMonth()+6);up.revisarEm=isoD(d)}
+  const prev=Object.fromEntries(Object.keys(up).map(k=>[k,k===f?old:(S.N[id][k]??(k==='atuUso'?'':null))]));if(up.atuUso==='')prev.atuUso=S.N[id].atuUso;
+  await save('analises',id,up,prev,f);if(retNote){toast(retNote);retNote=''}});
+$('#nBody').addEventListener('toggle',e=>{if(e.target.id==='nAvDet')S.avOpen=e.target.open?S.nOpen:null},true);
+$('#nBody').addEventListener('click',async e=>{const t=e.target,id=S.nOpen,a=S.N[id];if(!a||!db)return;
+  if(t.id==='nUseCalc'){const c=calcN(a);if(c)await save('analises',id,{valorSugerido:Math.round(c.s5*100)/100},{valorSugerido:a.valorSugerido??null})}
+  if(t.id==='nReJust'){await save('analises',id,{propJustif:justOf(a)},{propJustif:a.propJustif||''});return}
+  if(t.dataset.pct){const v=+t.dataset.pct,up=pctUp(a,v);await save('analises',id,up,Object.fromEntries(Object.keys(up).map(k=>[k,a[k]??null])));return}
+  if(['nMakeProp','nPrint','nDoc','nCopy'].includes(t.id)&&regPend(a)){toast(REGMSG);$('#nRegQ')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(t.id==='nMakeProp'){if(a.propValor==null&&!a.propStatus){const pr=propDraft(a);
+      await save('analises',id,pr,Object.fromEntries(Object.keys(pr).map(k=>[k,a[k]??null])))}
+    setTimeout(()=>$('#nPropH')?.scrollIntoView({behavior:'smooth'}),150)}
+  if(t.id==='nArch'){const d=today();d.setMonth(d.getMonth()+6);await save('analises',id,{status:'Arquivado',revisarEm:a.revisarEm||isoD(d)},{status:a.status||'Em análise',revisarEm:a.revisarEm||''});toast('Arquivada. Escreva o motivo e ajuste a data de revisão na ficha.')}
+  if(t.id==='nReopen')await save('analises',id,{status:'Em análise'},{status:'Arquivado'});
+  if(t.id==='nGoP'){closeN();location.hash='#carteira';openP(a.precId)}
+  if(t.id==='nGoDeb'){e.preventDefault();$('#nDebH')?.scrollIntoView({behavior:'smooth'});return}
+  if(['nBuy','nPrint','nDoc','nCopy'].includes(t.id)&&['pend','block'].includes(debGate(a).k)){toast(debGate(a).k==='pend'?'Antes, faça a checagem obrigatória de débitos do cedente (União e município).':'A ficha diz para não comprar por causa dos débitos do cedente.');$('#nDebH')?.scrollIntoView({behavior:'smooth'});return}
+  if(t.id==='nGoPrev'){e.preventDefault();const f=$('#f-analises-anoPrevEsp');f?.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f?.focus(),400);return}
+  if(t.dataset?.reg&&S.canWrite){const sl=$('#f-analises-regime');if(sl){sl.value=t.dataset.reg;sl.dispatchEvent(new Event('change',{bubbles:true}))}else await save('analises',id,{regime:t.dataset.reg},{regime:a.regime??null},'regime do devedor');return}
+  if(['nMakeProp','nPrint','nDoc','nCopy'].includes(t.id)&&regPend(a)){toast(REGMSG);$('#nRegQ')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(['nPrint','nDoc','nCopy'].includes(t.id)&&prevPend(a)){toast(PREVMSG);return}
+  if(['nAvPrint','nAvDoc2','nAvCopy'].includes(t.id)){if(!prevPend(a)){toast('A previsão já foi preenchida: use a proposta oficial.');return}if(debGate(a).k==='block'){toast('A ficha diz para não comprar por causa dos débitos do cedente.');return}
+    const mark=()=>{if(S.canWrite&&a.avisoPrevEm!==todayIso())save('analises',id,{avisoPrevEm:todayIso()},{avisoPrevEm:a.avisoPrevEm??null},'aviso ao intermediário')};
+    if(t.id==='nAvPrint'){$('#printArea').innerHTML=`<div class="prop">${avHtml(a)}</div>`;document.documentElement.classList.add('pp');try{window.print()}catch{toast('A impressão não está disponível aqui: use "Baixar o aviso".')}setTimeout(()=>document.documentElement.classList.remove('pp'),500);mark()}
+    if(t.id==='nAvDoc2'){const logo=new URL('img/logo.png',location.href).href;const html=`<html><head><meta charset="utf-8"><title>Aviso ao intermediário</title></head><body style="font-family:Arial,sans-serif;font-size:12pt;line-height:1.5">${avHtml(a).replace('src="img/logo.png"',`src="${logo}" width="150"`)}</body></html>`;
+      if(!downloads){toast('Baixar arquivos não está disponível nesta visualização.');return}
+      try{await downloads.save({filename:`Aviso Atitude8 - aguardando previsão - ${(a.parte||'caso').replace(/[\\/:*?"<>|]/g,'').slice(0,60)}.html`,data:new Blob([html],{type:'text/html'})});mark()}catch(err){if(!['declined','cancelled','canceled'].includes(err?.code))toast('Não foi possível baixar o arquivo.')}}
+    if(t.id==='nAvCopy'){const box=document.createElement('div');box.className='prop';box.style.cssText='position:fixed;left:-9999px;top:0';box.innerHTML=avHtml(a);document.body.appendChild(box);const txt=box.innerText;box.remove();try{await navigator.clipboard.writeText(txt);toast('Texto do aviso copiado');mark()}catch{const d=$('#nAvDoc');d?.closest('details')?.setAttribute('open','');const r=document.createRange();r.selectNodeContents(d);getSelection().removeAllRanges();getSelection().addRange(r);toast('Texto selecionado: use Ctrl+C');mark()}}
+    return}
+  if(t.id==='nBuy'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Confirmar: criar o precatório na carteira';return}
+    t.disabled=true;try{const ns=list().map(p=>p.n||0),n=(ns.length?Math.max(...ns):0)+1,pid='p'+String(n).padStart(2,'0')+'-'+Date.now().toString(36);
+      const pctB=a.pctAq??a.propPct??1;const num=(a.procPrec||'').match(/\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}/);const ano=anoOf(a)?[String(anoOf(a))]:null;
+      await db.doc('precatorios/'+pid).set({n,cedente:a.parte||'',doc:a.cpf||'',natureza:a.natureza==='Comum'?'Comum':'Alimentar',regime:regOf(a)==='Especial'?'Especial':regOf(a)==='Geral'?'Comum':'',anoPrevEsp:a.anoPrevEsp??null,devedor:a.ente||'',uf:a.uf||'',tribunal:a.tribunal||'',origem:(a.origem||'').split(' ')[0],precatorio:num?num[0]:(a.procPrec||''),percentual:a.pctAq??a.propPct??1,ano:ano?ano[0]:'',face:a.valor!=null?Math.round(a.valor*pctB*100)/100:null,dataBase:'',atualizado:a.valorAtual!=null?Math.round(a.valorAtual*pctB*100)/100:null,status:'Aguardando pagamento',pago:null,dataPago:'',perda:null,comTeses:'',auditoria:[a.problemas,a.risco,'Débitos do cedente: '+debGate(a).it.join(' · ')].filter(Boolean).join('\n\n'),obs:'Veio da análise de novos casos nº '+String(a.n||'').padStart(2,'0')+'.',prazo:'',prazoDesc:'',fonte:'Análise de novos casos',safra:String(new Date().getFullYear()),copia:(a.anexos||[]).find(d=>d.tipo==='Cópia dos autos')?{...(a.anexos||[]).find(d=>d.tipo==='Cópia dos autos'),autor:S.uid||''}:null});
+      if(adm()){const pv0=a.propFechado??a.propValor,dvB=calcN(a)?.dv||0,pv=pv0!=null?pv0+dvB:null;await db.doc('fin/'+pid).set({...(pv!=null?{aquisicao:pv,...(dvB?{obsFin:'Aquisição inclui '+brl(dvB)+' pagos para quitar débitos do cedente ('+brl(pv0)+' ao cedente).'}:{}),dataAquisicao:todayIso()}:{}),...(a.propIntermediario?{intermediador:a.propIntermediario}:{})})}
+      await db.doc('analises/'+id).update({status:'Comprado',precId:pid,propStatus:a.propStatus==='Recusada'?'Recusada':'Aceita'});
+      toast('Precatório nº '+n+' criado na carteira'+(adm()?'':'; o administrador lança o valor pago'))}catch{toast('Não foi possível registrar a compra.')}finally{t.disabled=false}}
+  if(t.id==='nDel'&&adm()){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Confirmar: excluir esta análise';return}closeN();await db.doc('analises/'+id).delete();toast('Análise excluída')}
+  if(t.id==='nPrint'){$('#printArea').innerHTML=`<div class="prop">${propHtml(a)}</div>`;document.documentElement.classList.add('pp');try{window.print()}catch{toast('A impressão não está disponível aqui: use "Baixar (abre no Word)".')}setTimeout(()=>document.documentElement.classList.remove('pp'),500)}
+  if(t.id==='nDoc'){const logo=new URL('img/logo.png',location.href).href;const html=`<html><head><meta charset="utf-8"><title>Proposta</title></head><body style="font-family:Arial,sans-serif;font-size:12pt;line-height:1.5">${propHtml(a).replace('src="img/logo.png"',`src="${logo}" width="150"`)}</body></html>`;
+    if(!downloads){toast('Baixar arquivos não está disponível nesta visualização.');return}
+    try{await downloads.save({filename:`Proposta Atitude8 - ${(a.parte||'caso').replace(/[\\/:*?"<>|]/g,'').slice(0,60)}.html`,data:new Blob([html],{type:'text/html'})})}catch(err){if(!['declined','cancelled','canceled'].includes(err?.code))toast('Não foi possível baixar o arquivo.')}}
+  if(t.id==='nCopy'){const txt=$('#nPropDoc').innerText;try{await navigator.clipboard.writeText(txt);toast('Texto copiado')}catch{const r=document.createRange();r.selectNodeContents($('#nPropDoc'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Texto selecionado: use Ctrl+C')}}
+  if(t.id==='nAI'&&sample){const docs=a.anexos||[];const d=docs[docs.length-1];if(!d)return;t.disabled=true;
+    try{await nAnalyze(id,S.nFile?.id===d.id?S.nFile.file:'/_blob/'+encodeURIComponent(d.id),d.nome,false)}finally{t.disabled=false}}});
+function nPrompt(a,txt){return`Você é analista de aquisição de precatórios da ATITUDE8. Leia o documento abaixo e preencha a ficha de análise. Responda SOMENTE com um objeto JSON.
+Regras: use só o que está no documento; não invente; o que não souber, deixe null. Textos em português claro, frases curtas. Valores em número (ex.: 123456.78). Percentuais de 0 a 1 (ex.: 0.275). Cite páginas entre parênteses quando ajudar.
+Retenções: em "calcRet" ponha só o imposto de renda que o ofício ou o cálculo preveem; em "calcINSS" a contribuição previdenciária (INSS, PSS ou regime próprio) e em "calcOutros" outros descontos (com "calcOutrosDesc" dizendo quais), só se o documento mostrar; senão null. A regra da casa de 27,5% é aplicada pelo sistema, não por você: vale para pessoa física que declara imposto de renda e para o advogado do caso (honorários contratuais ou de sucumbência). Informe "declaraIR" (Sim/Não) só se o documento mostrar (ex.: declaração de isenção, aposentado isento por moléstia grave, informação de não declarante); senão null. "credAdv" é "Sim" quando o crédito analisado é de honorários do advogado (contratuais destacados ou de sucumbência). Confira juros e correção contra a Fazenda (Tema 1170/STF, art. 1º-E da Lei 9.494/97, EC 113/2021 e EC 136/2025), honorários contratuais destacados, cessão anterior, penhora no rosto dos autos, execuções fiscais e dívida ativa contra o credor (União, Estado ou município: anote em "debAutos"), falecimento e herdeiros, preferências que não passam para a compradora, regime e atraso do ente.
+Chaves: {"resumo":"","uf":"","ente":"","cnpjEnte":"","tribunal":"sigla, ex.: TJMA","justica":"","objeto":"","origem":"","cs":"","procPrec":"","parte":"","cpf":"","advogado":"","hc":"","hs":"","valor":number,"valorData":"","valorAtual":number,"valorAtualData":"","titular":"","regime":"Geral|Especial","anoOrc":number,"natureza":"Alimentar|Comum","inclusao":"","previsao":"","ordem":"","aFrente":"","receitaEnte":number,"dividaEnte":number,"qtdPrec":"","inadimplente":"Sim|Não","penhora":"Sim|Não","cessao":"Sim|Não","retencoes":"","fila":"uma linha por ano","risco":"","obs":"","baseCalculo":"","problemas":"lista numerada","diligencias":"","debAutos":"execuções fiscais, dívida ativa, protestos ou penhoras de União, Estado ou município contra o cedente que aparecem no documento (com número e valor); null se nada aparecer","atuBase":"AAAA-MM-DD","atuIdx":"IPCA-E|IPCA|INPC|SELIC|IGP-M|TR|Sem correção","atuJur":"Sem juros|Juros da poupança|Percentual fixo ao mês","atuJurAm":number,"atuNat":"Geral|Previdenciária","atuExped":"AAAA-MM-DD","atuCrit":"","pctDisponivel":number,"calcBase":number,"calcHC":number,"calcRet":number,"calcINSS":number,"calcOutros":number,"calcOutrosDesc":"","calcDes":number,"anoPrevEsp":number,"rra":"Não se aplica|Risco de desconto|Será descontado","rraAnalise":"","valorSugerido":number,"valorSugeridoObs":"","recomendacao":"Adquirir|Aguardar|Não adquirir","pessoa":"PF|PJ","declaraIR":"Sim|Não|null","credAdv":"Sim|Não"}
+Notas: "regime" é o regime de pagamento do ENTE DEVEDOR: "Especial" quando o ente está no regime especial do art. 101 do ADCT (EC 62/2009, 94/2016, 99/2017, 109/2021, 136/2025), com repasses mensais ao tribunal; "Geral" quando paga pelo art. 100 da CF; null se o documento não permitir saber. Atualização: "atuBase" é a data-base do valor do precatório (a data a que o valor se refere); "atuIdx" e "atuJur" são o índice de correção e os juros que o cálculo homologado ou o ofício usam (para juros fixos, "atuJurAm" em fração ao mês, ex.: 0.01 para 1% ao mês); "atuNat" é "Previdenciária" para benefício do INSS e "Geral" nos demais; "atuExped" é a data de expedição do ofício requisitório; "atuCrit" resume, em frases curtas e com páginas, o critério de correção e juros dos autos e qualquer divergência com a legislação atual. Não faça contas de atualização: o sistema calcula com os índices oficiais. "anoPrevEsp": só no regime especial, o ano em que o documento indica que o precatório deve ser pago (pela posição na fila e pelos repasses); null se o documento não indicar. RRA (OBRIGATÓRIO): analise sempre o caso concreto, mesmo que o ofício diga que não há IR, que não é RRA ou que o credor é isento. Verifique a natureza das verbas (salários, vencimentos, diferenças remuneratórias, benefícios previdenciários, verbas trabalhistas ou indenizatórias), se se referem a meses de anos anteriores, se o ofício informa número de meses e se a instituição pagadora pode reter o IR no pagamento. Em "rraAnalise" explique, em frases curtas, o risco de o IR acabar sendo descontado e o que fazer para afastá-lo; em "rra" use "Risco de desconto" se houver qualquer dúvida razoável, "Será descontado" se o documento prever a retenção, e "Não se aplica" só quando as verbas claramente não forem tributáveis nem acumuladas. "anoOrc" é o ano do orçamento em que o precatório deve ser pago (o ano de vencimento); null se ainda não incluído. "parte" é o possível cedente (credor atual do crédito), com o nome completo como nos autos; "cpf" é o CPF ou CNPJ dele. "pctDisponivel" é a fração do crédito que ainda está com ele (1 se não houve cessão; 0.3 se 70% já foi cedido). "calcBase" é o valor mais atual do crédito; "calcHC" os honorários contratuais destacados ou previstos em contrato; "calcRet" a retenção prevista no ofício ou no cálculo (IR e previdência), sem o padrão da casa; deixe "calcDes" e "valorSugerido" null, salvo se o documento já trouxer um valor sugerido de aquisição. "recomendacao": "Não adquirir" quando o ente estiver inadimplente com fila longa, houver penhora, cessão total ou impedimento grave; "Aguardar" quando faltar documento ou houver suspensão; "Adquirir" quando o crédito estiver limpo e o prazo for razoável.
+Já preenchido na ficha (não repita, só complete): ${JSON.stringify(Object.fromEntries(Object.entries(a).filter(([k,v])=>v!=null&&v!==''&&typeof v!=='object'&&!['n','lendo','criadoEm','status','dataAnalise'].includes(k))))}
+
+Documento:
+${txt}`}
+$('#nNovo').onclick=async()=>{if(!db)return;const ns=nList().map(a=>a.n||0),n=(ns.length?Math.max(...ns):0)+1,id='a'+String(n).padStart(2,'0')+'-'+Date.now().toString(36);
+  try{await db.doc('analises/'+id).set({n,status:'Em análise',recomendacao:'',parte:'',dataAnalise:todayIso(),analista:'',criadoEm:Date.now(),anexos:[]});S.N[id]=S.N[id]||{n,status:'Em análise'};openN(id);toast('Análise criada: anexe o PDF e preencha a ficha')}catch{toast('Não foi possível criar.')}};
+
+/* análise automática a partir do PDF */
+S.PR={};const PRD={desagioGeral:.5,desagioEspecial:.8,retencaoPF:.275,validadeDias:15,condicoes:PROP_COND,acordo:'Este é o valor máximo que a ATITUDE8 autoriza pagar. Se for possível comprar por menos, a compra deve ser feita pelo menor valor. Informe o valor fechado à ATITUDE8 antes de agendar a escritura.'};
+const PRF=[['desagioGeral','Deságio no regime geral (%, sobre o líquido após impostos)','pct'],['desagioEspecial','Deságio no regime especial (%) · vale também quando o regime não foi identificado','pct'],['retencaoPF','Retenção padrão: PF que declara IR e advogado do caso (%)','pct'],['validadeDias','Validade da proposta (dias)','num']];
+const prm=()=>({...PRD,...(S.PR.novos||{})});
+const desRule=a=>{const P=prm();return regOf(a)==='Geral'?(P.desagioGeral??.5):(P.desagioEspecial??.8)};const desOf=a=>a.calcDes??desRule(a);
+function pctUp(a,v){const old=a.pctAq??a.propPct??1,up={pctAq:v},k=old?v/old:null,dv=calcN(a)?.dv||0,sc=x=>Math.max(0,Math.round(((x+dv)*k-dv)*100)/100);
+  if(a.valorSugerido!=null&&k!=null)up.valorSugerido=sc(a.valorSugerido);else{const c=calcN({...a,pctAq:v});if(c&&c.s5>0)up.valorSugerido=Math.floor(c.s5/100)*100}
+  if(a.propValor!=null&&(a.propStatus||'Rascunho')==='Rascunho'&&k!=null)up.propValor=sc(a.propValor);return up}
+function propDraft(a){const P=prm(),d=today();d.setDate(d.getDate()+(Number(P.validadeDias)||15));
+  const last=nList().filter(x=>x.propIntermediario).sort((x,y)=>(y.criadoEm||0)-(x.criadoEm||0))[0];
+  return{propValor:a.valorSugerido??null,propDest:a.parte||'',propIntermediario:a.propIntermediario||last?.propIntermediario||'',propJustif:justOf(a),propCondicoes:P.condicoes||PROP_COND,propStatus:'Rascunho',propValidade:isoD(d),pctAq:a.pctAq??1}}
+function renderPar(){const f=$('#nParF');if(!f||!adm()||f.contains(document.activeElement))return;const P=prm();
+  f.innerHTML=PRF.map(([k,l,t])=>`<label class="sub">${l}<input data-x="${k}" data-t="${t}" inputmode="decimal" value="${esc(val(t,P[k]))}"></label>`).join('')+`<label class="sub" style="grid-column:1/-1">Combinado com o intermediário (aparece em destaque na proposta)<textarea data-x="acordo" data-t="txt" style="min-height:70px">${esc(P.acordo)}</textarea></label><label class="sub" style="grid-column:1/-1">Condições padrão da compra para o cedente (uma por linha)<textarea data-x="condicoes" data-t="txt" style="min-height:100px">${esc(P.condicoes)}</textarea></label>`}
+$('#nParF').addEventListener('change',async e=>{const el=e.target,k=el.dataset.x;if(!k||!db)return;const v=parse(el.dataset.t,el.value);if(v===undefined||v===null&&!['condicoes','acordo'].includes(k)){toast('Valor inválido');return}
+  try{await db.doc('parametros/novos').set({...(S.PR.novos||{}),[k]:v});toast('Parâmetro salvo')}catch{toast('Não foi possível salvar.')}});
+const fMsg=(t,p)=>{nMsg(t,p);const m=$('#nFlow');if(m)m.textContent=t;const g=$('#nFlowProg');if(g){g.hidden=p==null;if(p!=null)g.firstElementChild.style.width=Math.round(p*100)+'%'}};
+const frac=v=>{if(v==null||v==='')return null;let n=typeof v==='number'?v:parse('num',String(v).replace('%',''));if(n==null||n===undefined||isNaN(n))return null;if(n>1)n/=100;return Math.max(0,Math.min(1,n))};
+const numv=v=>{if(v==null||v==='')return null;if(typeof v==='number')return v;const n=parse('num',String(v));return n==null||n===undefined||isNaN(n)?null:n};
+async function pdfRead(src,onp){if(!window.pdfjsLib)throw new Error('Leitor de PDF não carregou.');pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+  const doc=await pdfjsLib.getDocument(src instanceof Blob?{data:new Uint8Array(await src.arrayBuffer())}:src).promise;const out=[];
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();out.push(tc.items.map(t=>t.str).join(' ').replace(/\s+/g,' ').trim());onp&&onp(i,doc.numPages)}
+  return{doc,pages:out}}
+async function pageImg(doc,i){const pg=await doc.getPage(i);const v0=pg.getViewport({scale:1});const sc=Math.min(2,1600/Math.max(v0.width,v0.height));const v=pg.getViewport({scale:sc});
+  const cv=document.createElement('canvas');cv.width=Math.round(v.width);cv.height=Math.round(v.height);const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+  await pg.render({canvasContext:cx,viewport:v}).promise;return new Promise(r=>cv.toBlob(r,'image/jpeg',.82))}
+async function nAnalyze(id,src,nome,auto){
+  try{fMsg('Lendo o PDF…',0.02);const {doc,pages}=await pdfRead(src,(i,n)=>fMsg(`Lendo o PDF: página ${i} de ${n}`,i/n*0.35));
+    const scan=pages.map((t,i)=>t.length<80?i+1:0).filter(Boolean);let imgs=[];
+    if(scan.length>pages.length*0.3){const lim=await sample.limits?.().catch(()=>null);const max=Math.min(lim?.images?.maxCount||0,20);
+      if(max){const half=Math.ceil(max/2);const pick=[...new Set([...scan.slice(0,half),...scan.slice(-Math.floor(max/2))])].slice(0,max);
+        for(const [k,i] of pick.entries()){fMsg(`Preparando páginas digitalizadas: ${k+1} de ${pick.length}`,0.35+0.1*(k+1)/pick.length);const b=await pageImg(doc,i);if(b)imgs.push(b)}
+        imgs.pages=pick}}
+    const txtChars=pages.reduce((s,x)=>s+x.length,0);
+    if(txtChars<pages.length*40&&!imgs.length){fMsg('O PDF é digitalizado e esta visualização não envia imagens à IA. Mande o PDF ao Claude na conversa e cole o resultado na ficha.');return false}
+    const a=S.N[id]||{};let prompt=nPrompt(a,pickPages(pages));
+    if(imgs.length)prompt+=`\n\nAs páginas ${imgs.pages.join(', ')} são digitalizadas (sem texto): seguem como imagens, na mesma ordem. Leia-as também.`;
+    fMsg('Analisando com IA… costuma levar de 1 a 3 minutos.',0.5);
+    const r=await sample(prompt,{modelTier:'complex',...(imgs.length?{images:imgs}:{}),onText:({text})=>fMsg(`Analisando com IA… ${text.length.toLocaleString('pt-BR')} caracteres recebidos`,Math.min(0.95,0.5+text.length/10000))});
+    const raw=(r.text||'').slice((r.text||'').indexOf('{'),(r.text||'').lastIndexOf('}')+1);let o;try{o=JSON.parse(raw)}catch{throw new Error('A IA respondeu fora do formato. Tente de novo pelo botão na ficha.')}
+    const cur=S.N[id]||{},up={},emp=k=>cur[k]==null||cur[k]==='';
+    const keys=[...NG.flatMap(g=>g[1].map(x=>x[0])),...Object.keys(NTA),'resumo','valorSugeridoObs'].filter(k=>!['status','revisarEm','dataAnalise','analista','motivoArquivo','pessoa','declaraIR','credAdv','rra'].includes(k));
+    const NUMK=['valor','valorAtual','receitaEnte','dividaEnte','anoOrc','anoPrevEsp'];
+    if(o.regime&&!['Geral','Especial'].includes(o.regime))o.regime=/especial/i.test(o.regime)?'Especial':/geral|comum/i.test(o.regime)?'Geral':null;
+    for(const k of keys){let v=o[k];if(v==null||v==='')continue;if(NUMK.includes(k))v=numv(v);else if(typeof v!=='string')v=Array.isArray(v)?v.join('\n'):String(v);if(v==null||v==='')continue;if(emp(k))up[k]=v}
+    for(const k of ['calcBase','valorSugerido']){const v=numv(o[k]);if(v!=null&&emp(k))up[k]=v}
+    for(const k of ['calcHC','calcRet','calcINSS','calcOutros','pctDisponivel']){const v=frac(o[k]);if(v!=null&&emp(k))up[k]=v}
+    if(emp('recomendacao')&&RECS.includes(o.recomendacao))up.recomendacao=o.recomendacao;
+    for(const k of ['pessoa','declaraIR','credAdv'])if(emp(k)&&['PF','PJ','Sim','Não'].includes(o[k]))up[k]=o[k];
+    for(const k of ['atuBase','atuExped'])if(emp(k)&&/^\d{4}-\d{2}-\d{2}$/.test(o[k]||''))up[k]=o[k];
+    if(emp('atuIdx')&&o.atuIdx&&ATU_IDX.includes(o.atuIdx))up.atuIdx=o.atuIdx;if(emp('atuJur')&&o.atuJur&&ATU_JUR.includes(o.atuJur))up.atuJur=o.atuJur;
+    {let v=numv(o.atuJurAm);if(v!=null&&emp('atuJurAm')){if(v>=.1)v/=100;if(v>0&&v<.1)up.atuJurAm=v}}
+    if(emp('atuNat')&&['Geral','Previdenciária'].includes(o.atuNat))up.atuNat=o.atuNat;if(emp('atuCrit')&&typeof o.atuCrit==='string'&&o.atuCrit)up.atuCrit=o.atuCrit;
+    if(emp('rra')&&['Não se aplica','Risco de desconto','Será descontado'].includes(o.rra))up.rra=o.rra;
+    const P=prm(),m={...cur,...up};
+    if(emp('calcRet')){const ofc=up.calcRet??null;if(ofc!=null)up.calcRetOficio=ofc;Object.assign(up,retApply(m,ofc))}
+    if(m.pctAq==null)up.pctAq=frac(o.pctDisponivel)??1;
+    Object.assign(m,up);
+    if(m.valorSugerido==null&&m.recomendacao!=='Não adquirir'){const c=calcN(m);if(c&&c.s5>0){up.valorSugerido=Math.floor(c.s5/100)*100;m.valorSugerido=up.valorSugerido;
+      if(emp('valorSugeridoObs'))up.valorSugeridoObs='Calculado pelo sistema (base × percentual − honorários − retenções − deságio − débitos do cedente), arredondado para baixo em R$ 100.'}}
+    if(auto&&m.recomendacao!=='Não adquirir'&&m.valorSugerido!=null&&cur.propValor==null&&$('#nAutoProp')?.checked)Object.assign(up,propDraft(m));
+    up.fonteAnalise=cur.fonteAnalise||`Preenchido pela IA a partir de "${nome}" (${pages.length} páginas${imgs.length?`, ${imgs.length} lidas como imagem`:''}) em ${new Date().toLocaleDateString('pt-BR')}. Conferir antes de enviar a proposta.`;
+    up.lendo=false;await db.doc('analises/'+id).update(up);
+    fMsg(`Pronto: ficha de ${m.parte||'cedente sem nome'} preenchida${up.propValor!=null?' e proposta montada':''}. Confira os dados antes de enviar.`,null);return true}
+  catch(err){try{await db.doc('analises/'+id).update({lendo:false})}catch{}
+    fMsg(err?.code==='not_granted'?'A análise por IA não foi autorizada nesta conta.':err?.code==='rate_limited'?'Muitas análises seguidas. Espere alguns minutos e use o botão na ficha.':err?.code==='prompt_too_large'?'O PDF é grande demais para uma leitura só. Anexe as peças principais (ofício, cálculo, decisões) em um PDF menor.':(err?.message||'A análise falhou. Tente de novo pelo botão na ficha.'),null);return false}}
+async function nFromPdf(file){if(!db||!file)return;if(file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name)){fMsg('Envie um arquivo PDF.');return}
+  if(!sample){fMsg('A leitura por IA não está disponível nesta visualização.');return}
+  const ns=nList().map(a=>a.n||0),n=(ns.length?Math.max(...ns):0)+1,id='a'+String(n).padStart(2,'0')+'-'+Date.now().toString(36);
+  $('#nPdfBtn').disabled=true;
+  try{await db.doc('analises/'+id).set({n,status:'Em análise',recomendacao:'',parte:'',lendo:true,dataAnalise:todayIso(),analista:'',criadoEm:Date.now(),anexos:[]});
+    const up=assets?assets.upload(file).then(r=>db.doc('analises/'+id).update({anexos:[...(S.N[id]?.anexos||[]),{id:r.id,nome:file.name,tamanho:r.sizeBytes||file.size,data:todayIso(),tipo:'Cópia dos autos'}]}).then(()=>{S.nFile={id:r.id,file}})).catch(()=>toast('O PDF não foi guardado; a análise segue.')):null;
+    const ok=await nAnalyze(id,file,file.name,true);await up;if(ok)openN(id)}
+  catch{fMsg('Não foi possível criar a análise.')}finally{$('#nPdfBtn').disabled=false;$('#nPdf').value=''}}
+$('#nPdfBtn').onclick=()=>$('#nPdf').click();
+$('#nPdf').addEventListener('change',e=>nFromPdf(e.target.files[0]));
+$('#nDrop').addEventListener('dragover',e=>{e.preventDefault();$('#nDrop').style.background='var(--orangeSoft)'});
+$('#nDrop').addEventListener('dragleave',()=>{$('#nDrop').style.background='#fff'});
+$('#nDrop').addEventListener('drop',e=>{e.preventDefault();$('#nDrop').style.background='#fff';const f=e.dataTransfer.files[0];if(f)nFromPdf(f)});
+
+/* nomes */
+async function names(){const els=$$('[data-uid]');if(!els.length)return;const ids=[...new Set(els.map(e=>e.dataset.uid).filter(Boolean))];
+  let ps={};try{ps=user&&ids.length?await user.profiles(ids):{}}catch{}
+  els.forEach(e=>e.textContent=(ps[e.dataset.uid]?.name)||(e.dataset.uid===S.uid?'Você':'Usuário'));}
+function renderPeople(){const ids=[...new Set(Object.values(S.A).map(a=>a.autor).filter(Boolean))];if(ids.length){$('#people').innerHTML=ids.map(i=>`<span class="chip" data-uid="${esc(i)}">…</span>`).join(' ');names()}}
+
+function renderAll(){syncCompra();fillFilters();renderPainel();renderTab();renderTasks();renderZ();renderAn();renderFin();renderTax();renderRiskMap();renderNovos();renderPar();renderPeople();
+  if(S.open){if(!S.P[S.open])closeP();else{ /* refresh values of fields not being edited */
+    const p=S.P[S.open],f=S.F[S.open]||{};$$('#pBody [data-f]').forEach(el=>{if(el===document.activeElement)return;const src=el.dataset.c==='fin'?f:p;const v=val(el.dataset.t,src[el.dataset.f]);if(String(el.value)!==String(v))el.value=v});
+    $('#pTit').textContent=p.cedente||'Sem cedente';renderPSub();renderRisk();if(adm())renderPTax()}}
+  if(S.nOpen){if(!S.N[S.nOpen])closeN();else{const a=S.N[S.nOpen];$$('#nBody [data-f]').forEach(el=>{if(el===document.activeElement)return;const v=val(el.dataset.t,a[el.dataset.f]);if(String(el.value)!==String(v))el.value=v});
+    renderNSub()}}}
+
+function sub(path,key){let first=true;
+  db.collection(path).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());S[key]=o;if(!s.metadata.fromCache)(S.live=S.live||{})[key]=1;atuLive();if(!s.metadata.fromCache&&first){first=false;clearTimeout(timer);sync('')}renderAll()},
+    e=>{clearTimeout(timer);sync(e?.code==='revoked'?'Acesso encerrado':'Falha ao carregar parte dos dados')});}
+
+async function start(){
+  try{user=await claude.use('user')}catch{}
+  const owner=(await user?.isOwner?.().catch(()=>false))??false;
+  let canW=null;try{canW=await user?.can?.('data.write')}catch{}
+  S.role=owner?'admin':canW===true?'advogado':'leitura';S.canWrite=owner||canW===true;
+  try{S.uid=await user?.id?.()}catch{}
+  let nm='';try{nm=(await user?.me?.())?.name||''}catch{}
+  $('#me').textContent=nm||'Você';$('#role').textContent=S.role==='admin'?'Administrador':S.role==='advogado'?'Jurídico':'Somente leitura';
+  $('#role').className='chip '+(S.role==='admin'?'ok':'out');
+  $$('[data-adm]').forEach(e=>e.hidden=S.role!=='admin');$('#novo').hidden=!S.canWrite;$('#nNovo').hidden=!S.canWrite;if(!S.canWrite)$('#tf').hidden=true;route();
+  try{db=await claude.use('db')}catch{}
+  if(!db){$('#heroF').innerHTML='<div class="lab">Entre na sua conta Claude para ver a carteira.</div>';return}
+  sync('Carregando…');timer=setTimeout(()=>sync('Os dados ainda não chegaram; podem estar desatualizados.'),10000);
+  sub('precatorios','P');sub('tarefas','T');sub('andamentos','A');sub('prazos','Z');sub('analises','N');sub('parametros','PR');
+  if(S.role==='admin'){sub('fin','F');sub('despesas','D');sub('tributos','X')}
+  try{assets=await claude.use('assets')}catch{}
+  try{sample=await claude.use('sample')}catch{}
+  try{downloads=await claude.use('downloads')}catch{}
+  $('#nDrop').hidden=!(S.canWrite&&sample);
+  if(S.open)renderRisk();if(S.nOpen)renderNSub();
+}
+start();
+}
+</script>
+</body>
+</html>
