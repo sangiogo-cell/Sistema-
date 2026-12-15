@@ -681,9 +681,11 @@ $('#pBody').addEventListener('change',async e=>{const el=e.target;if(!el.dataset
   if(c==='precatorios'&&f==='residuo'&&v==='Sem resíduo: quitado'&&S.P[id].residuoValor)up.residuoValor=null;
   const prev=Object.fromEntries(Object.keys(up).map(k=>[k,k===f?old:((c==='fin'?S.F[id]||{}:S.P[id])[k]??(k==='atuUso'?'':null))]));const okS=await save(c,id,up,prev,f);
   if(okS&&c==='precatorios'&&['posFila','posData'].includes(f)&&v){const P2={...S.P[id],...up};if(P2.posFila)db.collection('andamentos').add({precId:id,data:P2.posData||todayIso(),texto:`Posição na fila de pagamento: ${P2.posFila}${P2.posLista?' ('+P2.posLista+')':''}. Consulta em ${fd(P2.posData||todayIso())}.`,autor:S.uid||'',criadoEm:Date.now()}).catch(()=>{})}});
+const denied=err=>/permission|forbidden|unauthori|not.?allowed|denied/i.test((err?.code||'')+' '+(err?.message||''));
+function demote(){if(!S.tent||!S.canWrite)return;S.canWrite=false;S.role='leitura';S.tent=false;$('#role').textContent='Somente leitura';$('#novo').hidden=true;$('#nNovo').hidden=true;$('#nDrop').hidden=true;$('#tf').hidden=true;toast('Seu acesso é só de leitura. Peça ao administrador o nível Editor.');try{if(S.open)openP(S.open);if(S.nOpen)openN(S.nOpen);renderAll?.()}catch{}}
 async function save(c,id,data,oldData,label){try{sync('Salvando…');const ref=db.doc(c+'/'+id);
   if(c==='fin'&&!S.F[id])await ref.set(data);else await ref.update(data);
-  sync('Salvo');S.last={c,id,data:oldData};toast('Alteração salva',true);return true}catch(err){sync('');toast(err?.code==='invalid_argument'?'Você não tem permissão para alterar este campo.':'Não foi possível salvar. Tente de novo.');return false}}
+  sync('Salvo');S.last={c,id,data:oldData};toast('Alteração salva',true);return true}catch(err){sync('');if(denied(err)&&S.tent){demote();return false}toast(err?.code==='invalid_argument'?'Você não tem permissão para alterar este campo.':'Não foi possível salvar. Tente de novo.');return false}}
 $('#undo').onclick=async()=>{const l=S.last;if(!l)return;S.last=null;$('#toast').classList.remove('on');try{await db.doc(l.c+'/'+l.id).update(l.data);toast('Alteração desfeita');if(S.open===l.id)openP(l.id)}catch{toast('Não foi possível desfazer.')}};
 $('#pBody').addEventListener('submit',async e=>{if(e.target.id!=='af')return;e.preventDefault();const t=$('#aTxt').value.trim();if(!t)return;
   try{await db.collection('andamentos').add({precId:S.open,data:$('#aData').value||todayIso(),texto:t,autor:S.uid||'',criadoEm:Date.now()});$('#aTxt').value='';toast('Andamento registrado')}catch{toast('Não foi possível registrar.')}});
@@ -691,7 +693,7 @@ $('#pBody').addEventListener('click',async e=>{const b=e.target.closest('[data-d
   if(e.target.id==='delP'&&adm()){const b2=e.target;if(b2.dataset.sure){const id=S.open;closeP();try{await db.doc('precatorios/'+id).delete();if(S.F[id])await db.doc('fin/'+id).delete().catch(()=>{});toast('Precatório excluído. Prazos, tarefas e andamentos ligados a ele continuam nas listas.')}catch{toast('Não foi possível excluir.')}}else{b2.dataset.sure=1;b2.textContent='Confirmar: excluir este precatório'}}});
 $('#novo').onclick=async()=>{const ns=list().map(p=>p.n||0),n=(ns.length?Math.max(...ns):0)+1,id='p'+String(n).padStart(2,'0')+'-'+Date.now().toString(36);
   try{await db.doc('precatorios/'+id).set({n,cedente:'Novo cedente',doc:'',natureza:'Alimentar',regime:'Comum',devedor:'',uf:'',tribunal:'',origem:'',precatorio:'',percentual:1,ano:'',face:null,dataBase:'',atualizado:null,status:'Aguardando pagamento',pago:null,dataPago:'',perda:null,comTeses:'',auditoria:'',obs:'',prazo:'',prazoDesc:'',fonte:'Cadastro no sistema',safra:String(new Date().getFullYear())});
-  if(adm())await db.doc('fin/'+id).set({});S.P[id]=S.P[id]||{n,cedente:'Novo cedente'};openP(id);toast('Precatório criado; preencha a ficha')}catch{toast('Não foi possível criar.')}};
+  if(adm())await db.doc('fin/'+id).set({});S.P[id]=S.P[id]||{n,cedente:'Novo cedente'};openP(id);toast('Precatório criado; preencha a ficha')}catch(err){if(denied(err)&&S.tent)return demote();toast('Não foi possível criar.')}};
 
 /* tarefas */
 function taskRow(k,t){return`<div class="task${t.feito?' done':''}"><input type="checkbox" data-tk="${esc(k)}" aria-label="Concluída"${t.feito?' checked':''}${S.canWrite?'':' disabled'}><span><span class="t">${esc(t.titulo)}</span><span class="sub">${t.precId?`<a href="#carteira" data-open="${esc(t.precId)}">${esc(precLabel(t.precId))}</a> · `:''}${esc(t.resp==='Advogado'?'Jurídico':t.resp)}</span></span><span>${t.urgente?'<span class="chip hot">Urgente</span> ':''}${t.prazo?`<span class="chip">${esc(prazoTxt(t.prazo))}</span>`:''}</span></div>`}
@@ -1213,7 +1215,7 @@ const nMsg=(t,pct)=>{const m=$('#nMsg');if(m)m.textContent=t;const g=$('#nProg')
 $('#nBody').addEventListener('change',async e=>{const el=e.target,id=S.nOpen;if(!db||!id)return;
   if(el.id==='nFile'){const file=el.files[0];if(!file||!assets)return;if(file.type!=='application/pdf'){nMsg('Envie um arquivo PDF.');return}
     try{nMsg('Enviando '+file.name+'…',0.3);const r=await assets.upload(file);const docs=[...(S.N[id].anexos||[]),{id:r.id,nome:file.name,tamanho:r.sizeBytes||file.size,data:todayIso(),tipo:$('#nDocTipo').value}];
-      await db.doc('analises/'+id).update({anexos:docs});S.nFile={id:r.id,file};nMsg('Documento anexado.')}catch(err){nMsg(err?.message||'Não foi possível enviar o arquivo.')}return}
+      await db.doc('analises/'+id).update({anexos:docs});S.nFile={id:r.id,file};nMsg('Documento anexado.')}catch(err){if(denied(err)&&S.tent)return demote();nMsg(err?.message||'Não foi possível enviar o arquivo.')}return}
   if(!el.dataset.f)return;const f=el.dataset.f,v=parse(el.dataset.t,el.value);if(v===undefined){toast('Valor inválido: use números, como 12.345,67');return}
   const old=S.N[id][f]??(el.dataset.t==='num'||el.dataset.t==='pct'?null:'');if(old===v)return;const up={[f]:v};
   if(['credAdv','declaraIR','pessoa','rra','calcINSS','calcOutros'].includes(f)){const m={...S.N[id],[f]:v},ra=retApply(m);Object.assign(up,ra);
@@ -1288,7 +1290,7 @@ Já preenchido na ficha (não repita, só complete): ${JSON.stringify(Object.fro
 Documento:
 ${txt}`}
 $('#nNovo').onclick=async()=>{if(!db)return;const ns=nList().map(a=>a.n||0),n=(ns.length?Math.max(...ns):0)+1,id='a'+String(n).padStart(2,'0')+'-'+Date.now().toString(36);
-  try{await db.doc('analises/'+id).set({n,status:'Em análise',recomendacao:'',parte:'',dataAnalise:todayIso(),analista:'',criadoEm:Date.now(),anexos:[]});S.N[id]=S.N[id]||{n,status:'Em análise'};openN(id);toast('Análise criada: anexe o PDF e preencha a ficha')}catch{toast('Não foi possível criar.')}};
+  try{await db.doc('analises/'+id).set({n,status:'Em análise',recomendacao:'',parte:'',dataAnalise:todayIso(),analista:'',criadoEm:Date.now(),anexos:[]});S.N[id]=S.N[id]||{n,status:'Em análise'};openN(id);toast('Análise criada: anexe o PDF e preencha a ficha')}catch(err){if(denied(err)&&S.tent)return demote();toast('Não foi possível criar.')}};
 
 /* análise automática a partir do PDF */
 S.PR={};const PRD={desagioGeral:.5,desagioEspecial:.8,retencaoPF:.275,validadeDias:15,condicoes:PROP_COND,acordo:'Este é o valor máximo que a ATITUDE8 autoriza pagar. Se for possível comprar por menos, a compra deve ser feita pelo menor valor. Informe o valor fechado à ATITUDE8 antes de agendar a escritura.'};
@@ -1390,7 +1392,9 @@ async function start(){
   try{user=await claude.use('user')}catch{}
   const owner=(await user?.isOwner?.().catch(()=>false))??false;
   let canW=null;try{canW=await user?.can?.('data.write')}catch{}
-  S.role=owner?'admin':canW===true?'advogado':'leitura';S.canWrite=owner||canW===true;
+  if(canW!==true&&!owner){let ce=null;try{ce=await user?.canEdit?.()}catch{}if(ce===true)canW=true}
+  S.tent=!owner&&canW!==true&&canW!==false;
+  S.role=owner?'admin':canW!==false?'advogado':'leitura';S.canWrite=owner||canW!==false;
   try{S.uid=await user?.id?.()}catch{}
   let nm='';try{nm=(await user?.me?.())?.name||''}catch{}
   $('#me').textContent=nm||'Você';$('#role').textContent=S.role==='admin'?'Administrador':S.role==='advogado'?'Jurídico':'Somente leitura';
